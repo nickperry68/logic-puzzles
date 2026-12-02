@@ -81,6 +81,16 @@
   /* row names stay put when a wide grid (4×6 and up on a phone) scrolls sideways */
   .catname.v { position: sticky; left: 0; z-index: 2; background: var(--paper); }
   .lab.row { position: sticky; left: 18px; z-index: 2; background-color: var(--paper); border-radius: 0; }
+  /* block lines carried out through the labels (play grid and setter grid) */
+  .lab { border-radius: 0; }
+  .lab.col { border-left: 1px solid var(--rule); } .lab.row { border-bottom: 1px solid var(--rule); }
+  .lab.col.g0 { border-right: 2px solid var(--ink); } .lab.col.g1 { border-left: 2px solid var(--ink); }
+  .lab.row.g0 { border-top: 2px solid var(--ink); } .lab.row.g1 { border-bottom: 2px solid var(--ink); }
+  .catname { border: 2px solid var(--ink); border-bottom: 0; }
+  .catname.v { border: 2px solid var(--ink); border-left: 0; }
+  /* a long name on two lines (only when the squares are big enough) */
+  .lab.w2 { white-space: normal; line-height: 1.02; font-size: calc(10.5px * var(--fs)); }
+  .lab.row.w2 { text-align: right; }
   .lab.hl { background: var(--marker); font-weight: 700; }
   .cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--card); display: grid; place-items: center; font-size: 13px; line-height: 1; cursor: pointer; position: relative; }
   .cell.bl { border-left: 2px solid var(--ink); } .cell.bt { border-top: 2px solid var(--ink); }
@@ -177,6 +187,45 @@
     #printArea svg { display: block; width: 210mm; height: 296mm; page-break-after: always; break-after: page; }
     #printArea svg:last-child { page-break-after: auto; break-after: auto; }
   }
+  /* ---------- classroom setter (write your own clues) ---------- */
+  #setter { max-width: 1100px; margin: 0 auto; padding: 8px 14px 60px; }
+  #setter .seg { margin-bottom: 12px; }
+  #setGrid { display: grid; user-select: none; -webkit-user-select: none; }
+  #setGrid .cell { cursor: default; }
+  #setGrid .cell.ans { color: var(--faint); }
+  #setGrid .cell.pl { cursor: pointer; }
+  #setGrid .cell.cov { background: color-mix(in srgb, #3fae5a 32%, var(--card)); }
+  #setGrid .cell.sfc { box-shadow: inset 0 0 0 2.5px var(--ink); }
+  #setGrid .lab b { color: var(--blue); margin: 4px; }
+  #setGrid .lab.shl { background: var(--marker); font-weight: 700; }
+  #setGrid .lab.row.shl { background: linear-gradient(var(--marker), var(--marker)), var(--paper); }
+  #setFacts { list-style: none; margin: 0; padding: 0; }
+  #setFacts li { background: var(--card); border: 1.5px solid var(--rule); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+  #setFacts li.sel { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  #setFacts .sh { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  #setFacts .sh > b { padding-top: 8px; }
+  #setFacts .sh textarea { flex: 1; margin: 0; }
+  #setFacts .sgrip { flex: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; padding: 8px 2px; color: var(--faint); font-weight: 700; letter-spacing: -2px; }
+  #setFacts .sx { flex: none; border: none; background: none; color: var(--faint); padding: 8px 4px; font-size: 15px; font-weight: 600; }
+  #setFacts li.drag { opacity: .55; }
+  #setAdd { margin: 0 0 6px; }
+  #setFacts .sh > b { font-family: var(--serif); color: var(--ink2); min-width: 20px; }
+  #setFacts .snote { flex: 1; font-weight: 600; line-height: 1.45; font-size: calc(15px * var(--fs)); }
+  #setFacts .sdone { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--ink); background: none; color: transparent; display: grid; place-items: center; padding: 7px; }
+  #setFacts .sdone svg { width: 100%; height: 100%; display: block; }
+  #setFacts li.done .sdone { background: var(--ink); color: var(--paper); }
+  #setFacts .sours { color: var(--ink2); font-size: calc(14px * var(--fs)); margin: 6px 0 0; line-height: 1.4; }
+  #setFacts .sstart { display: none; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 34px; }
+  #setFacts li.sel .sstart { display: flex; }
+  #setFacts .sstart button { border: 1.5px solid var(--rule); background: none; border-radius: 16px; padding: 4px 10px; font-size: 14px; }
+  #setFacts textarea { display: block; width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--input); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
+  #setFacts textarea::placeholder { color: var(--faint); }
+  .setgo { display: flex; gap: 10px; margin: 8px 0 0; }
+  .makego.alt { background: none; color: var(--ink); box-shadow: none; margin-top: 10px; }
+  #setList h4 { font-family: var(--serif); font-size: 18px; margin: 22px 0 0; }
+  .setrow { display: flex; gap: 8px; align-items: stretch; }
+  .setrow .sharebtn { flex: 1; }
+  .setrow .setdel { flex: none; margin: 8px 0 0; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--rule); background: none; font-weight: 600; }
   /* ---------- how to solve ---------- */
   #learn { max-width: 640px; margin: 0 auto; padding: 8px 16px 60px; line-height: 1.5; font-size: calc(16px * var(--fs)); }
   .lnav { display: flex; gap: 6px; margin: 4px 0 14px; flex-wrap: wrap; position: sticky; top: 0; background: var(--paper); padding: 6px 0; z-index: 2; }
@@ -201,6 +250,12 @@
   .mg .l.row { justify-content: flex-end; }
   .mg .l.col.up { writing-mode: horizontal-tb; transform: none; justify-content: center; align-items: flex-end; padding: 0; }
   .mg .c { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--card); display: grid; place-items: center; }
+  .mg .l.col { border-left: 1px solid var(--rule); } .mg .l.row { border-bottom: 1px solid var(--rule); }
+  .mg .l.col.g0 { border-right: 2px solid var(--ink); } .mg .l.col.g1 { border-left: 2px solid var(--ink); }
+  .mg .l.col.up { border-left: 0; border-right: 1px solid var(--rule); }
+  .mg .l.col.up.g0 { border-left: 2px solid var(--ink); border-right: 1px solid var(--rule); } .mg .l.col.up.g1 { border-left: 0; border-right: 2px solid var(--ink); }
+  .mg .l.row.g0 { border-top: 2px solid var(--ink); } .mg .l.row.g1 { border-bottom: 2px solid var(--ink); }
+  .mg .cn { border: 2px solid var(--ink); border-bottom: 0; } .mg .cn.v { border: 2px solid var(--ink); border-left: 0; }
   .mg .c.bl { border-left: 2px solid var(--ink); } .mg .c.bt { border-top: 2px solid var(--ink); } .mg .c.br { border-right: 2px solid var(--ink); } .mg .c.bb { border-bottom: 2px solid var(--ink); }
   .mg .c svg { width: 82%; height: 82%; display: block; } .mg .c.no { color: var(--xmark); } .mg .c.no svg { width: 60%; height: 60%; } .mg .c.new { background: var(--marker); }
   @media (min-width: 820px) { #learn.vb { max-width: 900px; } #learn.vb .lex { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; } #learn.vb .lex .mg { margin: 8px 0 0; } }
@@ -303,6 +358,24 @@
   <div id="makeForm"></div>
   <div id="makeMsg"></div>
   <button class="makego" id="makeGo">Make the puzzle</button>
+  <button class="makego alt" id="makeSet">Write the clues yourself</button>
+  <div id="setList"></div>
+</div>
+
+<div id="setter" class="screen hidden">
+  <div class="bar">
+    <button class="icon" id="setBack" aria-label="Back">‹</button>
+    <div class="title"><h2 id="setTitle"></h2><small style="text-transform:none" id="setSub"></small></div>
+  </div>
+  <div class="seg" id="setShow"><button data-t="ans">Answer</button><button data-t="ours">Ideas</button><button data-t="abc">A1</button></div>
+  <div class="layout">
+    <div class="gridwrap"><div id="setGrid"></div></div>
+    <div>
+      <ol id="setFacts"></ol>
+      <button class="makego alt" id="setAdd">Add a clue</button>
+      <div class="setgo"><button class="makego" id="setPrint">Print</button><button class="makego" id="setPlay">Play</button></div>
+    </div>
+  </div>
 </div>
 
 <div id="learn" class="screen hidden">
@@ -705,6 +778,7 @@
     card('surprise big', 'Surprise me', `A new puzzle from any of the ${TH.THEMES.filter(t => fitsK(t, k)).length} stories, at your size and level.`, () => newGame(dealTheme(undefined, k), settings.difficulty, k, n));
     card('', 'Pick a story', `Choose from all ${TH.THEMES.length}: the Corner Deli, Bonfire Night, the Pub Quiz…`, () => renderStories());
     card('make', 'Make your own', 'Put in your own names and words (a class, a family, this week\'s spellings) and get a puzzle to play, print or send.', () => renderMake());
+    card('wsearch', 'Make a word search', 'Type in your own words and get a word search to play or print.', () => { location.href = 'wordsearch.html'; });
     const ahead = peekTheme(k).slice(0, 1); // whatever Surprise me deals next
     Gen.keepOnly(ahead.map(id => Gen.keyOf(id, settings.difficulty, k, n)));
     if (!fromBank(settings.difficulty, k, n)) for (const id of ahead) Gen.prefetch(id, settings.difficulty, k, n);
@@ -969,6 +1043,22 @@
   }
   const itemName = x => E.label(G.P, x);
 
+  // Label strips that fit long names (used by the play grid and the setter grid). The column strip is simply
+  // taller. The row strip is wider on a computer; on a phone the name goes on two lines if the squares are
+  // tall enough (class w2), otherwise the strip widens a little.
+  let labCtx;
+  function labFit(grid, longest, cols, wrapW, CAT, FS, cap, extra) {
+    const need = 14 + longest * 6.6 * FS, LABH = Math.min((cap + 54) * FS, need);
+    let LAB = Math.min((window.innerWidth >= 900 ? cap + 36 : cap) * FS, need);
+    const fit = lab => Math.max(19, Math.min(34, Math.floor((wrapW - CAT - lab - 2) / cols)));
+    let cs = fit(LAB);
+    const canWrap = () => cs >= 25 * FS;
+    if (need > LAB && !canWrap()) { LAB = Math.max(LAB, Math.min((cap + 28) * FS, need)); cs = fit(LAB); }
+    if (labCtx === undefined) { try { labCtx = document.createElement('canvas').getContext('2d'); } catch (e) { labCtx = null; } }
+    if (labCtx) labCtx.font = `500 ${12.5 * FS}px ${getComputedStyle(grid).fontFamily}`;
+    const two = (name, strip) => labCtx && canWrap() && name.includes(' ') && labCtx.measureText(name).width + 14 + extra > strip ? ' w2' : '';
+    return { LAB, LABH, cs, two };
+  }
   function renderGrid() {
     const P = G.P, n = P.n;
     const { colCats, rowCats } = layout();
@@ -977,19 +1067,18 @@
     const CAT = 18;
     const longest = Math.max(...P.cats.flatMap(c => c.items.map(i => i.name.length)));
     const FS = { normal: 1, large: 1.15, larger: 1.3 }[settings.textSize] || 1;
-    const LAB = Math.min(96 * FS, 14 + longest * 6.6 * FS);
     const cols = colCats.length * n, rows = rowCats.length * n;
     const wrapW = window.innerWidth >= 900 ? Math.min(window.innerWidth * 0.5, 620) : Math.min(grid.parentElement.parentElement.clientWidth || window.innerWidth, 640);
-    const cs = Math.max(19, Math.min(34, Math.floor((wrapW - CAT - LAB - 2) / cols)));
+    const { LAB, LABH, cs, two } = labFit(grid, longest, cols, wrapW, CAT, FS, 96, 0);
     grid.style.gridTemplateColumns = `${CAT}px ${LAB}px repeat(${cols}, ${cs}px)`;
-    grid.style.gridTemplateRows = `${CAT}px ${LAB}px repeat(${rows}, ${cs}px)`;
+    grid.style.gridTemplateRows = `${CAT}px ${LABH}px repeat(${rows}, ${cs}px)`;
     const put = (el, r, c, rs, cspan) => { el.style.gridRow = rs ? `${r} / span ${rs}` : r; el.style.gridColumn = cspan ? `${c} / span ${cspan}` : c; grid.appendChild(el); };
     const addLab = (x, el) => { if (!labEls.has(x)) labEls.set(x, []); labEls.get(x).push(el); };
     colCats.forEach((c, ci) => {
       const cn = document.createElement('div'); cn.className = 'catname'; cn.textContent = P.cats[c].name;
       put(cn, 1, 3 + ci * n, 0, n);
       for (let i = 0; i < n; i++) {
-        const l = document.createElement('div'); l.className = 'lab col'; l.textContent = P.cats[c].items[i].name;
+        const l = document.createElement('div'); l.className = 'lab col' + (i === 0 ? ' g0' : '') + (i === n - 1 ? ' g1' : '') + two(P.cats[c].items[i].name, LABH); l.textContent = P.cats[c].items[i].name;
         put(l, 2, 3 + ci * n + i); addLab(c * n + i, l);
       }
     });
@@ -997,7 +1086,7 @@
       const cn = document.createElement('div'); cn.className = 'catname v'; cn.textContent = P.cats[c].name;
       put(cn, 3 + ri * n, 1, n, 0);
       for (let i = 0; i < n; i++) {
-        const l = document.createElement('div'); l.className = 'lab row'; l.textContent = P.cats[c].items[i].name;
+        const l = document.createElement('div'); l.className = 'lab row' + (i === 0 ? ' g0' : '') + (i === n - 1 ? ' g1' : '') + two(P.cats[c].items[i].name, LAB); l.textContent = P.cats[c].items[i].name;
         put(l, 3 + ri * n + i, 2); addLab(c * n + i, l);
       }
     });
@@ -1160,7 +1249,7 @@
   // Every dealt puzzle has a case number: the recipe for it (story, size, level, which bank puzzle or seed), see engine caseCode.
   // Names are dealt fresh each time, so the same case can have different names. Make your own (MY) reopens only from this phone's log.
   function caseOf() {
-    if (!G || G.P.review) return null;
+    if (!G || G.P.review || G.P.free) return null; // a puzzle with a child's own clues has no case number: the number would deal our clues
     const P = G.P, story = G.custom ? 'MY' : TH.CODES[G.theme];
     if (!story) return null;
     const bank = G.difficulty === 'hard' || G.difficulty === 'fiendish';
@@ -1224,6 +1313,15 @@
     if (!G || G.solved) return;
     clearHintHighlights();
     const marks = [...G.marks].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return [x, y, v]; });
+    if (G.P.free) { // clues written by a child: the app can't read them, so it can only say whether a mark is wrong
+      const wrong = marks.filter(([x, y, v]) => (G.P.solution[x] === G.P.solution[y]) !== (v === 1));
+      if (wrong.length) {
+        sheet(`<h4>Something's not right</h4><p>At least one mark in your grid is wrong.</p>
+          <div class="row"><button id="hClose">Close</button><button class="primary" id="hShow">Show the wrong marks</button></div>`);
+        $('#hShow').onclick = () => { G.wrong = new Set(wrong.map(([x, y]) => key(x, y))); renderMarks(); closeSheet(); };
+      } else sheet(`<h4>No hints here</h4><p>These clues were written by hand, so only their writer can help. Nothing in your grid is wrong so far.</p><div class="row"><button id="hClose">Close</button></div>`);
+      $('#hClose').onclick = closeSheet; return;
+    }
     // hints in the story's own words ("Otis didn't order hummus"), not grid symbols
     const h = E.hint(G.P, marks, undefined, TH.voice(G.custom ? TH.custom(G.custom) : TH.byId(G.theme), G.P));
     G.hints++; save();
@@ -1371,7 +1469,7 @@
       if (el.id === 'mkAnc') MK.topic.anchor = el.value;
       saveMk(); preview();
     };
-    preview();
+    preview(); renderSetList();
   }
   // one example sentence per category, using the first name and word they've typed
   function preview() {
@@ -1394,7 +1492,7 @@
     }
   }
   $('#makeBack').onclick = () => renderHome();
-  $('#makeGo').onclick = () => {
+  const mkRun = then => {
     const size = mkSize(), [k, n] = SIZES[size];
     let diff = mkDiff(); if (!levelOk(diff, size)) diff = diff === 'easy' ? 'medium' : 'hard';
     const names = shuffled(TH.NAMES);
@@ -1413,12 +1511,16 @@
     if (chk.problems.length) { $('#makeMsg').innerHTML = chk.problems.map(p => `<p class="bad">${esc(p)}</p>`).join(''); $('#makeMsg').scrollIntoView({ block: 'center' }); return; }
     spec.names = chk.names; spec.words = chk.words;
     if (chk.warnings.length) toast(chk.warnings[0]);
-    makeCustom(spec, diff, k, n);
+    makeCustom(spec, diff, k, n, then);
   };
-  function makeCustom(spec, difficulty, k, n) {
+  $('#makeGo').onclick = () => mkRun();
+  // the same words, but the child writes the clues (the classroom setter)
+  $('#makeSet').onclick = () => mkRun((P, spec, difficulty, k, n) => { openSetter({ id: Date.now().toString(36), spec, difficulty, k, n, P, v: 2 }); saveSetter(); });
+  function makeCustom(spec, difficulty, k, n, then) {
     const theme = TH.custom(spec), size = k + 'x' + n;
     const go = P => {
       if (!P) { toast('Could not make that one, try again'); return; }
+      if (then) return then(P, spec, difficulty, k, n);
       start(P, { theme: 'custom', custom: spec, difficulty, seed: P.seed, k, n, marks: [], elapsed: 0, done: [], hints: 0 });
     };
     if (fromBank(difficulty, k, n)) {
@@ -1492,11 +1594,18 @@
     colCats.forEach((c, ci) => {
       b += T(x0 + ci * n * cs + n * cs / 2, gy + 24, P.cats[c].name.toUpperCase(), 18, { anchor: 'middle', weight: 700, fill: '#4a5566' });
       P.cats[c].items.forEach((it, i) => { const x = x0 + (ci * n + i) * cs + cs / 2 + LPX / 3; b += T(x, y0 - 10, it.name, LPX, { rot: true }); });
+      // the block lines carry on out through the labels
+      const bx = x0 + ci * n * cs;
+      for (let i = 1; i < n; i++) b += `<line x1="${bx + i * cs}" y1="${gy + CAT}" x2="${bx + i * cs}" y2="${y0}" stroke="#a39780" stroke-width="1.5"/>`;
+      b += `<path d="M${bx} ${y0}V${gy}H${bx + n * cs}V${y0}" fill="none" stroke="#1d2a3a" stroke-width="3"/>`;
     });
     rowCats.forEach((c, ri) => {
       const cy = y0 + ri * n * cs + n * cs / 2;
       b += T(gx + 24, cy, P.cats[c].name.toUpperCase(), 18, { anchor: 'middle', weight: 700, fill: '#4a5566', rot: true });
       P.cats[c].items.forEach((it, i) => { b += T(x0 - 10, y0 + (ri * n + i) * cs + cs / 2 + LPX / 3, it.name, LPX, { anchor: 'end' }); });
+      const by = y0 + ri * n * cs;
+      for (let i = 1; i < n; i++) b += `<line x1="${gx + CAT}" y1="${by + i * cs}" x2="${x0}" y2="${by + i * cs}" stroke="#a39780" stroke-width="1.5"/>`;
+      b += `<path d="M${x0} ${by}H${gx}V${by + n * cs}H${x0}" fill="none" stroke="#1d2a3a" stroke-width="3"/>`;
     });
     rowCats.forEach((rc, ri) => colCats.forEach((cc, ci) => {
       if (ri !== 0 && ci >= k - 1 - ri) return;
@@ -1585,6 +1694,202 @@
     $('#shPrint').onclick = () => { closeSheet(); printPages(!!settings.shareAnswers); };
   };
 
+  // ---------- classroom setter: the child writes the clues ----------
+  // The engine deals the answer. The grid shows a plan: ticks and crosses that are enough, with ordinary grid logic, to reach that one answer.
+  // The child writes whatever clues they like, taps the squares each clue gives (they turn green), and drags the clues into order.
+  // The app never reads or checks the wording, and nothing leaves the device: puzzles are kept in this browser only (lp.setters), with no account and no sharing.
+  let SE = null, seLay = null, seCells = new Map(), seTimer = 0;
+  const SE_BLANK = '_'.repeat(44) + ' ' + '_'.repeat(44);
+  const SE_IDEAS = ['… is …', '… isn’t …', 'Neither … nor …', 'Either … or …', 'Of … and …, one … and the other …', '… more than …', '… fewer than …'];
+  const setters = () => store.get('lp.setters') || [];
+  function saveSetter() { clearTimeout(seTimer); if (!SE) return; const all = setters().filter(s => s.id !== SE.id); all.unshift(SE); store.set('lp.setters', all.slice(0, 12)); }
+  const seShow = () => settings.setShow || (settings.setShow = { ans: false, ours: false, abc: false });
+  const seNew = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: '', cells: [] });
+  const seCount = s => { const c = (s.clues || []).filter(x => (x.text || '').trim()).length; return `${c} clue${c === 1 ? '' : 's'}`; };
+  // the same staircase as the play grid: every square, with its row and column
+  function seLayout(P) {
+    const n = P.n, k = P.k, colCats = [], rowCats = [0], rc = new Map();
+    for (let c = 1; c < k; c++) colCats.push(c);
+    for (let c = k - 1; c >= 2; c--) rowCats.push(c);
+    rowCats.forEach((rcat, ri) => colCats.forEach((cc, ci) => {
+      if (ri !== 0 && ci >= k - 1 - ri) return;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) rc.set(key(rcat * n + i, cc * n + j), { r: ri * n + i, c: ci * n + j, x: rcat * n + i, y: cc * n + j });
+    }));
+    return { colCats, rowCats, rc };
+  }
+  // The plan: a few ticks (more of them on easier levels) and just the crosses still needed, so that marking these squares
+  // and then using ordinary grid logic gives the one answer. Easy needs no locked pairs. Nothing spare is left in.
+  function sePlan(P, difficulty) {
+    const r = E.rng((P.seed ^ 0x5e77) >>> 0), n = P.n, k = P.k, sol = P.solution;
+    const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const ctx = E.makeCtx(P, [], () => [], difficulty === 'easy' ? 2 : 0);
+    const solved = ms => { const S = new E.State(P); for (const m of ms) S.mark(m[0], m[1], m[2]); return E.solve(P, [], 1, { state: S, ctx }).status === 'solved'; };
+    const cells = [...seLay.rc.values()], blk = x => Math.floor(x / n);
+    const all = cells.filter(o => sol[o.x] === sol[o.y]);
+    const share = { easy: 0.85, medium: 0.6, hard: 0.4, fiendish: 0.25 }[difficulty] || 0.6;
+    const ticks = mix(all.slice()).slice(0, Math.max(1, Math.round(share * (k - 1) * (n - 1)))).map(o => [o.x, o.y, 1]);
+    const swept = o => ticks.some(t => (t[0] === o.x && blk(t[1]) === blk(o.y)) || (t[1] === o.y && blk(t[0]) === blk(o.x)));
+    let set = ticks.concat(mix(cells.filter(o => sol[o.x] !== sol[o.y] && !swept(o))).map(o => [o.x, o.y, -1]));
+    if (!solved(set)) return all.map(o => [o.x, o.y, 1]); // shouldn't happen: fall back to every tick
+    for (const m of set.filter(m => m[2] === -1).concat(set.filter(m => m[2] === 1))) { const t = set.filter(x => x !== m); if (solved(t)) set = t; }
+    return set;
+  }
+  function openSetter(entry) {
+    SE = entry; seLay = seLayout(SE.P);
+    if (!SE.marks) SE.marks = sePlan(SE.P, SE.difficulty);
+    if (!SE.clues) { // a puzzle from the first version of the setter: keep what was typed
+      SE.clues = SE.P.clues.map(c => ((SE.own || {})[c.id] || '').trim()).filter(Boolean).map(t => Object.assign(seNew(), { text: t }));
+      delete SE.own; delete SE.done; SE.v = 2;
+    }
+    if (!SE.clues.length) SE.clues.push(seNew());
+    if (!SE.clues.some(c => c.id === SE.sel)) SE.sel = SE.clues[0].id;
+    renderSetter(); window.scrollTo(0, 0);
+  }
+  function seAdd(at) {
+    const c = seNew(); SE.clues.splice(at == null ? SE.clues.length : at, 0, c); SE.sel = c.id;
+    saveSetter(); renderSetter();
+    const ta = document.querySelector(`#setFacts li[data-id="${c.id}"] textarea`); if (ta) ta.focus();
+  }
+  // a tap on a planned square gives it to the chosen clue, or takes it back
+  function seTap(k2) {
+    const c = SE.clues.find(x => x.id === SE.sel); if (!c) return;
+    const at = c.cells.indexOf(k2); if (at >= 0) c.cells.splice(at, 1); else c.cells.push(k2);
+    saveSetter(); sePaint();
+  }
+  function renderSetter() {
+    ['#home', '#play', '#make'].forEach(id => $(id).classList.add('hidden')); $('#setter').classList.remove('hidden');
+    const P = SE.P, show = seShow(), n = P.n, L = seLay;
+    $('#setTitle').textContent = P.title;
+    document.querySelectorAll('#setShow button').forEach(b => { b.classList.toggle('on', !!show[b.dataset.t]); b.onclick = () => { show[b.dataset.t] = !show[b.dataset.t]; saveSettings(); renderSetter(); }; });
+    $('#setAdd').onclick = () => seAdd();
+    // grid: the planned squares can be tapped
+    const grid = $('#setGrid'); grid.innerHTML = ''; seCells = new Map();
+    const plan = new Set(SE.marks.map(m => key(m[0], m[1])));
+    const CAT = 18, FS = { normal: 1, large: 1.15, larger: 1.3 }[settings.textSize] || 1;
+    const longest = Math.max(...P.cats.flatMap(c => c.items.map(i => i.name.length))) + (show.abc ? 3 : 0);
+    const cols = L.colCats.length * n, rows = L.rowCats.length * n;
+    const wrapW = window.innerWidth >= 900 ? Math.min(window.innerWidth * 0.5, 620) : Math.min(window.innerWidth - 28, 640);
+    const { LAB, LABH, cs, two } = labFit(grid, longest, cols, wrapW, CAT, FS, show.abc ? 130 : 110, show.abc ? 22 * FS : 0);
+    grid.style.gridTemplateColumns = `${CAT}px ${LAB}px repeat(${cols}, ${cs}px)`;
+    grid.style.gridTemplateRows = `${CAT}px ${LABH}px repeat(${rows}, ${cs}px)`;
+    const put = (el, r, c, rs, cspan) => { el.style.gridRow = rs ? `${r} / span ${rs}` : r; el.style.gridColumn = cspan ? `${c} / span ${cspan}` : c; grid.appendChild(el); };
+    const lab = (x, cls, code) => {
+      const raw = P.cats[Math.floor(x / n)].items[x % n].name;
+      const l = document.createElement('div'); l.className = 'lab ' + cls + two(raw, cls.startsWith('col') ? LABH : LAB);
+      const nm = esc(raw);
+      l.innerHTML = !show.abc ? nm : cls.startsWith('col') ? `<b>${code}</b>${nm}` : `${nm}<b>${code}</b>`;
+      return l;
+    };
+    L.colCats.forEach((c, ci) => {
+      const cn = document.createElement('div'); cn.className = 'catname'; cn.textContent = P.cats[c].name; put(cn, 1, 3 + ci * n, 0, n);
+      for (let i = 0; i < n; i++) put(lab(c * n + i, 'col' + (i === 0 ? ' g0' : '') + (i === n - 1 ? ' g1' : ''), ci * n + i + 1), 2, 3 + ci * n + i);
+    });
+    L.rowCats.forEach((c, ri) => {
+      const cn = document.createElement('div'); cn.className = 'catname v'; cn.textContent = P.cats[c].name; put(cn, 3 + ri * n, 1, n, 0);
+      for (let i = 0; i < n; i++) put(lab(c * n + i, 'row' + (i === 0 ? ' g0' : '') + (i === n - 1 ? ' g1' : ''), String.fromCharCode(65 + ri * n + i)), 3 + ri * n + i, 2);
+    });
+    for (const [k2, o] of L.rc) {
+      const i = o.r % n, j = o.c % n, el = document.createElement('div');
+      el._base = 'cell' + (j === 0 ? ' bl' : '') + (i === 0 ? ' bt' : '') + (j === n - 1 ? ' br' : '') + (i === n - 1 ? ' bb' : '');
+      el.style.fontSize = Math.round(cs * 0.5) + 'px';
+      if (plan.has(k2)) { el._base += ' pl'; el.onclick = () => seTap(k2); }
+      put(el, 3 + o.r, 3 + o.c); seCells.set(k2, el);
+    }
+    // the child's clues
+    const ol = $('#setFacts'); ol.innerHTML = '';
+    SE.clues.forEach((c, i) => {
+      const li = document.createElement('li'); li.dataset.id = c.id;
+      li.innerHTML = `<div class="sh"><span class="sgrip" aria-label="Move">⋮⋮</span><b>${i + 1}</b><textarea rows="2" maxlength="300" placeholder="Your clue"></textarea><button class="sx" aria-label="Delete">✕</button></div>` +
+        (show.ours ? `<div class="sstart">${SE_IDEAS.map(s => `<button>${esc(s)}</button>`).join('')}</div>` : '');
+      const ta = li.querySelector('textarea'); ta.value = c.text || '';
+      const pick = () => { if (SE.sel !== c.id) { SE.sel = c.id; sePaint(); } };
+      li.onclick = pick; ta.onfocus = pick;
+      ta.oninput = () => { c.text = ta.value; clearTimeout(seTimer); seTimer = setTimeout(saveSetter, 400); };
+      ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); seAdd(SE.clues.indexOf(c) + 1); } };
+      li.querySelectorAll('.sstart button').forEach((b, j) => b.onclick = () => { ta.value = ta.value && !/\s$/.test(ta.value) ? ta.value + ' ' + SE_IDEAS[j] : ta.value + SE_IDEAS[j]; ta.oninput(); ta.focus(); });
+      const del = li.querySelector('.sx');
+      del.onclick = e => {
+        e.stopPropagation();
+        if ((c.text.trim() || c.cells.length) && !del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Delete?'; return; }
+        const at = SE.clues.indexOf(c); SE.clues.splice(at, 1);
+        if (!SE.clues.length) SE.clues.push(seNew());
+        SE.sel = SE.clues[Math.min(at, SE.clues.length - 1)].id; saveSetter(); renderSetter();
+      };
+      // drag the handle to change the order
+      const grip = li.querySelector('.sgrip');
+      grip.onpointerdown = e => {
+        e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        li.classList.add('drag');
+        grip.onpointermove = ev => {
+          const after = [...ol.children].filter(x => x !== li).find(x => { const b = x.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; }) || null;
+          if (li.nextSibling !== after) ol.insertBefore(li, after);
+        };
+        grip.onpointerup = grip.onpointercancel = () => {
+          grip.onpointermove = grip.onpointerup = grip.onpointercancel = null; li.classList.remove('drag');
+          const order = [...ol.children].map(x => x.dataset.id);
+          SE.clues.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+          [...ol.children].forEach((x, j) => { x.querySelector('.sh > b').textContent = j + 1; });
+          saveSetter();
+        };
+      };
+      ol.appendChild(li);
+    });
+    sePaint();
+  }
+  function sePaint() {
+    const P = SE.P, show = seShow(), cur = SE.clues.find(c => c.id === SE.sel);
+    const plan = new Map(SE.marks.map(m => [key(m[0], m[1]), m[2]])), cov = new Set(SE.clues.flatMap(c => c.cells)), hot = new Set(cur ? cur.cells : []);
+    const todo = SE.marks.filter(m => !cov.has(key(m[0], m[1]))).length;
+    $('#setSub').textContent = todo ? `${SE.marks.length - todo} of ${SE.marks.length} squares done` : 'Every square done';
+    for (const [k2, el] of seCells) {
+      const o = seLay.rc.get(k2), v = plan.get(k2) || (show.ans && P.solution[o.x] === P.solution[o.y] ? 2 : 0);
+      if (el._v !== v) { el.innerHTML = v > 0 ? TICK : v === -1 ? CROSS : ''; el._v = v; }
+      el.className = el._base + (v === 1 ? ' yes' : v === 2 ? ' yes ans' : v === -1 ? ' no' : '') + (cov.has(k2) ? ' cov' : '') + (hot.has(k2) ? ' sfc' : '');
+    }
+    document.querySelectorAll('#setFacts li').forEach(li => li.classList.toggle('sel', li.dataset.id === SE.sel));
+  }
+  // the puzzle with the child's clues: to play (typed clues only) or to print (an empty clue is a line to write on)
+  function seOwnP(forPlay) {
+    let list = SE.clues.map(c => (c.text || '').trim().replace(/\s+/g, ' '));
+    if (forPlay) list = list.filter(Boolean);
+    else if (!list.some(Boolean)) list = Array(Math.max(list.length, Math.min(12, SE.marks.length))).fill('');
+    return Object.assign({}, SE.P, { free: true, clues: list.map((t, i) => ({ id: i + 1, type: 'any', refs: [], text: t ? (forPlay ? esc(t) : t) : SE_BLANK })) });
+  }
+  $('#setBack').onclick = () => { saveSetter(); $('#setter').classList.add('hidden'); renderMake(); };
+  $('#setPlay').onclick = () => {
+    saveSetter(); const P2 = seOwnP(true); if (!P2.clues.length) { toast('Write a clue first'); return; } $('#setter').classList.add('hidden');
+    start(P2, { theme: 'custom', custom: SE.spec, difficulty: SE.difficulty, seed: P2.seed, k: SE.k, n: SE.n, marks: [], elapsed: 0, done: [], hints: 0 });
+  };
+  $('#setPrint').onclick = () => {
+    saveSetter();
+    sheet(`<h4>Print</h4><p>The grid and your clues. An empty clue gets a line to write on.</p>
+      <button class="sharebtn primary" id="spOne">Puzzle</button>
+      <button class="sharebtn" id="spTwo">Puzzle and answers</button>
+      <div class="row"><button id="hClose">Close</button></div>`);
+    const go = ans => {
+      closeSheet();
+      const P2 = seOwnP(false), area = $('#printArea');
+      area.innerHTML = [puzzlePage(P2, SE.difficulty)].concat(ans ? [answerPage(P2, SE.difficulty)] : []).join('');
+      const done = () => { area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      setTimeout(() => window.print(), 50);
+    };
+    $('#hClose').onclick = closeSheet; $('#spOne').onclick = () => go(false); $('#spTwo').onclick = () => go(true);
+  };
+  // saved puzzles, listed under Make your own (this browser only)
+  function renderSetList() {
+    const el = $('#setList'), all = setters(); if (!el) return;
+    el.innerHTML = all.length ? '<h4>Your puzzles</h4>' : '';
+    for (const s of all) {
+      const row = document.createElement('div'); row.className = 'setrow';
+      row.innerHTML = `<button class="sharebtn">${esc(s.P.title)}<small>${s.k}×${s.n} · ${LEVEL[s.difficulty] || s.difficulty} · ${seCount(s)}</small></button><button class="setdel" aria-label="Delete">✕</button>`;
+      row.querySelector('.sharebtn').onclick = () => openSetter(s);
+      const del = row.querySelector('.setdel');
+      del.onclick = () => { if (del.dataset.sure) { store.set('lp.setters', setters().filter(x => x.id !== s.id)); renderSetList(); } else { del.dataset.sure = 1; del.textContent = 'Delete?'; } };
+      el.appendChild(row);
+    }
+  }
+
   // ---------- how to solve ----------
   let learnFrom = null;
   function openLearn(sec) {
@@ -1612,8 +1917,8 @@
     el.style.gridTemplateRows = `${CAT}px ${LABH}px repeat(${rowCats.length * n}, ${CS}px)`;
     let h = '';
     const at = (r, c, rs, cs) => `grid-row:${rs ? r + ' / span ' + rs : r};grid-column:${cs ? c + ' / span ' + cs : c}`;
-    colCats.forEach((c, ci) => { h += `<div class="cn" style="${at(1, 3 + ci * n, 0, n)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l col${up ? ' up' : ''}" style="${at(2, 3 + ci * n + i)}">${x}</div>`); });
-    rowCats.forEach((c, ri) => { h += `<div class="cn v" style="${at(3 + ri * n, 1, n, 0)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l row" style="${at(3 + ri * n + i, 2)}">${x}</div>`); });
+    colCats.forEach((c, ci) => { h += `<div class="cn" style="${at(1, 3 + ci * n, 0, n)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l col${up ? ' up' : ''}${i === 0 ? ' g0' : ''}${i === g.cats[c][1].length - 1 ? ' g1' : ''}" style="${at(2, 3 + ci * n + i)}">${x}</div>`); });
+    rowCats.forEach((c, ri) => { h += `<div class="cn v" style="${at(3 + ri * n, 1, n, 0)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l row${i === 0 ? ' g0' : ''}${i === g.cats[c][1].length - 1 ? ' g1' : ''}" style="${at(3 + ri * n + i, 2)}">${x}</div>`); });
     rowCats.forEach((rc, ri) => colCats.forEach((cc, ci) => {
       if (ri !== 0 && ci >= k - 1 - ri) return;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
@@ -1642,8 +1947,8 @@
     gridEl.style.gridTemplateRows = `${CAT}px ${up ? 20 : LAB}px repeat(${rowCats.length * n}, ${CS}px)`;
     const at = (r, c, rs, cs) => `grid-row:${rs ? r + ' / span ' + rs : r};grid-column:${cs ? c + ' / span ' + cs : c}`;
     let h = '';
-    colCats.forEach((c, ci) => { h += `<div class="cn" style="${at(1, 3 + ci * n, 0, n)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l col${up ? ' up' : ''}" style="${at(2, 3 + ci * n + i)};${up ? 'font-size:15px;font-weight:600' : ''}">${x}</div>`); });
-    rowCats.forEach((c, ri) => { h += `<div class="cn v" style="${at(3 + ri * n, 1, n, 0)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l row" style="${at(3 + ri * n + i, 2)};${up ? 'font-size:15px;font-weight:600' : ''}">${x}</div>`); });
+    colCats.forEach((c, ci) => { h += `<div class="cn" style="${at(1, 3 + ci * n, 0, n)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l col${up ? ' up' : ''}${i === 0 ? ' g0' : ''}${i === g.cats[c][1].length - 1 ? ' g1' : ''}" style="${at(2, 3 + ci * n + i)};${up ? 'font-size:15px;font-weight:600' : ''}">${x}</div>`); });
+    rowCats.forEach((c, ri) => { h += `<div class="cn v" style="${at(3 + ri * n, 1, n, 0)}">${g.cats[c][0]}</div>`; g.cats[c][1].forEach((x, i) => h += `<div class="l row${i === 0 ? ' g0' : ''}${i === g.cats[c][1].length - 1 ? ' g1' : ''}" style="${at(3 + ri * n + i, 2)};${up ? 'font-size:15px;font-weight:600' : ''}">${x}</div>`); });
     const cells = [];
     rowCats.forEach((rc, ri) => colCats.forEach((cc, ci) => {
       if (ri !== 0 && ci >= k - 1 - ri) return;

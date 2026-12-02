@@ -39,6 +39,7 @@ function LPEngineFactory(root) {
       case 'any': return true; // no constraint (used to test whether a clue still adds anything)
       case 'same': return gs[0] === gs[1];
       case 'diff': return gs[0] !== gs[1];
+      case 'neither': return gs[0] !== gs[1] && gs[0] !== gs[2]; // refs [x, a, b]: neither a nor b goes with x
       case 'either': return (gs[0] === gs[1]) !== (gs[0] === gs[2]);
       case 'pair':
         return gs[0] !== gs[1] &&
@@ -295,7 +296,7 @@ function LPEngineFactory(root) {
 
   function tier2(S, ctx) {
     for (const c of ctx.clues) {
-      if (c.type === 'same' || c.type === 'diff') continue; // fully used at tier 1
+      if (c.type === 'same' || c.type === 'diff' || c.type === 'neither') continue; // fully used at tier 1
       const res = enumerate(S, [c], 20000);
       if (res.count === 0) { S.bad = true; return { tier: 2, rule: 'clue', clues: [c.id], marks: [] }; }
       if (res.marks.length) return { tier: 2, rule: 'clue', clues: [c.id], marks: applyMarks(S, res.marks) };
@@ -522,9 +523,17 @@ function LPEngineFactory(root) {
   // 7: Easy = clue-and-tick moves only (direct, sweep, last). Older versions still build their old puzzles (VERSIONS).
   // 8: Easy built around pair clues ("of A and B, one … and the other …"); strict up to 4×4, and at 4×5 / 4×6 Easy may
   //    also read across blocks and compare (no locked pairs), since strict Easy there needs 6–9 bare ticks.
-  const GEN_VERSION = 8, VERSIONS = [6, 7, 8];
+  // 9: no spare crosses: a "isn't" clue that one other clue already gives is dropped ("Tom is learning Morning Mood"
+  //    makes "Leo isn't learning Morning Mood" spare; "A was earlier than B" makes "A isn't B" spare). Otherwise as 8.
+  // 10 (Easy/Medium): no spare clues at all. Every clue must be needed at the puzzle's level, recipe clues included.
+  //    Trimming tries the most common kind of clue first, so a mix survives, but 1 time in 5 it trims in plain
+  //    random order (Nick: "everything in moderation, including moderation"). Two "isn't" clues about the same
+  //    thing may merge into "Neither Heidi nor Milo plays the flute".
+  // 11: Easy may read across blocks and compare at every size, not just 4×5 / 4×6 (Nick, 30 Nov: a 3×4 clue that only
+  //    saved a cross-block step felt spare). Locked pairs stay Medium.
+  const GEN_VERSION = 11, VERSIONS = [6, 7, 8, 9, 10, 11];
   // which Easy moves a puzzle may need (0 = all tier-1 moves): see tier1
-  function easyLevel(version, k, n) { return version < 7 ? 0 : version === 7 || k * n <= 16 ? 1 : 2; }
+  function easyLevel(version, k, n) { return version < 7 ? 0 : version === 7 || (version < 11 && k * n <= 16) ? 1 : 2; }
 
   // Hard, by size (categories x items). On the easiest route (best move at every sticking point):
   //   minHard  = two-clue moments the solve must need (Nick's favourite 4x5 had 9)
@@ -559,6 +568,59 @@ function LPEngineFactory(root) {
     };
   }
 
+  // A "X isn't Y" clue is spare when one other clue in the set already says so:
+  // a tick linking one of them to another item of the other's category, or an order clue between the same two.
+  function spareCross(c, cl, n) {
+    if (c.type !== 'diff') return false;
+    const ct = x => Math.floor(x / n), [a, b] = c.refs;
+    return cl.some(o => {
+      if (o === c) return false;
+      if (o.type === 'same') {
+        const [p, q] = o.refs;
+        return (p === a && q !== b && ct(q) === ct(b)) || (q === a && p !== b && ct(p) === ct(b)) ||
+               (p === b && q !== a && ct(q) === ct(a)) || (q === b && p !== a && ct(p) === ct(a));
+      }
+      if (o.type === 'less' || o.type === 'by') return o.refs.includes(a) && o.refs.includes(b);
+      return false;
+    });
+  }
+
+  // Engine 10: drop every clue the puzzle can do without. Each pass tries the kind of clue there's most of first,
+  // so the mix survives; 1 time in 5 it goes in plain random order instead, so now and then a puzzle leans one way.
+  function trimAll(cl, ok, r) {
+    const plain = r() < 0.2;
+    let kept = cl.slice(), changed = true;
+    while (changed) {
+      changed = false;
+      const count = {}; for (const c of kept) count[c.type] = (count[c.type] || 0) + 1;
+      const order = shuffle(kept.slice(), r);
+      if (!plain) order.sort((a, b) => count[b.type] - count[a.type]);
+      for (const c of order) {
+        const t = kept.filter(x => x !== c);
+        if (ok(t)) { kept = t; changed = true; break; }
+      }
+    }
+    return kept;
+  }
+  // "Heidi isn't the flute player" + "Milo isn't the flute player" -> "Neither Heidi nor Milo plays the flute".
+  // Only when the two others are from the same category; each such couple merges 2 times in 3.
+  function mergeNeither(cl, n, r) {
+    const ct = x => Math.floor(x / n), out = cl.slice();
+    const diffs = shuffle(out.filter(c => c.type === 'diff'), r), used = new Set();
+    for (let i = 0; i < diffs.length; i++) for (let j = i + 1; j < diffs.length; j++) {
+      const c = diffs[i], d = diffs[j];
+      if (used.has(c) || used.has(d)) continue;
+      const x = c.refs.find(v => d.refs.includes(v));
+      if (x == null) continue;
+      const a = c.refs.find(v => v !== x), b = d.refs.find(v => v !== x);
+      if (a === b || ct(a) !== ct(b) || r() >= 2 / 3) continue;
+      used.add(c); used.add(d);
+      out.splice(out.indexOf(c), 1, { type: 'neither', refs: [x, a, b] });
+      out.splice(out.indexOf(d), 1);
+    }
+    return out;
+  }
+
   // Items a reader actually sees named in the clue (not the hidden member lists of group/number clues)
   function shown(c) {
     if (c.type === 'oneOf' || c.type === 'noneOf' || c.type === 'setOrder') return [c.refs[0]];
@@ -587,7 +649,7 @@ function LPEngineFactory(root) {
       const at = decided(S) / total;
       let best = null, bestD = -1, level = 2;
       for (const c of clues) {
-        if (c.type === 'same' || c.type === 'diff') continue;
+        if (c.type === 'same' || c.type === 'diff' || c.type === 'neither') continue;
         const res = enumerate(S, [c], 20000);
         if (res.count <= 0 || !res.marks.length) continue;
         const C = tryMarks(S, res.marks), d = decided(C);
@@ -723,6 +785,8 @@ function LPEngineFactory(root) {
         const trial = kept.filter(x => x !== c);
         if (solves(trial, target)) kept = trial;
       }
+      // engine 10: then nothing spare at all (Hard trims everything further down anyway)
+      if (version >= 10 && target < 3) kept = trimAll(kept, c => solves(c, target), r);
       if (target > 1 && solves(kept, target - 1)) continue; // too easy for this level
       let lastRate = null;
       if (target === 3) {
@@ -732,6 +796,14 @@ function LPEngineFactory(root) {
         for (const c of shuffle(kept.slice(), r)) { const t = kept.filter(x => x !== c); if (solves(t, 3)) kept = t; }
         if (kept.length !== before) lastRate = route(P, kept, direct);
       }
+      // engine 9: drop any cross another single clue already gives (only if the puzzle still solves at its level)
+      if (version >= 9) {
+        const before = kept.length;
+        for (const c of kept.slice()) if (spareCross(c, kept, n)) { const t = kept.filter(x => x !== c); if (solves(t, target)) kept = t; }
+        if (target === 3 && kept.length !== before) lastRate = route(P, kept, direct);
+      }
+      // engine 10: two "isn't" clues about the same thing may become one "neither … nor" clue (same logic, one line)
+      if (version >= 10 && target < 3) kept = mergeNeither(kept, n, r);
       // finalise
       kept = shuffle(kept, r).map((c, i) => Object.assign({}, c, { id: i + 1 }));
       if (target === 3) {
@@ -761,7 +833,7 @@ function LPEngineFactory(root) {
   // mention, and the answer. Reskinning shuffles which item fills which slot in every category,
   // may flip the order (1st <-> last, "ahead" <-> "behind"), and dresses it in a theme. The logic is
   // identical, so uniqueness and difficulty carry over; to a person it's a new puzzle.
-  const SKEL_TYPES = new Set(['same', 'diff', 'either', 'pair', 'alldiff', 'less', 'by']);
+  const SKEL_TYPES = new Set(['same', 'diff', 'neither', 'either', 'pair', 'alldiff', 'less', 'by']);
   function toSkeleton(P) {
     return { k: P.k, n: P.n, sol: P.solution.slice(), hard: P.route ? P.route.hard : 0,
       last: P.route ? Math.round(P.route.lastHard * 100) / 100 : 0,

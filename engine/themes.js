@@ -14,7 +14,8 @@ function LPThemesFactory(root) {
   const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const an = s => (/^(?!uni|use|eu)[aeiou]/i.test(s) ? 'an ' : 'a ') + s.toLowerCase(); // "a unicorn", not "an unicorn"
 
-  // Nick's list (First Names.txt), minus words that misread in a clue. No two names in a puzzle share a first letter;
+  // Nick's list (First Names.txt), minus words that misread in a clue, and minus common Muslim names (Nick, 30 Nov:
+  // a random clue could pair them with ham, music and so on). No two names in a puzzle share a first letter;
   // names that match an item or the title are skipped (see pickNames).
   const NAMES = [
     'Aaron', 'Abigail', 'Ada', 'Adam', 'Adele', 'Agatha', 'Agnes', 'Aiden', 'Albert', 'Albie', 'Alexander', 'Alfie', 'Alice',
@@ -34,13 +35,13 @@ function LPThemesFactory(root) {
     'Joel', 'John', 'Jonah', 'Jonathan', 'Jordan', 'Joseph', 'Josh', 'Joshua', 'Jude', 'Julia', 'Julian', 'Julie', 'Justin',
     'Karl', 'Katie', 'Keith', 'Kenneth', 'Kevin', 'Kieran', 'Kirsty', 'Kyle', 'Laura', 'Layla', 'Leo', 'Leon', 'Lewis', 'Liam',
     'Lilly', 'Lily', 'Logan', 'Lola', 'Lottie', 'Louie', 'Louis', 'Lucas', 'Lucy', 'Luke', 'Lyla', 'Lyra', 'Mabel', 'Maeve',
-    'Maisie', 'Margot', 'Maria', 'Martha', 'Maryam', 'Mason', 'Matilda', 'Matthew', 'Max', 'Maya', 'Megan', 'Mia', 'Michael',
+    'Maisie', 'Margot', 'Maria', 'Martha', 'Mason', 'Matilda', 'Matthew', 'Max', 'Maya', 'Megan', 'Mia', 'Michael',
     'Millie', 'Milo', 'Molly', 'Morgan', 'Myles', 'Nadia', 'Nancy', 'Nathan', 'Niamh', 'Nick', 'Noah', 'Nora', 'Olive', 'Oliver',
-    'Olivia', 'Ollie', 'Omar', 'Oscar', 'Otis', 'Owen', 'Paige', 'Patrick', 'Penelope', 'Phoebe', 'Piers', 'Poppy', 'Quinn',
+    'Olivia', 'Ollie', 'Oscar', 'Otis', 'Owen', 'Paige', 'Patrick', 'Penelope', 'Phoebe', 'Piers', 'Poppy', 'Quinn',
     'Rachel', 'Ralph', 'Reggie', 'Reuben', 'Rhys', 'Robyn', 'Rohan', 'Roman', 'Ronnie', 'Rory', 'Rosie', 'Rowan', 'Ruby', 'Sam',
     'Samuel', 'Sara', 'Scarlett', 'Sean', 'Sebastian', 'Sienna', 'Sofia', 'Sophia', 'Sophie', 'Stanley', 'Susan', 'Tara', 'Teddy',
     'Thea', 'Theo', 'Theodore', 'Thomas', 'Tilly', 'Toby', 'Tom', 'Tommy', 'Uma', 'Vera', 'Victor', 'Violet', 'Wesley', 'William',
-    'Willow', 'Winston', 'Xavier', 'Yasmin', 'Yusuf', 'Zach', 'Zachary', 'Zara', 'Zoe',
+    'Willow', 'Winston', 'Xavier', 'Zach', 'Zachary', 'Zara', 'Zoe',
   ];
   const people = (name) => ({ id: 'person', name, person: true, items: NAMES.map(n => ({ name: n, tags: [] })) });
 
@@ -1849,6 +1850,12 @@ function LPThemesFactory(root) {
       switch (c.type) {
         case 'same': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` is ${item(b).say || item(b).name}` : `${subj(a)} ${who(b)}`; break; }
         case 'diff': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` isn't ${item(b).say || item(b).name}` : `${subj(a)} ${neg(b)}`; break; }
+        case 'neither': {
+          // refs [x, a, b], a and b from one category: "neither Heidi nor Milo plays the flute"
+          const [x, a, b] = R;
+          s = `neither ${subj(a)} nor ${subj(b, !isPerson(a))} ${who(x)}`;
+          break;
+        }
         case 'either': {
           const [a, b, d] = R;
           if (poss(a, b) && cat(b) === cat(d)) s = poss(a, b) + ` is either ${item(b).say || item(b).name} or ${item(d).say || item(d).name}`;
