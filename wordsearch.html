@@ -116,6 +116,44 @@
   .wsrow .wsopen { flex: 1; min-width: 0; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--ink); background: none; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wsrow .wsopen small { display: block; font-weight: 400; color: var(--ink2); font-size: 13px; }
   .wsrow .wsdel { padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--rule); background: none; color: var(--ink2); font-size: 13px; }
+  /* ---------- idea dice ("Stuck for an idea?"): the 3D code in dice/ is loaded only when this is opened ---------- */
+  #wsIdea { display: block; width: 100%; margin: -4px 0 14px; padding: 10px; border-radius: 10px; border: 1.5px dashed var(--ink); background: none; font-weight: 600; }
+  #wsHeadRow { display: flex; gap: 6px; align-items: center; justify-content: center; margin: 12px 0 -4px; }
+  #wsHead { flex: 0 1 440px; min-width: 0; font: inherit; font-weight: 700; font-size: calc(19px * var(--fs)); text-align: center; padding: 6px 8px; border: 0; border-bottom: 1.5px dashed var(--rule); background: none; color: var(--ink); }
+  #wsHeadX { width: 34px; height: 34px; flex: none; border-radius: 9px; border: 1.5px solid var(--rule); background: none; color: var(--ink2); font-size: 18px; line-height: 1; }
+  html.diceopen, html.diceopen body { overflow: hidden; }
+  #wsDice { position: fixed; inset: 0; z-index: 15; overflow: auto; background: var(--paper); padding: calc(8px + env(safe-area-inset-top)) 14px 24px; }
+  #wsDice .bar, .wdlayout { max-width: 1000px; margin-left: auto; margin-right: auto; }
+  .wdlayout { display: grid; gap: 12px; }
+  .wdmain, .wdside { min-width: 0; }
+  @media (min-width: 860px) { .wdlayout { grid-template-columns: 1fr 320px; gap: 28px; align-items: start; } }
+  #wdTray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #wdTray button { min-width: 0; padding: 8px 2px 6px; border-radius: 12px; border: 1.5px solid var(--rule); background: none; font-weight: 600; font-size: calc(14px * var(--fs)); line-height: 1.2; }
+  #wdTray button.on { border-color: var(--ink); background: var(--card); box-shadow: 2px 2px 0 var(--ink); }
+  #wdTray span { display: flex; justify-content: center; gap: 4px; margin-bottom: 5px; }
+  #wdTray i { width: 22px; height: 22px; border-radius: 5px; background-size: 60px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .28); }
+  .wdstage { position: relative; display: flex; align-items: flex-end; height: min(44vh, 400px); min-height: 190px; margin-top: 6px; }
+  #wdCanvas { flex: 1; min-width: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #wdCanvas.grab { cursor: grabbing; }
+  #wdIvy { flex: none; width: clamp(56px, 13vw, 124px); height: auto; margin: 0 0 12px; mix-blend-mode: multiply; pointer-events: none; }
+  #wdIvy.spin { animation: wdspin .55s linear infinite; }
+  @keyframes wdspin { to { transform: rotate(360deg); } }
+  #wdFlat { display: none; flex: 1; justify-content: center; align-items: center; gap: 14px; height: 100%; }
+  #wsDice.flat #wdCanvas { display: none; } #wsDice.flat #wdFlat { display: flex; }
+  .wdflatdie { width: min(30vw, 170px); aspect-ratio: 1; border-radius: 18px; border: 1.5px solid rgba(0, 0, 0, .35); background-size: cover; font-family: "WS Andika", sans-serif; font-weight: 700; font-size: clamp(15px, 3.6vw, 24px); line-height: 1.15; padding: 8px; box-shadow: 3px 4px 0 rgba(29, 42, 58, .25); }
+  #wdLine { margin: 4px 0 0; min-height: 1.3em; text-align: center; font-family: "WS Andika", sans-serif; font-weight: 700; font-size: clamp(24px, 5.2vw, 40px); line-height: 1.2; transition: opacity .15s; }
+  #wdLine.dim { opacity: .25; }
+  #wdNote { margin: 2px 0 0; min-height: 1.3em; text-align: center; font-family: "WS Andika", sans-serif; font-size: calc(18px * var(--fs)); color: var(--ink2); }
+  #wdRoll { display: block; max-width: 300px; margin: 8px auto 0; }
+  #wsDice #wsWords { min-height: 190px; margin-bottom: 10px; }
+  @media (min-width: 860px) { #wsDice #wsWords { min-height: 330px; } }
+  @media (max-width: 700px) {
+    #wdIvy { position: absolute; left: 0; bottom: 0; margin: 0; width: 60px; }
+    #wsDice.typing .bar, #wsDice.typing #wdTray, #wsDice.typing #wdIvy, #wsDice.typing #wdRoll, #wsDice.typing #wdNote { display: none; }
+    #wsDice.typing .wdstage { height: 84px; min-height: 0; margin-top: 0; }
+    #wsDice.typing #wdLine { font-size: 21px; }
+    #wsDice.typing .wdflatdie { width: 76px; font-size: 11px; border-radius: 10px; padding: 3px; }
+  }
   #toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; transition: transform .25s; z-index: 30; font-weight: 600; max-width: 90vw; text-align: center; }
   #toast.show { transform: translateX(-50%) translateY(0); }
   #printArea { display: none; }
@@ -139,6 +177,7 @@
   <div class="wslayout">
     <div class="wsside">
       <textarea id="wsWords" spellcheck="true" autocapitalize="off" placeholder="Type your words here" aria-label="Your words"></textarea>
+      <button id="wsIdea">Stuck for an idea?</button>
       <div class="wssize">
         <label>Across <input type="range" id="wsCols" min="5" max="20" step="1"> <b id="wsColsN"></b></label>
         <button id="wsLink" aria-label="Keep across and down together" title="Keep across and down together"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg></button>
@@ -156,6 +195,7 @@
     <div class="wsmain">
       <div id="wsMsg"></div>
       <div class="wsgridwrap"><div class="wsgrid" id="wsGrid"></div></div>
+      <div id="wsHeadRow" class="hidden"><input id="wsHead" maxlength="60" autocomplete="off" aria-label="Heading"><button id="wsHeadX" aria-label="Take the heading off">×</button></div>
       <ul class="wslist" id="wsList"></ul>
       <div class="wstools"><button id="wsMix">Mix again</button><button id="wsAns">Show answers</button></div>
       <div class="wsgo"><button class="makego" id="wsPlay">Play</button><button class="makego alt" id="wsPrint">Print</button></div>
@@ -171,6 +211,23 @@
   </div>
   <div class="wsgridwrap"><div class="wsgrid" id="wsPlayGrid"></div></div>
   <ul class="wslist" id="wsPlayList"></ul>
+</div>
+
+<div id="wsDice" class="hidden">
+  <div class="bar">
+    <button class="icon" id="wdClose" aria-label="Back to my word search">‹</button>
+    <div class="title"><h2>Stuck for an idea?</h2></div>
+  </div>
+  <div class="wdlayout">
+    <div class="wdmain">
+      <div id="wdTray"></div>
+      <div class="wdstage"><img id="wdIvy" alt=""><canvas id="wdCanvas" aria-label="Idea dice. Tap a dice to roll it, or drag it to turn it round."></canvas><div id="wdFlat"></div></div>
+      <p id="wdLine" aria-live="polite"></p>
+      <p id="wdNote"></p>
+      <button class="makego" id="wdRoll">Roll</button>
+    </div>
+    <div class="wdside" id="wdSide"><button class="makego alt" id="wdDone">Done</button></div>
+  </div>
 </div>
 
 <div class="sheet hidden" id="sheet"><div class="card" id="sheetCard"></div></div>
@@ -209,7 +266,7 @@
   const fontCss = id => (FONTS.find(f => f.id === id) || FONTS[0]).css;
 
   // ---------- state ----------
-  const S = Object.assign({ words: '', cols: 8, rows: 8, linked: true, level: 1, lower: false, outline: false, font: 'andika', answers: true }, store.get('lp.ws') || {});
+  const S = Object.assign({ words: '', cols: 8, rows: 8, linked: true, level: 1, lower: false, outline: false, font: 'andika', answers: true, head: '', dice: null }, store.get('lp.ws') || {});
   S.cols = clamp(S.cols | 0, MIN, MAX); S.rows = clamp(S.rows | 0, MIN, MAX);
   let W = S.W || null;   // the made grid: { id, cols, rows, cells: 'ABC…', placed: [{ show, letters, x, y, dx, dy }], left: [show], long: [show] }
   delete S.W;
@@ -389,9 +446,10 @@
       fs -= .3;
     }
     ncol = Math.max(1, Math.min(ncol, words.length || 1));
-    const listH = lines ? lines * fs * 1.55 + 8 : 0;
+    const head = String(S.head || '').trim(), headH = head && lines ? 11 : 0;
+    const listH = (lines ? lines * fs * 1.55 + 8 : 0) + headH;
     const cell = Math.min((PW - 2 * M) / w.cols, (PH - 2 * M - listH) / w.rows, 20);
-    return { land, PW, PH, M, words, fs, ncol, lines, colW, listH, cell };
+    return { land, PW, PH, M, words, fs, ncol, lines, colW, listH, cell, head, headH };
   }
   function renderMeter() {
     const words = parseWords(S.words), sq = S.cols * S.rows;
@@ -448,6 +506,11 @@
       say(`No room yet for ${W.left.map(s => `<b>${esc(showWord(s))}</b>`).join(', ')}.` + (g ? '' : ' Fewer or shorter words would fit.'), g && g[0], g && g[1]);
     }
   }
+  // the heading comes from the idea dice; it is printed above the word list and never goes into the grid
+  function renderHead() {
+    const h = $('#wsHead'); $('#wsHeadRow').classList.toggle('hidden', !S.head && document.activeElement !== h);
+    if (h.value !== S.head) h.value = S.head || ''; h.style.fontFamily = fontCss(S.font);
+  }
   function render() {
     renderMeter(); renderControls(); renderMsg();
     const el = $('#wsGrid');
@@ -456,6 +519,7 @@
     drawGrid(el, w, cellSize(el, w, 46), { outline: S.outline, marks });
     const list = $('#wsList'); list.style.fontFamily = fontCss(S.font);
     list.innerHTML = w.placed.map(p => `<li>${esc(showWord(p.show))}</li>`).join('');
+    renderHead();
     const ready = w.placed.length > 0;
     $('#wsPlay').disabled = $('#wsPrint').disabled = !ready;
     $('#wsPlay').style.opacity = $('#wsPrint').style.opacity = ready ? 1 : .4;
@@ -466,7 +530,7 @@
   function keep() {
     if (!W || !W.placed.length) return;
     const all = saved().filter(x => x.id !== W.id);
-    all.unshift({ id: W.id, when: Date.now(), words: S.words, level: S.level, lower: S.lower, outline: S.outline, font: S.font, W });
+    all.unshift({ id: W.id, when: Date.now(), words: S.words, head: S.head || '', level: S.level, lower: S.lower, outline: S.outline, font: S.font, W });
     store.set('lp.wsList', all.slice(0, KEEP)); renderSaved();
   }
   function renderSaved() {
@@ -478,7 +542,7 @@
       const open = document.createElement('button'); open.className = 'wsopen';
       open.innerHTML = `${esc(s.W.placed.map(p => p.show).join(', '))}<small>${s.W.cols} × ${s.W.rows} · ${s.W.placed.length} word${s.W.placed.length > 1 ? 's' : ''}</small>`;
       open.onclick = () => {
-        Object.assign(S, { words: s.words, level: s.level, lower: s.lower, outline: s.outline, font: s.font, cols: s.W.cols, rows: s.W.rows });
+        Object.assign(S, { words: s.words, head: s.head || '', level: s.level, lower: s.lower, outline: s.outline, font: s.font, cols: s.W.cols, rows: s.W.rows });
         W = s.W; $('#wsWords').value = S.words; save(); render(); window.scrollTo(0, 0);
       };
       const del = document.createElement('button'); del.className = 'wsdel'; del.textContent = 'Delete';
@@ -581,7 +645,8 @@
     s += `<g text-anchor="middle" font-size="${lf.toFixed(2)}" ${outline ? `fill="#fff" stroke="${INK}" stroke-width="${Math.max(.4, cell * .04).toFixed(2)}" stroke-linejoin="round" paint-order="stroke" font-weight="700"` : `fill="${INK}"`}>`;
     for (let y = 0; y < w.rows; y++) for (let x = 0; x < w.cols; x++) { const c = w.cells[y * w.cols + x]; s += `<text x="${(gx + (x + .5) * cell).toFixed(2)}" y="${(gy + (y + .5) * cell + lf * .35).toFixed(2)}">${S.lower ? c.toLowerCase() : c}</text>`; }
     s += '</g>';
-    const lx = (PW - L.ncol * L.colW) / 2, ly = gy + gh + 8 + fs;
+    if (L.headH) s += `<text x="${PW / 2}" y="${(gy + gh + 13).toFixed(2)}" text-anchor="middle" font-size="7" font-weight="700" fill="${INK}">${esc(L.head)}</text>`;
+    const lx = (PW - L.ncol * L.colW) / 2, ly = gy + gh + 8 + fs + L.headH;
     L.words.forEach((t, i) => {
       const cx = lx + (i % L.ncol) * L.colW, cy = ly + Math.floor(i / L.ncol) * fs * 1.55;
       s += `<rect x="${cx.toFixed(2)}" y="${(cy - fs * .78).toFixed(2)}" width="${(fs * .8).toFixed(2)}" height="${(fs * .8).toFixed(2)}" rx=".6" fill="none" stroke="${INK}" stroke-width=".3"/>`;
@@ -623,6 +688,36 @@
   $('#wsStyle').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.outline = b.dataset.o === 'outline'; save(); render(); };
   $('#wsFont').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.font = b.dataset.f; save(); render(); };
   $('#wsMix').onclick = build;
+  $('#wsHead').addEventListener('input', e => { S.head = e.target.value; save(); renderMeter(); });
+  $('#wsHead').addEventListener('blur', () => { S.head = String(S.head || '').trim(); save(); renderHead(); });
+  $('#wsHeadX').onclick = () => { S.head = ''; save(); render(); };
+
+  // ---------- idea dice ----------
+  // Nothing in dice/ is fetched until a child taps "Stuck for an idea?". While the panel is open the words box itself
+  // (not a copy) sits beside the dice, so the grid is being made behind as the child types.
+  const loadScript = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+  let diceLoad = null;
+  const wordsHome = document.createComment('words box'); $('#wsWords').before(wordsHome);
+  function openDice() {
+    $('#wdSide').prepend($('#wsWords'));
+    $('#wsDice').classList.remove('hidden'); document.documentElement.classList.add('diceopen');
+    if (window.WSDice && diceLoad === true) { window.WSDice.open(); return; }
+    if (diceLoad) return;
+    // the 3D code and the materials may fail on an old device or with no connection the first time: the flat dice still work
+    diceLoad = loadScript('dice/dice.js').then(() => Promise.all([loadScript('dice/three.min.js'), loadScript('dice/dice-data.js')]).catch(() => { })).then(() => {
+      diceLoad = true;
+      window.WSDice.start({ saved: S.dice, save: d => { S.dice = d; save(); }, head: t => { S.head = t; save(); renderHead(); renderMeter(); } });
+      if ($('#wsDice').classList.contains('hidden')) window.WSDice.close();
+    }, () => { diceLoad = null; closeDice(); toast('The dice will be here next time you are online.'); });
+  }
+  function closeDice() {
+    wordsHome.after($('#wsWords'));
+    $('#wsDice').classList.add('hidden'); document.documentElement.classList.remove('diceopen');
+    if (window.WSDice && diceLoad === true) window.WSDice.close();
+    render();
+  }
+  $('#wsIdea').onclick = openDice; $('#wdClose').onclick = closeDice; $('#wdDone').onclick = closeDice;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#wsDice').classList.contains('hidden')) closeDice(); });
   $('#wsAns').onclick = () => { S.answers = !S.answers; save(); render(); };
   $('#wsPlay').onclick = startPlay;
   let rs = null;
