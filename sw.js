@@ -1,4 +1,4 @@
-const CACHE = 'logic-puzzles-v36';
+const CACHE = 'logic-puzzles-v37';
 const FILES = ['./', './index.html', './wordsearch.html', './dice/dice.js', './dice/three.min.js', './dice/dice-data.js', './dice/ivy-standing.jpg', './dice/ivy-curled.jpg', './engine/engine.js', './engine/themes.js', './engine/bank.js', './engine/bank-big.js', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -11,9 +11,9 @@
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const SETS = [
     { id: 'everyday', name: 'Everyday', tex: 'ivory', ink: '#1d2a3a', flat: '#eee3c8',
-      dice: [['I love', "I don't like", 'funny', 'smelly', 'noisy', 'tiny'],
-             ['animals', 'foods', 'places', 'things at home', 'things at school', 'things you wear']],
-      line: (v, d) => v[0] < 2 ? `${d[1][v[1]]} ${d[0][v[0]]}` : `${d[0][v[0]]} ${d[1][v[1]]}` },
+      dice: [['I love', 'very big', 'funny', 'smelly', 'noisy', 'tiny'],
+             ['animals', 'foods', 'places', 'things at home', 'things at school', 'things in the garden']],
+      line: (v, d) => v[0] < 1 ? `${d[1][v[1]]} ${d[0][v[0]]}` : `${d[0][v[0]]} ${d[1][v[1]]}` },
     { id: 'thanme', name: 'Than me', tex: 'duckegg', ink: '#1a110b', flat: '#a9c9c8',
       dice: [['animals', 'people', 'things at home', 'things outside', 'things with wheels', 'characters in stories'],
              ['bigger than me', 'smaller than me', 'older than me', 'younger than me', 'faster than me', 'louder than me']],
@@ -23,10 +23,29 @@
              ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']],
       line: (v, d) => `${d[0][v[0]]} ${d[1][v[1]]}` },
     { id: 'story', name: 'Story', tex: 'ebony', ink: '#fbf1da', flat: '#2b2521',
-      dice: [['lost', 'magic', 'noisy', 'secret', 'tiny', 'hungry'],
-             ['cat', 'dog', 'dragon', 'pirate', 'robot', 'fairy'],
+      dice: [['cat', 'dog', 'dragon', 'pirate', 'robot', 'fairy'],
              ['in a castle', 'in the forest', 'in space', 'under the sea', 'in a cave', 'at school']],
-      line: (v, d) => `A ${d[0][v[0]]} ${d[1][v[1]]} ${d[2][v[2]]}`, note: 'Which words are in this story?' },
+      line: (v, d) => `A ${d[0][v[0]]} ${d[1][v[1]]}`, note: 'Which words are in this story?' },
+    // history: "Ways to travel when Grandma was little"
+    { id: 'longago', name: 'Long ago', tex: 'driftwood', ink: '#1d2a3a', flat: '#b6b1ae',
+      dice: [['toys', 'homes', 'ways to travel', 'things in a kitchen', 'things at school', 'clothes'],
+             ['in castle times', 'in Victorian times', 'when Grandma was little', 'today', 'in the future', 'long ago']],
+      line: (v, d) => `${d[0][v[0]]} ${d[1][v[1]]}` },
+    // seasons and weather: "Things you wear when it snows"
+    { id: 'seasons', name: 'Seasons', tex: 'jade', ink: '#fbf1da', flat: '#365548',
+      dice: [['things you wear', 'things you do', 'things you eat', 'things you see', 'animals you see', 'games you play'],
+             ['in spring', 'in summer', 'in autumn', 'in winter', 'when it rains', 'when it snows']],
+      line: (v, d) => `${d[0][v[0]]} ${d[1][v[1]]}` },
+    // position words: "Hiding under a bridge"
+    { id: 'hide', name: 'Hide and seek', tex: 'ruby', ink: '#fbf1da', flat: '#860e18',
+      dice: [['under', 'on top of', 'behind', 'beside', 'in front of', 'near'],
+             ['a bridge', 'a tree', 'a big rock', 'a shed', 'a castle', 'a hill']],
+      line: (v, d) => `Hiding ${d[0][v[0]]} ${d[1][v[1]]}` },
+    // something kind to do for someone: "A picnic for Grandma"
+    { id: 'forsomeone', name: 'For someone', tex: 'marble', ink: '#1d2a3a', flat: '#e0e0e4',
+      dice: [['a present for', 'a picnic for', 'a party for', 'a den for', 'a surprise for', 'a holiday for'],
+             ['Grandma', 'Granddad', 'a baby', 'my best friend', 'my teacher', 'a dragon']],
+      line: (v, d) => `${d[0][v[0]]} ${d[1][v[1]]}` },
   ];
   const $ = id => document.getElementById(id);
   const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -137,7 +156,7 @@
     const Y = new T.Vector3(0, 1, 0), X = new T.Vector3(1, 0, 0);
     const UPQ = [0, 1, 2, 3, 4, 5].map(k => basisQuat(k, Y, new T.Vector3(0, 0, -1)));   // face up, word upright for the reader
     let HH = 1; { const b = new T.Box3(); BLANK.forEach(p => { p.g.computeBoundingBox(); b.union(p.g.boundingBox); }); HH = (b.max.y - b.min.y) / 2; }
-    const SP = HH * 2.75, FLOAT = HH * .55;
+    const SP = HH * 3.6, FLOAT = HH * .55;
     const TILT = new T.Quaternion().setFromEuler(new T.Euler(-.5, .62, .14));
 
     let dice = [], bodyMat = null, token = 0, pending = null, running = false, last = 0;
@@ -302,10 +321,10 @@
     if (!vals || !idxs) { vals = cur.dice.map(() => 0); idxs = cur.dice.map((_, i) => i); }
     else vals = vals.slice();
     for (const i of idxs) vals[i] = face6();   // chosen here, so every face is equally likely
-    rolling = true; ivy(true); $('wdLine').classList.add('dim');
+    rolling = true; $('wdLine').classList.add('dim');
     const v = vals, set = cur;
     (G || flat).roll(idxs, v).then(() => {
-      rolling = false; ivy(false);
+      rolling = false;
       if (set !== cur) return;
       mem[cur.id] = v; showLine(); api.save({ set: cur.id, vals: v }); api.head(lineOf());
     });
@@ -321,11 +340,13 @@
       G = make3D();
       $('wsDice').classList.toggle('flat', !G);
       $('wdRoll').onclick = () => rollNow(null);
-      const im = $('wdIvy'); if (im) { im.onerror = () => { im.style.visibility = 'hidden'; }; new Image().src = 'dice/ivy-curled.jpg'; }
+      const im = $('wdIvy'); if (im) { im.onerror = () => { im.style.visibility = 'hidden'; }; new Image().src = 'dice/ivy-curled.jpg';
+        let curl = 0; im.onclick = () => { if (curl) return; ivy(true); curl = setTimeout(() => { curl = 0; ivy(false); }, 1100); }; }
       const ta = $('wsWords'), narrow = matchMedia('(max-width: 700px)');
       // on a phone the dice shrink to a strip while the child types; tap the strip to bring them back
-      ta.addEventListener('focus', () => { if (open && narrow.matches) $('wsDice').classList.add('typing'); });
-      ta.addEventListener('blur', () => $('wsDice').classList.remove('typing'));
+      let grow = 0;
+      ta.addEventListener('focus', () => { clearTimeout(grow); if (open && narrow.matches) $('wsDice').classList.add('typing'); });
+      ta.addEventListener('blur', () => { clearTimeout(grow); grow = setTimeout(() => $('wsDice').classList.remove('typing'), 350); });
       tray(); ivy(false); showLine();
       (G || flat).setDice(cur, vals);
       this.open();
