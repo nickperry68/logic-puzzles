@@ -301,7 +301,26 @@ function LPEngineFactory(root) {
       if (res.count === 0) { S.bad = true; return { tier: 2, rule: 'clue', clues: [c.id], marks: [] }; }
       if (res.marks.length) return { tier: 2, rule: 'clue', clues: [c.id], marks: applyMarks(S, res.marks) };
     }
+    if (ctx.wide) for (const c of ctx.clues) for (const sd of wideSides(c)) {
+      const marks = wideMarks(S, sd);
+      if (marks.length) return { tier: 2, rule: 'wide', clues: [c.id], marks: applyMarks(S, marks), focus: sd };
+    }
     return null;
+  }
+
+  // "Wide" (adult app; off unless the puzzle or caller asks for it, so the children's site is unchanged):
+  // a clue says X goes with A or B ("either"; or each side of "of A and B, one … and the other …").
+  // Anything already ruled out for both A and B is ruled out for X too. A one-clue move (Medium and up, never Easy).
+  function wideSides(c) {
+    const r = c.refs;
+    if (c.type === 'either') return [[r[0], r[1], r[2]]];
+    if (c.type === 'pair') return [[r[0], r[2], r[3]], [r[1], r[2], r[3]], [r[2], r[0], r[1]], [r[3], r[0], r[1]]];
+    return [];
+  }
+  function wideMarks(S, sd) {
+    const [x, a, b] = sd, cx = S.cat(x), marks = [];
+    for (let y = 0; y < S.N; y++) if (S.cat(y) !== cx && S.rel(y, x) === 0 && S.rel(y, a) === -1 && S.rel(y, b) === -1) marks.push([y, x, -1]);
+    return marks;
   }
 
   function linked(S, a, b) {
@@ -329,8 +348,8 @@ function LPEngineFactory(root) {
       return m;
     };
   }
-  function makeCtx(P, clues, direct, basic) {
-    return { clues, direct: direct || directOf(P), basic: basic === true ? 1 : basic || 0 };
+  function makeCtx(P, clues, direct, basic, wide) {
+    return { clues, direct: direct || directOf(P), basic: basic === true ? 1 : basic || 0, wide: wide != null ? !!wide : !!P.wide };
   }
 
   // Human-style solve. maxTier caps the techniques allowed.
@@ -382,7 +401,7 @@ function LPEngineFactory(root) {
   // ---------- generation ----------
   const TIER = { easy: 1, medium: 2, hard: 3, fiendish: 3 }; // Fiendish = Hard techniques, from the Fiendish bank
 
-  function buildPuzzle(theme, r, n, k) {
+  function buildPuzzle(theme, r, n, k, version) {
     const values = theme.anchor.values(n, r);
     const cats = [{ id: theme.anchor.id, name: theme.anchor.name, anchor: true,
       items: values.map(v => ({ name: theme.anchor.fmt(v), value: v, tags: [] })) }];
@@ -406,6 +425,9 @@ function LPEngineFactory(root) {
     const tagSets = [];
     cats.forEach((c, ci) => {
       if (ci === 0) return;
+      // engine 12: a list marked groupsUntil gives no group clues from the next version on (Race Day's car makers and towns)
+      const def = theme.cats.concat(theme.bigCats || []).find(t => t.id === c.id);
+      if (def && def.groupsUntil && version > def.groupsUntil) return;
       const tags = new Set(c.items.flatMap(i => i.tags || []));
       for (const t of tags) {
         const members = c.items.map((it, i) => (it.tags || []).includes(t) ? ci * n + i : -1).filter(x => x >= 0);
@@ -531,7 +553,9 @@ function LPEngineFactory(root) {
   //    thing may merge into "Neither Heidi nor Milo plays the flute".
   // 11: Easy may read across blocks and compare at every size, not just 4×5 / 4×6 (Nick, 30 Nov: a 3×4 clue that only
   //    saved a cross-block step felt spare). Locked pairs stay Medium.
-  const GEN_VERSION = 11, VERSIONS = [6, 7, 8, 9, 10, 11];
+  // 12 (11 Dec 2026): as 11, except that a list marked groupsUntil: 11 no longer gives group clues ("drove a British car" needed
+  //    outside knowledge). Only Race Day is marked, so every other story builds the same puzzles as 11.
+  const GEN_VERSION = 12, VERSIONS = [6, 7, 8, 9, 10, 11, 12];
   // which Easy moves a puzzle may need (0 = all tier-1 moves): see tier1
   function easyLevel(version, k, n) { return version < 7 ? 0 : version === 7 || (version < 11 && k * n <= 16) ? 1 : 2; }
 
@@ -655,6 +679,12 @@ function LPEngineFactory(root) {
         const C = tryMarks(S, res.marks), d = decided(C);
         if (d > bestD) { bestD = d; best = C; }
       }
+      if (ctx.wide) for (const c of clues) for (const sd of wideSides(c)) {
+        const marks = wideMarks(S, sd);
+        if (!marks.length) continue;
+        const C = tryMarks(S, marks), d = decided(C);
+        if (d > bestD) { bestD = d; best = C; }
+      }
       if (!best) {
         level = 3;
         for (let i = 0; i < clues.length; i++) for (let j = i + 1; j < clues.length; j++) {
@@ -688,7 +718,8 @@ function LPEngineFactory(root) {
     const r = rng(seed);
     const n = opts.n || 5;
     for (let attempt = 0; attempt < (opts.attempts || 250); attempt++) {
-      const P = buildPuzzle(theme, r, n, opts.k);
+      const P = buildPuzzle(theme, r, n, opts.k, version);
+      if (opts.wide) P.wide = true;
       const N = P.n * P.k;
       const sol = [];
       for (let i = 0; i < n; i++) sol.push(i);
@@ -868,6 +899,7 @@ function LPEngineFactory(root) {
     P.seed = seed;
     P.skeleton = opts.id || null;
     P.route = { hard: sk.hard, lastHard: sk.last };
+    if (opts.wide) P.wide = true;
     P.proof = solve(P, P.clues, 3).steps;
     if (theme.text) theme.text(P, r);
     return P;
@@ -887,6 +919,7 @@ function LPEngineFactory(root) {
       pair: 'Two of them share the same two options, so nobody else can have those',
       clue: `Apply ${cl} to what you know so far`,
       combine: `Combine ${cl}`,
+      wide: `${cl} says it goes with one of two; what's ruled out for both is ruled out for it`,
     }[step.rule];
     return `${why}: ${facts.join(', ')}`;
   }
@@ -906,6 +939,13 @@ function LPEngineFactory(root) {
   }
 
   function explain(P, S, step, clueList) {
+    if (step.rule === 'wide') {
+      const [, a, b] = step.focus, n = P.n, cat = x => Math.floor(x / n), facts = [];
+      const add = (y, z) => { if (cat(y) === cat(z)) return; const f = z < n ? [z, y, -1] : [y, z, -1];
+        if (!facts.some(g => g[0] === f[0] && g[1] === f[1])) facts.push(f); };
+      for (const [y] of step.marks) { add(y, a); add(y, b); }
+      return { facts };
+    }
     if (step.rule !== 'clue' && step.rule !== 'combine') return { facts: [] };
     const clues = step.clues.map(id => (clueList || P.clues).find(c => c.id === id));
     const refs = [];
@@ -981,6 +1021,7 @@ function LPEngineFactory(root) {
     pair: 'These two have the same two options left between them, so those two are taken: nobody else can have them.',
     clue: 'Apply this clue to what is already in your grid.',
     combine: 'These two clues work together.',
+    wide: 'This clue says one thing goes with one of two others, so anything ruled out for both of those is ruled out for it too.',
   };
 
 
@@ -1043,8 +1084,9 @@ function LPEngineFactory(root) {
     // what broke, in words
     function ending(T, broke) {
       if (V) {
-        if (broke.type === 'item') return `that leaves ${V.name(broke.x)} with no ${P.cats[0].name.toLowerCase()} at all`;
-        if (broke.type === 'group') return `that leaves no ${P.cats[broke.c].name.toLowerCase()} for ${V.name(broke.e)}`;
+        // said with the block, not the heading as a noun ("with no finished in at all" read badly)
+        if (broke.type === 'item') return `that leaves ${V.name(broke.x)} with no square left in the ${P.cats[0].name.toLowerCase()} block`;
+        if (broke.type === 'group') return `that leaves ${V.name(broke.e)} with no square left in the ${P.cats[broke.c].name.toLowerCase()} block`;
         if (broke.type === 'clue') return `clue ${broke.id} doesn't fit`;
         if (broke.type === 'clues') return `clues ${step.clues.join(' and ')} can't both be true`;
         return 'the grid contradicts itself';
@@ -1081,7 +1123,7 @@ function LPEngineFactory(root) {
       const all = o.length === n, opts = V.options(who, o, 1, 'or');
       const plain = br.every(b => !b.chain.length) && new Set(br.map(b => b.end)).size === 1;
       let out;
-      if (plain) out = all ? `${s}${r.chain.length ? ', ' + r.chain.join(', then ') + ',' : ','} ${br[0].end}, ${V.whatever}.`
+      if (plain) out = all ? `${s}${r.chain.length ? ', ' + r.chain.join(', then ') + ',' : ','} ${br[0].end}.`
         : `${s}${r.chain.length ? ', so' : ','} ${opts}, and ${br[0].end.replace(/^clue (\d+) doesn't fit$/, (_, id) => `${o.length > 2 ? 'none of those fits' : 'neither fits'} clue ${id}`)}.`;
       else {
         // "£4, £5 and £6 don't fit clue 8; with £7, clue 6 means …, and clue 8 doesn't fit"
@@ -1129,6 +1171,14 @@ function LPEngineFactory(root) {
       case 'direct': return `Clue ${c} tells you something straight away.`;
       case 'clue': return `Read clue ${c} against what your grid already shows.`;
       case 'combine': return `Put clues ${c} side by side.`;
+      case 'wide': {
+        if (f.length !== 3) return RULE_TEXT.wide;
+        const cat = x => Math.floor(x / P.n);
+        // A and B from one list, and only that list changes: "so the plumber is 27 or 38: cross off the other ages"
+        if (cat(f[1]) === cat(f[2]) && step.marks.every(mk => cat(mk[0]) === cat(f[1])))
+          return `Clue ${c} means ${V.options(f[0], [f[1], f[2]], 1, 'or')}, so cross off everything else in that list.`;
+        return `Clue ${c}: ${V.name(f[0])} goes with ${V.name(f[1])} or ${V.name(f[2], true)}. Anything ruled out for both of those is ruled out for ${V.name(f[0], true)} too.`;
+      }
       case 'sweep': return f.length ? `${V.cap(V.fact(f[0], f[1], 1))}, so cross off the rest of that row and column.` : RULE_TEXT.sweep;
       case 'last': return m ? `Look at ${V.name(m[0])} in the ${P.cats[Math.floor(m[1] / P.n)].name.toLowerCase()} block: only one square is left.` : RULE_TEXT.last;
       case 'transfer':
@@ -1190,7 +1240,25 @@ function LPEngineFactory(root) {
         }
       }
     }
-    const allFacts = ex.facts.concat(gridFacts);
+    // 11 Dec MOT: the facts listed must be enough, with the clues shown, to reach every mark. If they aren't, list the "isn't"
+    // facts too; if that still isn't enough, show both clues. No fact is listed twice, and the Why only names clues that are shown.
+    const sameFact = (f, g) => (f[0] === g[0] && f[1] === g[1]) || (f[0] === g[1] && f[1] === g[0]);
+    const uniq = fs => fs.filter((f, i) => fs.findIndex(g => sameFact(f, g)) === i);
+    let allFacts = uniq(ex.facts.concat(gridFacts)), whyStep = step;
+    if (rule !== step.rule) {
+      const byId = id => P.clues.find(c => c.id === id);
+      const local = shownClues.map(byId).concat(step.clues.filter(id => !shownClues.includes(id)).map(id => ({ type: 'any', refs: byId(id).refs })));
+      const enough = fs => {
+        const T = new State(P); for (const f of fs) T.mark(f[0], f[1], f[2]);
+        const res = enumerate(T, local, 200000); if (res.count <= 0) return false;
+        for (const m of res.marks) T.mark(m[0], m[1], m[2]);
+        return step.marks.every(m => T.rel(m[0], m[1]) === m[2]);
+      };
+      const more = uniq(allFacts.concat(hiddenFacts));
+      if (enough(allFacts)) whyStep = Object.assign({}, step, { clues: shownClues });
+      else if (enough(more)) { allFacts = more; whyStep = Object.assign({}, step, { clues: shownClues }); }
+      else { shownClues = step.clues; rule = step.rule; allFacts = uniq(ex.facts); }
+    }
     const items = new Set();
     for (const id of step.clues) for (const r of P.clues.find(c => c.id === id).refs) items.add(r);
     for (const m of step.marks) { items.add(m[0]); items.add(m[1]); }
@@ -1198,11 +1266,11 @@ function LPEngineFactory(root) {
     return {
       type: 'step', tier: step.tier, rule, clues: shownClues,
       look: V ? lookText(P, before, step, rule, shownClues, V) : rule === 'pair' ? pairText(P, before, step) : RULE_TEXT[rule],
-      facts: factLines(P, before, allFacts, V),
+      facts: [...new Set(factLines(P, before, allFacts, V))],
       factMarks: allFacts,
       marks: step.marks,
       conclusion: step.marks.map(([x, y, v]) => V ? V.cap(V.fact(x, y, v)) + '.' : `${label(P, x)} ${v === 1 ? '=' : '≠'} ${label(P, y)}`),
-      why: (step.rule === 'clue' || step.rule === 'combine') ? step.marks.slice(0, 3).map(m => whyNot(P, allFacts.concat(hiddenFacts), step, m, V)).filter(w => w && w.length <= (V ? 320 : 260)) : [],
+      why: (step.rule === 'clue' || step.rule === 'combine') ? step.marks.slice(0, 3).map(m => whyNot(P, allFacts, whyStep, m, V)).filter(w => w && w.length <= (V ? 320 : 260)) : [],
       items: [...items],
     };
   }
@@ -1244,7 +1312,7 @@ function LPEngineFactory(root) {
     return out;
   }
 
-  const api = { caseCode, parseCase, CASE_SEED, SKEL_TYPES, toSkeleton, reskin, route, recipe, shown, GEN_VERSION, VERSIONS, easyLevel, hardBar, deepSteps, rng, generate, solve, countSolutions, State, enumerate, stepText, label, clueHolds, makeCtx, explain, factLines, hint };
+  const api = { caseCode, parseCase, CASE_SEED, SKEL_TYPES, toSkeleton, reskin, route, recipe, shown, GEN_VERSION, VERSIONS, easyLevel, hardBar, deepSteps, rng, generate, solve, countSolutions, State, enumerate, stepText, label, clueHolds, makeCtx, explain, factLines, hint, wideSides, wideMarks };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LPEngine = api;
 }

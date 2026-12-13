@@ -668,6 +668,7 @@
       <li><b>Same person.</b> If Lily won, and the winner wore green, then Lily wore green.</li>
       <li><b>Before and after.</b> If Lily beat Sam, Lily wasn't last and Sam didn't win.</li>
       <li><b>Two people, two things.</b> Sometimes you know two people have the same two things between them, but not who has which. That's fine. You still know nobody else can have those two things.</li>
+      <li id="lc-either"><b>Either… or.</b> “Lily had either the cat or the dog” means one of them and not both. So Lily had nothing else from that list: cross off the rest. And anything that's ruled out for both the cat and the dog is ruled out for Lily too. If the clue names two people (“the winner was either Lily or the girl in green”), they are two different people.</li>
       <li><b>Stuck?</b> Pick a square and ask: what if this is a ✓? Follow the clues. If that breaks a rule or a clue, it can't be a ✓. Put a ✕.</li>
     </ol>
   </section>
@@ -710,6 +711,13 @@
 
 <script src="engine/engine.js"></script>
 <script src="engine/themes.js"></script>
+<script src="engine/pack2.js"></script>
+<script src="engine/pack3.js"></script>
+<script src="engine/pack4.js"></script>
+<script src="engine/pack5.js"></script>
+<script src="engine/pack6.js"></script>
+<script src="engine/pack7.js"></script>
+<script src="engine/pack8.js"></script>
 <script src="engine/bank.js"></script>
 <script src="engine/bank-big.js"></script>
 <script>
@@ -753,6 +761,8 @@
   const TICK = '<svg viewBox="0 0 24 24"><path d="M4.5 12.8l4.6 4.7L19.8 6.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CROSS = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const key = (x, y) => x < y ? x + ',' + y : y + ',' + x;
+  // items named in clues and hints arrive wrapped in \uE000 ... \uE001 (engine/themes.js): shown in italics
+  const ital = h => String(h).replace(/\uE000/g, '<i>').replace(/\uE001/g, '</i>').replace(/<\/i> <i>/g, ' ');
   const fmtTime = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
   function toast(msg) {
@@ -918,7 +928,7 @@
   const Gen = (() => {
     let worker = null;
     try {
-      const src = `${LPEngineFactory}\nLPEngineFactory(self);\n${LPThemesFactory}\nLPThemesFactory(self);\n(${workerMain})();`;
+      const src = `${LPEngineFactory}\nLPEngineFactory(self);\n${LPThemesFactory}\nLPThemesFactory(self);\n${typeof LPPack2Factory === 'function' ? LPPack2Factory + '\nLPPack2Factory(self);\n' : ''}${typeof LPPack3Factory === 'function' ? LPPack3Factory + '\nLPPack3Factory(self);\n' : ''}${typeof LPPack4Factory === 'function' ? LPPack4Factory + '\nLPPack4Factory(self);\n' : ''}${typeof LPPack5Factory === 'function' ? LPPack5Factory + '\nLPPack5Factory(self);\n' : ''}${typeof LPPack6Factory === 'function' ? LPPack6Factory + '\nLPPack6Factory(self);\n' : ''}${typeof LPPack7Factory === 'function' ? LPPack7Factory + '\nLPPack7Factory(self);\n' : ''}${typeof LPPack8Factory === 'function' ? LPPack8Factory + '\nLPPack8Factory(self);\n' : ''}(${workerMain})();`;
       worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
     } catch (e) { worker = null; }
     const ready = new Map();   // key -> P (made ahead)
@@ -1184,7 +1194,7 @@
     const ol = $('#clues'); ol.innerHTML = '';
     for (const c of G.P.clues) {
       const li = document.createElement('li'); li.dataset.id = c.id;
-      li.innerHTML = `<b>${c.id}</b><span>${c.text}</span>`;
+      li.innerHTML = `<b>${c.id}</b><span>${ital(c.text)}</span>`;
       li.classList.toggle('done', G.done.has(c.id));
       li.onclick = () => { G.done.has(c.id) ? G.done.delete(c.id) : G.done.add(c.id); li.classList.toggle('done'); save(); };
       ol.appendChild(li);
@@ -1326,8 +1336,11 @@
       $('#hClose').onclick = closeSheet; return;
     }
     // hints in the story's own words ("Otis didn't order hummus"), not grid symbols
-    const h = E.hint(G.P, marks, undefined, TH.voice(G.custom ? TH.custom(G.custom) : TH.byId(G.theme), G.P));
+    // hints may read an either/or clue plainly ("it's one of these two, so cross off the rest"): the engine's wide move, for hints only.
+    // The puzzle itself is made and stored as before, so case numbers are unchanged.
+    const h = E.hint(Object.assign({}, G.P, { wide: true }), marks, undefined, TH.voice(G.custom ? TH.custom(G.custom) : TH.byId(G.theme), G.P));
     G.hints++; save();
+    if (h.type === 'step') { h.look = ital(h.look); h.facts = h.facts.map(ital); h.conclusion = h.conclusion.map(ital); h.why = (h.why || []).map(ital); }
     if (h.type === 'mistake') {
       sheet(`<h4>Something's not right</h4><p>At least one mark in your grid is wrong, so any hint from here would mislead you.</p>
         <div class="row"><button id="hClose">Close</button><button class="primary" id="hShow">Show the wrong marks</button></div>`);
@@ -1345,7 +1358,7 @@
     for (const x of h.items) (labEls.get(x) || []).forEach(el => el.classList.add('hl'));
     const clueChips = h.clues.length ? `<p>${h.clues.map(id => `<span class="chip">Clue ${id}</span>`).join('')}</p>` : '';
     const usesFacts = h.rule === 'clue' || h.rule === 'combine';
-    const sec = { direct: 'l-1', sweep: 'l-1', last: 'l-1', pair: 'l-2', transfer: 'l-2', compare: 'l-2', clue: 'l-2', combine: 'l-3' }[h.rule] || 'l-grid';
+    const sec = { direct: 'l-1', sweep: 'l-1', last: 'l-1', pair: 'l-2', transfer: 'l-2', compare: 'l-2', clue: 'l-2', combine: 'l-3', wide: 'lc-either' }[h.rule] || 'l-grid';
     const how = `<button class="howlink" data-sec="${sec}">How does this kind of move work?</button>`;
     let body = `<div class="lvl">Hint · step 1 of 3</div><h4>Where to look</h4>${clueChips}<p>${h.look}</p>${how}`;
     if (level >= 2 && usesFacts) {
@@ -1543,7 +1556,7 @@
   const PW = 1240, PH = 1754, PM = 90;
   const SANS = 'Segoe UI, Roboto, Helvetica, Arial, sans-serif', SERIF = 'Georgia, Palatino, serif';
   const mctx = document.createElement('canvas').getContext('2d');
-  const measure = (t, px, font) => { mctx.font = `${px}px ${font || SANS}`; return mctx.measureText(t).width; };
+  const measure = (t, px, font) => { mctx.font = `${px}px ${font || SANS}`; return mctx.measureText(String(t).replace(/[\uE000\uE001]/g, '')).width; };
   function wrap(text, px, width, font) {
     const out = []; let line = '';
     for (const w of String(text).split(' ')) {
@@ -1553,7 +1566,7 @@
     if (line) out.push(line);
     return out;
   }
-  const T = (x, y, txt, px, o) => `<text x="${x}" y="${y}" font-size="${px}" font-family="${(o && o.font) || SANS}"${o && o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o && o.weight ? ` font-weight="${o.weight}"` : ''} fill="${(o && o.fill) || '#1d2a3a'}"${o && o.rot ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${esc(txt)}</text>`;
+  const T = (x, y, txt, px, o) => `<text x="${x}" y="${y}" font-size="${px}" font-family="${(o && o.font) || SANS}"${o && o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o && o.weight ? ` font-weight="${o.weight}"` : ''} fill="${(o && o.fill) || '#1d2a3a'}"${o && o.rot ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${esc(txt).replace(/\uE000/g, '<tspan font-style="italic">').replace(/\uE001/g, '</tspan>')}</text>`;
   function pageFrame(body, foot) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}"><rect width="${PW}" height="${PH}" fill="#fff"/>${body}` +
       T(PW / 2, PH - 50, foot, 20, { anchor: 'middle', fill: '#8b8f96' }) + '</svg>';

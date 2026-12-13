@@ -12,7 +12,7 @@ function LPThemesFactory(root) {
   const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   const lc = s => s.toLowerCase();
   const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const an = s => (/^(?!uni|use|eu)[aeiou]/i.test(s) ? 'an ' : 'a ') + s.toLowerCase(); // "a unicorn", not "an unicorn"
+  const an = s => (/^\uE000?(?!uni|use|eu)[aeiou]/i.test(s) ? 'an ' : 'a ') + s.toLowerCase(); // "a unicorn", not "an unicorn"
 
   // Nick's list (First Names.txt), minus words that misread in a clue, and minus common Muslim names (Nick, 30 Nov:
   // a random clue could pair them with ham, music and so on). No two names in a puzzle share a first letter;
@@ -71,7 +71,7 @@ function LPThemesFactory(root) {
   // every item category a story has: bigCats only come into play with five categories (5×5, 5×6), so 4-category puzzles are unchanged
   const catsOf = t => t.cats.concat(t.bigCats || []);
 
-  const anTag = t => (/^(?!uni|use|eu)[aeiou]/i.test(t) ? 'an ' : 'a ') + t;
+  const anTag = t => (/^\uE000?(?!uni|use|eu)[aeiou]/i.test(t) ? 'an ' : 'a ') + t;
 
   const sandwich = {
     id: 'sandwich', title: 'The Corner Deli', k: 4,
@@ -136,7 +136,7 @@ function LPThemesFactory(root) {
     },
     cats: [
       people('Driver'),
-      { id: 'car', name: 'Car',
+      { id: 'car', name: 'Car', groupsUntil: 11, // no "drove a British car" clues from engine 12 (outside knowledge)
         who: i => `drove the ${i.name}`, neg: i => `didn't drive the ${i.name}`,
         subj: i => `the ${i.name} driver`,
         tagA: (t) => `drove ${anTag(t)} car`, tagNo: t => `didn't drive ${anTag(t)} car`,
@@ -145,7 +145,7 @@ function LPThemesFactory(root) {
           { name: 'Ferrari', tags: ['Italian'] }, { name: 'Maserati', tags: ['Italian'] },
           { name: 'McLaren', tags: ['British'] }, { name: 'Lotus', tags: ['British'] }, { name: 'Alpine', tags: [] },
         ] },
-      { id: 'town', name: 'Hometown',
+      { id: 'town', name: 'Hometown', groupsUntil: 11, // no "is from a seaside town" clues from engine 12
         who: i => `is from ${i.name}`, neg: i => `isn't from ${i.name}`,
         subj: i => `the driver from ${i.name}`,
         tagA: (t, pl) => `${pl ? 'are' : 'is'} from ${anTag(t)} town`, tagNo: t => `isn't from ${anTag(t)} town`,
@@ -890,7 +890,7 @@ function LPThemesFactory(root) {
     ],
     bigCats: [
       { id: 'jersey', name: 'Jersey', noun: 'jersey colour',
-        who: i => `wore a ${i.say || lc(i.name)} jersey`, neg: i => `didn't wear a ${i.say || lc(i.name)} jersey`,
+        who: i => `wore ${anTag(i.say || lc(i.name))} jersey`, neg: i => `didn't wear ${anTag(i.say || lc(i.name))} jersey`,
         subj: i => `the rider in the ${i.say || lc(i.name)} jersey`,
         items: list(['Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Pink', 'Purple', 'Black', 'White', 'Grey']) },
     ],
@@ -1784,23 +1784,35 @@ function LPThemesFactory(root) {
     const cat = x => Math.floor(x / n);
     const item = x => P.cats[cat(x)].items[x % n];
     const isPerson = x => !!P.cats[cat(x)].person;
+    // Italics (12 Dec 2026): in a story with italics on, every item named in a clue or a hint is wrapped, word by word, in the
+    // private characters \uE000 ... \uE001, which the page turns into italic text. A leading a / an / the / some stays plain.
+    // Names, numbers and the ordering are never marked. The adult app marks its own items (styled), so they are left alone.
+    const markWords = s => String(s).split(' ').map(w => w ? '\uE000' + w + '\uE001' : w).join(' ');
+    const marked = it => {
+      if (!theme.italics || it.styled || it.marked) return it;
+      const o = Object.assign({}, it, { name: markWords(it.name), marked: true });
+      if (it.say) { const m = String(it.say).match(/^(a pair of |a set of |a |an |the |some )?([\s\S]*)$/i); o.say = (m[1] || '') + markWords(m[2]); }
+      if (it.own) o.own = marked(it.own);
+      return o;
+    };
+    const said = x => { const it = marked(item(x)); return it.say || it.name; };
     const who = x => {
       const c = cat(x);
       if (c === 0) return theme.anchor.who(item(x).value);
       if (isPerson(x)) return `${theme.copula} ${item(x).name}`;
-      return defs[c].who(item(x));
+      return defs[c].who(marked(item(x)));
     };
     const neg = x => {
       const c = cat(x);
       if (c === 0) return theme.anchor.neg(item(x).value);
       if (isPerson(x)) return `${theme.copula}n't ${item(x).name}`;
-      return defs[c].neg(item(x));
+      return defs[c].neg(marked(item(x)));
     };
     const subj = (x, short) => {
       if (isPerson(x)) return item(x).name;
       const c = cat(x);
       if (c === 0 && theme.anchor.subj) return theme.anchor.subj(item(x).value);
-      if (c > 0 && defs[c].subj) return defs[c].subj(item(x));
+      if (c > 0 && defs[c].subj) return defs[c].subj(marked(item(x)));
       return `the ${short ? 'one' : theme.entity} who ${who(x)}`;
     };
     // "Your own topic" categories read best with a name in front: "Amy's spelling word is rhythm"
@@ -1808,7 +1820,7 @@ function LPThemesFactory(root) {
     const cap = s => s.charAt(0).toUpperCase() + s.slice(1) + '.';
     const list = xs => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
     const personFirst = (a, b) => (isPerson(b) && !isPerson(a)) ? [b, a] : [a, b];
-    return { n, defs, cat, item, isPerson, who, neg, subj, poss, cap, list, personFirst };
+    return { n, defs, cat, item, said, isPerson, who, neg, subj, poss, cap, list, personFirst };
   }
 
   // The story's voice for hints: every fact as a plain sentence ("Otis didn't order hummus"), so hints read like a person, not a grid.
@@ -1828,7 +1840,7 @@ function LPThemesFactory(root) {
     };
     const fact = (x, y, v) => {
       const [a, b] = g.personFirst(x, y), p = g.poss(a, b);
-      if (p) return p + (v === 1 ? ' is ' : " isn't ") + (g.item(b).say || g.item(b).name);
+      if (p) return p + (v === 1 ? ' is ' : " isn't ") + g.said(b);
       return `${g.subj(a)} ${v === 1 ? g.who(b) : g.neg(b)}`;
     };
     return {
@@ -1842,14 +1854,14 @@ function LPThemesFactory(root) {
   }
 
   function attachText(theme, P, r) {
-    const { n, defs, cat, item, isPerson, who, neg, subj, poss, cap, list, personFirst } = grammar(theme, P);
+    const { n, defs, cat, item, said, isPerson, who, neg, subj, poss, cap, list, personFirst } = grammar(theme, P);
 
     for (const c of P.clues) {
       const R = c.refs;
       let s;
       switch (c.type) {
-        case 'same': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` is ${item(b).say || item(b).name}` : `${subj(a)} ${who(b)}`; break; }
-        case 'diff': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` isn't ${item(b).say || item(b).name}` : `${subj(a)} ${neg(b)}`; break; }
+        case 'same': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` is ${said(b)}` : `${subj(a)} ${who(b)}`; break; }
+        case 'diff': { const [a, b] = personFirst(R[0], R[1]); s = poss(a, b) ? poss(a, b) + ` isn't ${said(b)}` : `${subj(a)} ${neg(b)}`; break; }
         case 'neither': {
           // refs [x, a, b], a and b from one category: "neither Heidi nor Milo plays the flute"
           const [x, a, b] = R;
@@ -1858,7 +1870,7 @@ function LPThemesFactory(root) {
         }
         case 'either': {
           const [a, b, d] = R;
-          if (poss(a, b) && cat(b) === cat(d)) s = poss(a, b) + ` is either ${item(b).say || item(b).name} or ${item(d).say || item(d).name}`;
+          if (poss(a, b) && cat(b) === cat(d)) s = poss(a, b) + ` is either ${said(b)} or ${said(d)}`;
           else if (!isPerson(b) && !isPerson(d)) {
             // "is either 44 or 31" rather than "either is 44 or is 31" when both start with the same verb
             // phrasal verbs keep their particle: "put out either peanuts or fat balls", "sold out either at 10am or at 2pm"
@@ -1877,6 +1889,13 @@ function LPThemesFactory(root) {
             s = v > 0
               ? `${subj(a)} ${wb.slice(0, v).join(' ')} either ${mid(wb)} or ${mid(wd)}${tail}`
               : `${subj(a)} either ${who(b)} or ${who(d)}`;
+            // two different lists: say it's one or the other (12 Dec 2026: a careful reader took "or" to allow both)
+            if (cat(b) !== cat(d)) s += ', but not both';
+          }
+          else if (cat(b) !== cat(d)) {
+            // a name and a description: worded like the "one ... and the other" clues, which everyone reads as two different people
+            const [p, q] = isPerson(d) ? [d, b] : [b, d];
+            s = `of ${subj(p)} and ${subj(q, !isPerson(p))}, one ${who(a)}`;
           }
           else s = `${subj(a)} ${theme.copula} either ${subj(b)} or ${subj(d, !isPerson(b))}`;
           break;
@@ -1972,13 +1991,13 @@ function LPThemesFactory(root) {
     museum: "Friends visit the museum on a rainy Saturday, each staying a different length of time.",
     craftfair: "Makers each have a table at the Christmas craft fair.",
   };
-  for (const t of THEMES) { t.text = (P, r) => attachText(t, P, r); t.pickNames = (order, n, P) => pickNames(order, n, P, t); t.blurb = BLURBS[t.id]; }
+  for (const t of THEMES) { t.italics = true; t.text = (P, r) => attachText(t, P, r); t.pickNames = (order, n, P) => pickNames(order, n, P, t); t.blurb = BLURBS[t.id]; }
 
   // ---------- Make your own ----------
   // The player's own words go into a scenario (its sentences and numbers stay fixed) or into "Your own topic"
   // (categories they name themselves). Only the words change: the skeletons and the logic are the same as ever.
   const SENT = '\u0001';
-  const article = w => /^(a|an|the|some|my|our|his|her|their|two|three|four|five|six)\s/i.test(w) ? '' : (/^(?!uni|use|eu)[aeiou]/i.test(w) ? 'an ' : 'a ');
+  const article = w => /^(a|an|the|some|my|our|his|her|their|two|three|four|five|six)\s/i.test(w) ? '' : (/^\uE000?(?!uni|use|eu)[aeiou]/i.test(w) ? 'an ' : 'a ');
   // a category's sentence with a gap for the word: "saw a ___", "ordered the ___ cake"
   function frame(def, key) {
     if (!def[key]) return null;
@@ -1989,7 +2008,8 @@ function LPThemesFactory(root) {
     return null;
   }
   const fillIn = (tpl, w) => tpl.replace(/\ba(n?) \u0001/, () => article(w) + SENT).split(SENT).join(w);
-  const tidy = w => String(w || '').replace(/\s+/g, ' ').trim();
+  // < and > are dropped from anything a player types, so their words can never be read by the page as code
+  const tidy = w => String(w || '').replace(/[<>\uE000\uE001]/g, '').replace(/\s+/g, ' ').trim();
   // in the grid: "Hedgehog"; in the clues: what they typed, "a hedgehog"
   const cell = w => ({ name: Cap(w.replace(/^(a|an|the|some)\s+/i, '')), say: w, tags: [] });
 
@@ -2031,11 +2051,13 @@ function LPThemesFactory(root) {
   //   or  { topic: true, title, anchor: 'place'|'time'|'price'|'number', entity: 'child', labels: [...], words: [[...]...], names: [...] }
   // words/names must already be complete (n each); see checkWords.
   function custom(spec) {
+    // puzzles saved before 11 Dec may hold untidied words
+    spec = Object.assign({}, spec, { names: spec.names.map(tidy), words: spec.words.map(ws => ws.map(tidy)) });
     const n = spec.names.length;
     let t;
     if (spec.topic) {
       const a = TOPIC_ANCHORS[spec.anchor] || TOPIC_ANCHORS.place, ent = ENTITIES[spec.entity] ? spec.entity : 'person';
-      t = { id: 'custom', title: tidy(spec.title) || 'Your Own Puzzle', k: spec.words.length + 2, entity: ent, entities: ENTITIES[ent], copula: 'is',
+      t = { id: 'custom', italics: true, title: tidy(spec.title) || 'Your Own Puzzle', k: spec.words.length + 2, entity: ent, entities: ENTITIES[ent], copula: 'is',
         intro: m => `${Cap(WORDS[m])} ${ENTITIES[ent]} each ${a.intro(m)}.`,
         anchor: Object.assign({ id: 'num', subj: v => `the ${ent} who ${a.who(v)}` }, a),
         cats: [{ id: 'person', name: 'Name', person: true, items: spec.names.map(nm => ({ name: nm, tags: [] })) }].concat(spec.labels.map((L, i) => {
@@ -2086,7 +2108,10 @@ function LPThemesFactory(root) {
   // Case-number codes, one per story. FIXED FOREVER: a new story gets a new unused code; never change or reuse one. MY = Make your own.
   const CODES = {"sandwich": "CD", "race": "RD", "street": "WR", "bakery": "VB", "rocket": "LW", "petshow": "VP", "parkrun": "SP", "sportsday": "SS", "bakeoff": "BT", "opengardens": "OG", "allotment": "AS", "dogwalk": "MD", "cottages": "SC", "station": "SD", "cafe": "SE", "bookclub": "BC", "musiclessons": "ML", "talentshow": "TS", "carboot": "CB", "wedding": "WE", "birthdays": "BP", "gala": "SG", "bikeride": "CH", "icecream": "IC", "pizza": "PN", "escape": "ER", "pubquiz": "PQ", "knitting": "KC", "hotel": "SH", "airport": "AG", "market": "FM", "pottery": "PC", "camping": "CW", "picnic": "FP", "fishing": "FI", "birdwatch": "GB", "choir": "CC", "christmas": "CM", "bonfire": "BN", "cinema": "CN", "gardencentre": "GC", "kites": "KF", "sandcastle": "SA", "roast": "SR", "lordmayor": "LM", "ferry": "IF", "funrun": "FF", "fete": "VF", "museum": "MT", "craftfair": "CF"};
 
-  const api = { CODES, voice: (theme, P) => voice(theme, P), THEMES, FEATURED, NAMES, pickNames, renamePeople, custom, fillable, checkWords, fillIn, TOPIC_ANCHORS, ENTITIES, byId: id => THEMES.find(t => t.id === id) };
+  // a further pack (engine/pack2.js, pack3.js) joins the list here (a story with its own `names` only takes people from that list): same text, names and italics as the stories above; its codes are fixed forever too
+  const addPack = (stories, codes) => { for (const t of stories) { if (THEMES.some(x => x.id === t.id) || !codes[t.id] || Object.values(CODES).includes(codes[t.id])) continue;
+    t.italics = true; t.text = (P, r) => attachText(t, P, r); t.pickNames = (order, n, P) => pickNames(t.names ? order.filter(nm => t.names.includes(nm)) : order, n, P, t); THEMES.push(t); CODES[t.id] = codes[t.id]; } };
+  const api = { addPack, CODES, voice: (theme, P) => voice(theme, P), THEMES, FEATURED, NAMES, pickNames, renamePeople, custom, fillable, checkWords, fillIn, TOPIC_ANCHORS, ENTITIES, byId: id => THEMES.find(t => t.id === id) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LPThemes = api;
 }
