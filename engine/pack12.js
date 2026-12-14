@@ -117,7 +117,7 @@ function LPPack12Factory(root) {
     S.push(story({ id: 'japanesegardens', group: G1, title: 'The Japanese Gardens', personName: 'Garden', entity: 'garden', entities: 'gardens', copula: 'is', ownNames: true,
       names: ['Amber Garden', 'Bluebell Garden', 'Crescent Garden', 'Dewdrop Garden', 'Evening Garden', 'Firefly Garden', 'Glimmer Garden', 'Hilltop Garden', 'Ivory Garden', 'Jade Garden'],
       intro: n => `${Cap(WORDS[n])} gardens lie in the old city of Kyoto, Japan, each with ponds, winding paths and little bridges.`,
-      anchor: H('bridges', 'Bridges', 1, 'bridges', 'bridge', 'the garden with {} bridges'),
+      anchor: H('bridges', 'Bridges', 2, 'bridges', 'bridge', 'the garden with {} bridges'),
       lists: [
         list('jghome', 'Home to', 'pond life', 'is home to {}', "isn't home to {}", ['Carp = carp', 'Frogs = frogs', 'Turtles = turtles', 'Ducks = ducks', 'Herons = herons',
           'Dragonflies = dragonflies', 'Goldfish = goldfish', 'Newts = newts', 'Swans = swans', 'Kingfishers = kingfishers'], 'the garden that is home to {}'),
@@ -130,7 +130,7 @@ function LPPack12Factory(root) {
     S.push(story({ id: 'fishingharbours', group: G1, title: 'The Fishing Harbours', personName: 'Harbour', entity: 'harbour', entities: 'harbours', copula: 'is', ownNames: true,
       names: ['Anchor Bay', 'Breezy Point', 'Cove End', 'Drift Harbour', 'Eastwind Harbour', 'Foam Bay', 'Gull Harbour', 'Heron Bay', 'Inlet Haven', 'Jetty End'],
       intro: n => `${Cap(WORDS[n])} little fishing harbours sit along the rocky coast of Japan, where boats come home each morning with their catch.`,
-      anchor: H('piers', 'Piers', 1, 'piers', 'pier', 'the harbour with {} piers'),
+      anchor: H('piers', 'Piers', 2, 'piers', 'pier', 'the harbour with {} piers'),
       lists: [
         list('fhlands', 'Catch', 'catch', 'lands {}', "doesn't land {}", ['Crabs = crabs', 'Squid = squid', 'Oysters = oysters', 'Tuna = tuna', 'Mackerel = mackerel',
           'Sardines = sardines', 'Octopus = octopus', 'Prawns = prawns', 'Scallops = scallops', 'Sea bream = sea bream'], 'the harbour that lands {}'),
@@ -367,7 +367,7 @@ function LPPack12Factory(root) {
     S.push(story({ id: 'islandbeaches', group: G3, title: 'The Island Beaches', personName: 'Beach', entity: 'beach', entities: 'beaches', copula: 'is', ownNames: true,
       names: ['Amberstone Beach', 'Bluewave Beach', 'Calm Bay', 'Dolphin Beach', 'Evening Beach', 'Firefly Beach', 'Gull Beach', 'Horizon Beach', 'Iris Beach', 'Jade Beach'],
       intro: n => `${Cap(WORDS[n])} beaches lie around the coast of Jeju Island, South Korea, each with its own little lifeguard huts.`,
-      anchor: H('huts', 'Huts', 1, 'huts', 'hut', 'the beach with {} huts'),
+      anchor: H('huts', 'Huts', 2, 'huts', 'hut', 'the beach with {} huts'),
       lists: [
         list('ibcover', 'Covered in', 'what it is covered in', 'is covered in {}', "isn't covered in {}", ['White sand = white sand', 'Golden sand = golden sand', 'Black sand = black sand', 'Pebbles = pebbles', 'Shells = shells',
           'Rocks = rocks', 'Pink sand = pink sand', 'Seaweed = seaweed', 'Coral bits = coral bits', 'Driftwood = driftwood'], 'the beach covered in {}'),
@@ -506,7 +506,7 @@ function LPPack12Factory(root) {
     S.push(story({ id: 'mistylakes', group: G4, title: 'The Misty Lakes', personName: 'Lake', entity: 'lake', entities: 'lakes', copula: 'is', ownNames: true,
       names: ['Amber Water', 'Breeze Lake', 'Cloud Mirror', 'Dew Lake', 'Echo Water', 'Fable Lake', 'Glass Lake', 'Hush Water', 'Ink Lake', 'Jasper Lake'],
       intro: n => `${Cap(WORDS[n])} calm lakes lie among the hills of eastern China, often wrapped in soft morning mist, each dotted with little islands.`,
-      anchor: H('islands', 'Islands', 1, 'islands', 'island', 'the lake with {} islands'),
+      anchor: H('islands', 'Islands', 2, 'islands', 'island', 'the lake with {} islands'),
       lists: [
         list('mllined', 'Lined with', 'trees on its shore', 'is lined with {}', "isn't lined with {}", ['Willows = willows', 'Cherry trees = cherry trees', 'Peach trees = peach trees', 'Maples = maples', 'Reeds = reeds',
           'Pines = pines', 'Plum trees = plum trees', 'Bamboo = bamboo', 'Magnolias = magnolias', 'Birches = birches'], 'the lake lined with {}'),
