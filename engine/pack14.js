@@ -4,8 +4,9 @@
  * In each group five stories have children in them (visitors, with the usual names) and five are about the place: invented
  * bays, lakes and so on, or grown-ups at work. Nothing real is measured or put in order; no clue may ever depend on knowing a fact.
  * Nothing political: settings from a news check on 14 Dec 2026 are Australia (not Bondi Beach, a year on from the shooting there),
- * New Zealand, and in the Pacific only the Cook Islands, French Polynesia (Moorea and Bora Bora), Samoa and Tonga.
- * Left out: Fiji (constitutional referendum and a general election due by February 2027), Papua New Guinea, Bougainville,
+ * New Zealand, and in the Pacific the Cook Islands, Fiji, French Polynesia (Moorea and Bora Bora), Samoa and Tonga. No
+ * kangaroos, wallabies or koalas (Nick, 14 Dec), apart from the koala sanctuary.
+ * Left out: Papua New Guinea, Bougainville,
  * West Papua, New Caledonia, Vanuatu, the Solomon Islands and every disputed area.
  * No Aboriginal, Torres Strait Islander, Maori or Pacific Islander culture (no Uluru, no hangi, haka, marae, dreamtime stories,
  * tattoo or carving traditions); no churches, religious buildings or festivals. Nothing frightening: no crocodiles, sharks,
@@ -80,7 +81,7 @@ function LPPack14Factory(root) {
         list('ppcoat', 'Coat', 'coat', 'zipped up {} coat', "didn't zip up {} coat", COLA),
         list('ppdrink', 'Drink', 'drink', 'sipped {}', "didn't sip {}", ['Hot chocolate = hot chocolate', 'Tea = tea', 'Tomato soup = tomato soup', 'Apple juice = apple juice', 'Lemonade = lemonade',
           'Malted milk = malted milk', 'Ginger beer = ginger beer', 'Water = water', 'Smoothie = a smoothie', 'Lime soda = lime soda']),
-        list('ppglimpsed', 'Also glimpsed', 'animal', 'glimpsed {}', "didn't glimpse {}", ['Seal = a seal', 'Wallaby = a wallaby', 'Gull = a gull', 'Rabbit = a rabbit', 'Owl = an owl',
+        list('ppglimpsed', 'Also glimpsed', 'animal', 'glimpsed {}', "didn't glimpse {}", ['Seal = a seal', 'Heron = a heron', 'Gull = a gull', 'Rabbit = a rabbit', 'Owl = an owl',
           'Possum = a possum', 'Pelican = a pelican', 'Crab = a crab', 'Cormorant = a cormorant', 'Goose = a goose']),
       ] }));
 
@@ -135,8 +136,8 @@ function LPPack14Factory(root) {
       intro: n => `${Cap(WORDS[n])} narrow laneways wind between the tall buildings of Melbourne, Australia, packed with little shops and colourful street art.`,
       anchor: H('cafes', 'Cafes', 2, 'cafes', 'cafe', 'the lane with {} cafes'),
       lists: [
-        list('lwmural', 'Mural of', 'mural', 'shows a mural of {}', "doesn't show a mural of {}", ['Koala = a koala', 'Whale = a whale', 'Robot = a robot', 'Astronaut = an astronaut', 'Octopus = an octopus',
-          'Parrot = a parrot', 'Rocket = a rocket', 'Kangaroo = a kangaroo', 'Flamingo = a flamingo', 'Bicycle = a bicycle'], 'the lane with a mural of {}'),
+        list('lwmural', 'Mural of', 'mural', 'shows a mural of {}', "doesn't show a mural of {}", ['Giraffe = a giraffe', 'Whale = a whale', 'Robot = a robot', 'Astronaut = an astronaut', 'Octopus = an octopus',
+          'Parrot = a parrot', 'Rocket = a rocket', 'Penguin = a penguin', 'Flamingo = a flamingo', 'Bicycle = a bicycle'], 'the lane with a mural of {}'),
         list('lwshop', 'Shop', 'shop', 'is home to {}', "isn't home to {}", ['Bookshop = a bookshop', 'Toy shop = a toy shop', 'Record shop = a record shop', 'Hat shop = a hat shop', 'Sweet shop = a sweet shop',
           'Bakery = a bakery', 'Florist = a florist', 'Bike shop = a bike shop', 'Kite shop = a kite shop', 'Comic shop = a comic shop'], 'the lane that is home to {}'),
         list('lwsmell', 'Smells of', 'smell', 'smells of {}', "doesn't smell of {}", ['Toast = toast', 'Cinnamon = cinnamon', 'Chocolate = chocolate', 'Pizza = pizza', 'Doughnuts = doughnuts',
@@ -183,8 +184,8 @@ function LPPack14Factory(root) {
       intro: n => `${childN(n)} visited a koala sanctuary near Brisbane, Australia, where sleepy koalas cling to the branches of gum trees.`,
       anchor: C('koalas', 'Koalas', 3, 1, 'counted', "didn't count", 'koalas', 'koala'),
       lists: [
-        list('ksfed', 'Fed', 'animal fed', 'fed {}', "didn't feed {}", ['Kangaroo = a kangaroo', 'Wallaby = a wallaby', 'Emu = an emu', 'Duck = a duck', 'Lorikeet = a lorikeet',
-          'Goat = a goat', 'Sheep = a sheep', 'Pademelon = a pademelon', 'Possum = a possum', 'Cockatoo = a cockatoo']),
+        list('ksfed', 'Fed', 'animal fed', 'fed {}', "didn't feed {}", ['Rabbit = a rabbit', 'Chicken = a chicken', 'Emu = an emu', 'Duck = a duck', 'Lorikeet = a lorikeet',
+          'Goat = a goat', 'Sheep = a sheep', 'Alpaca = an alpaca', 'Possum = a possum', 'Cockatoo = a cockatoo']),
         list('ksphoto', 'Photographed', 'animal photographed', 'photographed {}', "didn't photograph {}", ['Wombat = a wombat', 'Platypus = a platypus', 'Echidna = an echidna', 'Kookaburra = a kookaburra', 'Owl = an owl',
           'Turtle = a turtle', 'Frog = a frog', 'Lizard = a lizard', 'Bilby = a bilby', 'Pelican = a pelican']),
         list('ksbadge', 'Badge', 'badge', 'bought {} badge', "didn't buy {} badge", ['Gum leaf = a gum leaf', 'Star = a star', 'Heart = a heart', 'Rainbow = a rainbow', 'Sun = a sun',
@@ -192,13 +193,13 @@ function LPPack14Factory(root) {
       ] }));
 
     S.push(story({ id: 'wombatcentre', group: G2, title: 'The Wombat Rescue Centre',
-      intro: n => `${childN(n)} spent a day helping at a wildlife rescue centre in Victoria, Australia, where orphaned wombats and joeys are looked after.`,
+      intro: n => `${childN(n)} spent a day helping at a wildlife rescue centre in Victoria, Australia, where orphaned wombats and other baby animals are looked after.`,
       anchor: C('bottles', 'Bottles', 2, 1, 'mixed', "didn't mix", 'bottles', 'bottle'),
       lists: [
         list('wcjob', 'Job', 'job', 'helped with {}', "didn't help with {}", ['Sweeping = sweeping', 'Weighing = weighing', 'Washing bowls = washing bowls', 'Cutting grass = cutting grass', 'Raking = raking leaves',
           'Water dishes = filling water dishes', 'Bedding = fresh bedding', 'Laundry = laundry', 'Painting signs = painting signs', 'Feeding time = feeding time']),
-        list('wcnamed', 'Named', 'animal named', 'named {}', "didn't name {}", ['Wombat = a baby wombat', 'Kangaroo = a kangaroo joey', 'Possum = a possum', 'Wallaby = a wallaby', 'Fruit bat = a fruit bat',
-          'Echidna = an echidna', 'Magpie = a magpie', 'Owl = an owl chick', 'Koala = a koala', 'Sugar glider = a sugar glider']),
+        list('wcnamed', 'Named', 'animal named', 'named {}', "didn't name {}", ['Wombat = a baby wombat', 'Bandicoot = a bandicoot', 'Possum = a possum', 'Duckling = a duckling', 'Fruit bat = a fruit bat',
+          'Echidna = an echidna', 'Magpie = a magpie', 'Owl = an owl chick', 'Lorikeet = a lorikeet', 'Sugar glider = a sugar glider']),
         list('wcboots', 'Boots', 'boots', 'wore {} boots', "didn't wear {} boots", COLN),
       ] }));
 
@@ -221,7 +222,7 @@ function LPPack14Factory(root) {
         list('octoasted', 'Toasted', 'food', 'toasted {}', "didn't toast {}", ['Marshmallows = marshmallows', 'Bread = bread', 'Crumpets = crumpets', 'Cheese = cheese', 'Sausages = sausages',
           'Corn = corn', 'Bananas = bananas', 'Pineapple = pineapple', 'Muffins = muffins', 'Bagels = bagels']),
         list('ocbag', 'Sleeping bag', 'sleeping bag', 'unrolled {} sleeping bag', "didn't unroll {} sleeping bag", COLA),
-        list('octold', 'Told a story', 'story', 'told a story about {}', "didn't tell a story about {}", ['Lost hat = a lost hat', 'Talking emu = a talking emu', 'Flying sheep = a flying sheep', 'Giant teapot = a giant teapot', 'Dancing roo = a dancing kangaroo',
+        list('octold', 'Told a story', 'story', 'told a story about {}', "didn't tell a story about {}", ['Lost hat = a lost hat', 'Talking emu = a talking emu', 'Flying sheep = a flying sheep', 'Giant teapot = a giant teapot', 'Dancing cow = a dancing cow',
           'Sleepy wombat = a sleepy wombat', 'Singing frog = a singing frog', 'Magic boot = a magic boot', 'Clumsy robot = a clumsy robot', 'Grumpy cloud = a grumpy cloud']),
       ] }));
 
@@ -241,7 +242,7 @@ function LPPack14Factory(root) {
       intro: n => `${Cap(WORDS[n])} deep gorges cut through the red rocks of the Australian outback, with cool green pools at the bottom.`,
       anchor: H('pools', 'Pools', 2, 'pools', 'pool', 'the gorge with {} pools'),
       lists: [
-        list('grhome', 'Home to', 'wildlife', 'is home to {}', "isn't home to {}", ['Rock wallabies = rock wallabies', 'Fruit bats = fruit bats', 'Lizards = lizards', 'Frogs = frogs', 'Parrots = parrots',
+        list('grhome', 'Home to', 'wildlife', 'is home to {}', "isn't home to {}", ['Swallows = swallows', 'Fruit bats = fruit bats', 'Lizards = lizards', 'Frogs = frogs', 'Parrots = parrots',
           'Kingfishers = kingfishers', 'Dragonflies = dragonflies', 'Finches = finches', 'Butterflies = butterflies', 'Echidnas = echidnas'], 'the gorge that is home to {}'),
         list('grboasts', 'Boasts', 'feature', 'boasts {}', "doesn't boast {}", ['Waterfall = a waterfall', 'Rock arch = a rock arch', 'Cave = a cave', 'Lookout = a lookout', 'Ladder = a steel ladder',
           'Footbridge = a footbridge', 'Ledge = a high ledge', 'Spring = a spring', 'Stepping stones = stepping stones', 'Rock slide = a rock slide'], 'the gorge that boasts {}'),
@@ -256,7 +257,7 @@ function LPPack14Factory(root) {
       lists: [
         list('gvechoes', 'Echoes with', 'bird', 'echoes with {}', "doesn't echo with {}", ['Kookaburras = kookaburras', 'Cockatoos = cockatoos', 'Lorikeets = lorikeets', 'Magpies = magpies', 'Galahs = galahs',
           'Wrens = wrens', 'Rosellas = rosellas', 'Lyrebirds = lyrebirds', 'Owls = owls', 'Parrots = parrots'], 'the valley that echoes with {}'),
-        list('gvshelters', 'Shelters', 'animal', 'shelters {}', "doesn't shelter {}", ['Koalas = koalas', 'Wombats = wombats', 'Kangaroos = kangaroos', 'Wallabies = wallabies', 'Possums = possums',
+        list('gvshelters', 'Shelters', 'animal', 'shelters {}', "doesn't shelter {}", ['Frogs = frogs', 'Wombats = wombats', 'Fruit bats = fruit bats', 'Lizards = lizards', 'Possums = possums',
           'Echidnas = echidnas', 'Platypuses = platypuses', 'Sugar gliders = sugar gliders', 'Bandicoots = bandicoots', 'Quolls = quolls'], 'the valley that shelters {}'),
         list('gvoffers', 'Offers', 'place to stay', 'offers {}', "doesn't offer {}", ['Campsite = a campsite', 'Log cabin = a log cabin', 'Farm stay = a farm stay', 'Treehouse = a treehouse', 'Glamping = glamping tents',
           'Caravan park = a caravan park', 'Cottage = a cottage', 'Lodge = a lodge', 'Mountain hut = a mountain hut', 'Bunkhouse = a bunkhouse'], 'the valley that offers {}'),
@@ -266,7 +267,7 @@ function LPPack14Factory(root) {
       intro: n => `${Cap(WORDS[n])} wildlife carers looked after injured and orphaned animals at their homes in Queensland, Australia, until they were ready to go back to the bush.`,
       anchor: C('animals', 'Animals', 2, 1, 'released', "didn't release", 'animals', 'animal'),
       lists: [
-        list('wcnursed', 'Nursed', 'patient', 'nursed {}', "didn't nurse {}", ['Joey = a kangaroo joey', 'Koala = a koala', 'Possum = a possum', 'Wombat = a wombat', 'Flying fox = a flying fox',
+        list('wcnursed', 'Nursed', 'patient', 'nursed {}', "didn't nurse {}", ['Bandicoot = a bandicoot', 'Lorikeet = a lorikeet', 'Possum = a possum', 'Wombat = a wombat', 'Flying fox = a flying fox',
           'Echidna = an echidna', 'Magpie = a magpie', 'Owl = an owl', 'Turtle = a turtle', 'Sugar glider = a sugar glider'], 'the carer who nursed {}'),
         list('wcpouch', 'Pouch', 'pouch', 'sewed {} pouch', "didn't sew {} pouch", COLA, 'the carer who sewed {} pouch'),
         list('wcdrove', 'Drove', 'vehicle', 'drove {}', "didn't drive {}", ['Van = a van', 'Jeep = a jeep', 'Hatchback = a hatchback', 'Little truck = a little truck',
@@ -486,7 +487,7 @@ function LPPack14Factory(root) {
 
     S.push(story({ id: 'islandmarkets', group: G4, title: 'The Island Markets', personName: 'Market', entity: 'market', entities: 'markets', copula: 'is', ownNames: true,
       names: ['Anchor Market', 'Breeze Market', 'Cove Market', 'Dolphin Market', 'Evening Star Market', 'Firefly Market', 'Gecko Market', 'Harbour Market', 'Ivory Market', 'Jade Market'],
-      intro: n => `${Cap(WORDS[n])} lively markets set up by the harbours of Samoa and Tonga, piled high with fruit, flowers and fresh fish.`,
+      intro: n => `${Cap(WORDS[n])} lively markets set up by the harbours of Fiji, piled high with fruit, flowers and fresh fish.`,
       anchor: H('stalls', 'Stalls', 3, 'stalls', 'stall', 'the market with {} stalls'),
       lists: [
         list('imsells', 'Sells', 'fruit', 'sells {}', "doesn't sell {}", ['Papayas = papayas', 'Mangoes = mangoes', 'Bananas = bananas', 'Pineapples = pineapples', 'Coconuts = coconuts',
@@ -572,8 +573,8 @@ function LPPack14Factory(root) {
       intro: n => `${childN(n)} travelled on a long train across the outback of Australia, watching the red desert roll past the windows for days.`,
       anchor: C('stations', 'Stations', 2, 1, 'visited', "didn't visit", 'stations', 'station'),
       lists: [
-        list('otspotted', 'Spotted', 'animal', 'spotted {}', "didn't spot {}", ['Kangaroo = a kangaroo', 'Emu = an emu', 'Camel = a wild camel', 'Eagle = an eagle', 'Galah = a galah',
-          'Lizard = a lizard', 'Cockatoo = a cockatoo', 'Brumby = a brumby', 'Wallaby = a wallaby', 'Hawk = a hawk']),
+        list('otspotted', 'Spotted', 'animal', 'spotted {}', "didn't spot {}", ['Falcon = a falcon', 'Emu = an emu', 'Camel = a wild camel', 'Eagle = an eagle', 'Galah = a galah',
+          'Lizard = a lizard', 'Cockatoo = a cockatoo', 'Brumby = a brumby', 'Crow = a crow', 'Hawk = a hawk']),
         list('otpyjamas', 'Pyjamas', 'pyjamas', 'wore {} pyjamas', "didn't wear {} pyjamas", ['Striped', 'Spotty', 'Starry', 'Moon', 'Rocket',
           'Penguin', 'Checked', 'Cloud', 'Flowery', 'Rainbow']),
         list('otread', 'Read about', 'book', 'read a book about {}', "didn't read a book about {}", ['Pirates = pirates', 'Dragons = dragons', 'Space = space', 'Robots = robots', 'Dinosaurs = dinosaurs',
@@ -593,7 +594,7 @@ function LPPack14Factory(root) {
 
     S.push(story({ id: 'supplyboats', group: G5, title: 'The Island Supply Boats', personName: 'Boat', entity: 'boat', entities: 'boats', copula: 'is', ownNames: true,
       names: ['Albatross', 'Blue Lagoon', 'Coral Queen', 'Drifting Star', 'Evening Tide', 'Flying Fish', 'Golden Gull', 'Happy Wave', 'Island Spirit', 'Jolly Pelican'],
-      intro: n => `${Cap(WORDS[n])} little supply boats sail between the islands of the Pacific, carrying whatever the islands need.`,
+      intro: n => `${Cap(WORDS[n])} little supply boats sail between the islands of Fiji, carrying whatever the islands need.`,
       anchor: H('lifeboats', 'Lifeboats', 2, 'lifeboats', 'lifeboat', 'the boat with {} lifeboats'),
       lists: [
         list('sbcarries', 'Carries', 'cargo', 'carries {}', "doesn't carry {}", ['Rice = rice', 'Flour = flour', 'Mail = mail', 'Fuel = fuel', 'Tinned food = tinned food',
@@ -604,7 +605,7 @@ function LPPack14Factory(root) {
       ] }));
 
     S.push(story({ id: 'roadtrains', group: G5, title: 'The Outback Road Trains', personName: 'Road train', entity: 'road train', entities: 'road trains', copula: 'is', ownNames: true,
-      names: ['Atlas', 'Bandicoot', 'Comet', 'Drover', 'Emu Express', 'Firebird', 'Goanna', 'Highway Star', 'Iron Horse', 'Jackaroo'],
+      names: ['Atlas', 'Bandicoot', 'Comet', 'Drover', 'Emu Express', 'Firebird', 'Goanna', 'Highway Star', 'Iron Horse', 'Juniper'],
       intro: n => `${Cap(WORDS[n])} road trains, giant lorries pulling a long line of trailers, rumble along the empty outback roads of Australia.`,
       anchor: H('trailers', 'Trailers', 2, 'trailers', 'trailer', 'the road train with {} trailers'),
       lists: [
