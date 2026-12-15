@@ -349,7 +349,7 @@ function LPPack20Factory(root) {
       anchor: C('saltsacks', 'Sacks', 10, 10, 'filled', "didn't fill", 'sacks', 'sack'),
       lists: [
         list('shhat', 'Wrote in salt', 'message in salt', 'wrote {} in salt', 'didn\'t write {} in salt', ['Hello = "hello"', 'Good morning = "good morning"', 'Tea this way = "tea this way"', 'Do not lick = "do not lick"', 'Happy birthday = "happy birthday"',
-          'I love salt = "i love salt"', 'Back soon = "back soon"', 'Yum = "yum"', 'Keep out = "keep out"', 'Smile = "smile"']),
+          'I love salt = "I love salt"', 'Back soon = "back soon"', 'Yum = "yum"', 'Keep out = "keep out"', 'Smile = "smile"']),
         list('shsold', 'Sold to', 'customer', 'sold salt to {}', "didn't sell salt to {}", A('baker|crisp factory|chef|cheese maker|fishmonger|popcorn seller|grocer|butcher|soap maker|pretzel shop')),
         list('shmoved', 'Moved salt with', 'transport', 'moved heaps with {}', "didn't move heaps with {}", A('wheelbarrow|handcart|shovel|little train|tractor|bucket|wooden sledge|conveyor belt|trolley|pickup truck')),
       ] }));

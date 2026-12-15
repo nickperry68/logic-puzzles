@@ -14,6 +14,8 @@
  * its own noun between the verb and the item; in an ordering sentence the number comes straight after a one-word verb; counts never start
  * at 1. No n-tilde, no accents.
  * Case codes: digit then letter (never I, L, O or U), carrying on from pack 17: 4P onwards.
+ * Improved 15 Dec 2026 (claude/childrens-stories-checkup.md): weak lists replaced, a few orderings changed. List ids, titles and codes are unchanged,
+ * so an old case number opens the same answer pattern in new words.
  */
 // a named function, like the engine and themes, so index.html can hand the same code to its background worker
 function LPPack19Factory(root) {
@@ -70,7 +72,8 @@ function LPPack19Factory(root) {
       intro: n => `${childN(n)} had a go at riding a penny-farthing, an old bicycle with one enormous wheel and one tiny one, while a grown-up held on tight.`,
       anchor: C('pfwobbles', 'Wobbles', 3, 1, 'had', "didn't have", 'wobbles', 'wobble'),
       lists: [
-        list('pfhelmet', 'Helmet', 'helmet', 'wore {} helmet', "didn't wear {} helmet", COLA),
+        list('pfhelmet', 'Climbed up from', 'way to climb up', 'climbed up from {}', 'didn\'t climb up from {}', ['Stepladder = a stepladder', 'Garden wall = a garden wall', 'Kitchen chair = a kitchen chair', 'Tree stump = a tree stump', 'Upturned bucket = an upturned bucket',
+          'Low gate = a low gate', 'Wooden crate = a wooden crate', 'Stone step = a stone step', 'Piano stool = a piano stool', 'Uncle\'s shoulders = an uncle\'s shoulders']),
         list('pfsteered', 'Steered round', 'thing steered round', 'steered round {}', "didn't steer round {}", A('puddle|park bench|sleepy dog|lamp post|duck|bandstand|picnic|litter bin|statue|flower bed')),
         list('pfcheered', 'Cheered by', 'person cheering', 'heard cheers from {}', "didn't hear cheers from {}", A('jogger|grandpa|toddler|postman|gardener|brass band|best friend|ice cream seller|bus driver|football team')),
       ] }));
@@ -81,7 +84,8 @@ function LPPack19Factory(root) {
       lists: [
         list('brliked', 'Favourite bus', 'favourite bus', 'liked {} bus best', "didn't like {} bus best", A('cream|maroon|blue|green|yellow|silver|orange|purple|tartan|red')),
         list('brcollected', 'Collected', 'souvenir', 'collected {}', "didn't collect {}", A('paper ticket|badge|postcard|old timetable|toy bus|poster|keyring|route map|pencil|sticker')),
-        list('brmunched', 'Munched', 'snack', 'munched {}', "didn't munch {}", A('cheese roll|apple|flapjack|sausage roll|banana|Crisps = crisps|jam tart|Popcorn = popcorn|pear|gingerbread man')),
+        list('brmunched', 'Stuck beside', 'place the bus broke down', 'got stuck beside {}', 'didn\'t get stuck beside {}', ['Duck pond = a duck pond', 'Cake shop = a cake shop', 'Fire station = a fire station', 'Field of cows = a field of cows', 'Chip shop = a chip shop',
+          'Haystack = a haystack', 'Toy shop = a toy shop', 'Muddy ditch = a muddy ditch', 'Football match = a football match', 'Car wash = a car wash']),
       ] }));
 
     S.push(story({ id: 'soapboxderby', group: G1, title: 'The Soapbox Derby',
@@ -114,9 +118,11 @@ function LPPack19Factory(root) {
     S.push(story({ id: 'steamrollers', group: G1, title: 'The Steamrollers', personName: 'Steamroller', entity: 'steamroller', entities: 'steamrollers', copula: 'is', ownNames: true,
       names: ['Big Bertram', 'Crumpet', 'Dawdling Dan', 'Elephant Foot', 'Gravel Gertie', 'Humphrey', 'Juggernaut', 'Mighty Maud', 'Plodder', 'Squasher'],
       intro: n => `${Cap(WORDS[n])} old steamrollers puff slowly along the lanes, flattening new roads as smooth as a tablecloth.`,
-      anchor: H('rollerlevers', 'Levers', 3, 'levers', 'lever', 'the steamroller with {} levers'),
+      anchor: count({ id: 'rollerlevers', name: 'Weight', noun: 'weight', start: 6, step: 2, fmt: v => v + ' tonnes', who: 'weighs {} tonnes', neg: "doesn't weigh {} tonnes", less: 'is lighter than', more: 'is heavier than',
+        by: d => `weighs ${d} tonnes more than`, subj: 'the steamroller that weighs {} tonnes' }),
       lists: [
-        T('steamroller', 'slpainted', 'Painted', 'colour', 'is painted {}', "isn't painted {}", N('green|maroon|black|cream|navy|mustard|red|purple|orange|silver')),
+        list('slpainted', 'Squashed', 'thing squashed by mistake', 'squashed {} by mistake', 'didn\'t squash {} by mistake', ['Tin can = a tin can', 'Football = a football', 'Sandwich = a sandwich', 'Driver\'s hat = a driver\'s hat', 'Bucket = a bucket',
+          'Lunch box = a lunch box', 'Trumpet = a trumpet', 'Pumpkin = a pumpkin', 'Umbrella = an umbrella', 'Traffic cone = a traffic cone'], 'the steamroller that squashed {} by mistake'),
         T('steamroller', 'slflattens', 'Flattens', 'road', 'flattens {}', "doesn't flatten {}", A('car park|country lane|playground|seaside road|farm track|racecourse|cycle path|village street|runway|garden path')),
         T('steamroller', 'slhisses', 'Hisses like', 'sound', 'hisses like {}', "doesn't hiss like {}", A('kettle|goose|frying pan|sleepy snake|bicycle pump|leaky tyre|cross cat|bottle of pop|steam iron|waterfall')),
       ] }));
@@ -137,7 +143,8 @@ function LPPack19Factory(root) {
       lists: [
         list('wwfor', 'Wheels for', 'vehicle', 'made wheels for {}', "didn't make wheels for {}", A('wheelbarrow|farm cart|dog cart|toy wagon|pony trap|market barrow|caravan|stagecoach|handcart|hay wagon')),
         list('wwtool', 'Tool', 'tool', 'worked with {}', "didn't work with {}", A('mallet|chisel|saw|plane|hand drill|clamp|file|spokeshave|long ruler|hammer')),
-        list('wwdrank', 'Drank', 'drink', 'drank {}', "didn't drink {}", N('strong tea|apple juice|ginger beer|cocoa|lemonade|milk|coffee|water|orange squash|soup')),
+        list('wwdrank', 'Wheel rolled into', 'place the wheel rolled', 'chased wheels into {}', 'didn\'t chase wheels into {}', ['Pond = a pond', 'Bakery = a bakery', 'Church hall = a church hall', 'Haystack = a haystack', 'Hen house = a hen house',
+          'Tea shop = a tea shop', 'Cabbage patch = a cabbage patch', 'Barber\'s shop = a barber\'s shop', 'Ditch = a ditch', 'School = a school']),
       ] }));
 
     S.push(story({ id: 'vintagerun', group: G1, title: 'The Vintage Car Run', personName: 'Driver', entity: 'driver', entities: 'drivers',
@@ -163,7 +170,8 @@ function LPPack19Factory(root) {
 
     S.push(story({ id: 'balloonmorning', group: G2, title: 'The Balloon Ride at Sunrise',
       intro: n => `${childN(n)} got up before dawn to float over the countryside in the basket of a hot air balloon.`,
-      anchor: C('riverscrossed', 'Streams', 2, 1, 'crossed', "didn't cross", 'streams', 'stream'),
+      anchor: count({ id: 'riverscrossed', name: 'Height', noun: 'height', start: 200, step: 100, fmt: v => v + ' m', who: 'floated {} metres up', neg: "didn't float {} metres up", less: 'stayed lower than', more: 'floated higher than',
+        by: d => `floated ${d} metres higher than` }),
       lists: [
         list('bmspotted', 'Spotted below', 'sight below', 'spotted {} below', "didn't spot {} below", A('deer|farmhouse|water tower|herd of cows|maze|scarecrow|castle|vineyard|tractor|swimming pool')),
         list('bmballoon', 'Balloon', 'balloon', 'chose {} balloon', "didn't choose {} balloon", A('stripy|rainbow|spotty|checked|golden|starry|zigzag|flowery|silver|patchwork')),
@@ -184,7 +192,8 @@ function LPPack19Factory(root) {
       anchor: C('smoothlandings', 'Landings', 2, 1, 'managed', "didn't manage", 'landings', 'landing'),
       lists: [
         list('fspretended', 'Flew to', 'pretend place', 'headed for {}', "didn't head for {}", A('desert island|snowy mountain|busy city|jungle|volcano|coral reef|frozen lake|grassy plain|stormy coast|canyon')),
-        list('fspressed', 'Pressed', 'button', 'pressed {} button', "didn't press {} button", COLA),
+        list('fspressed', 'Alarms like', 'alarm noise', 'heard alarms like {}', 'didn\'t hear alarms like {}', ['Ducks', 'Doorbells', 'Angry kettles', 'Lasers', 'Car horns',
+          'Screaming goats', 'Whistles', 'Cuckoo clocks', 'Trombones', 'Smoke alarms']),
         list('fscopilot', 'Co-pilot', 'co-pilot', 'sat beside {}', "didn't sit beside {}", A('teddy|big sister|best friend|grandpa|toy penguin|teacher|cousin|noisy uncle|rag doll|retired captain')),
       ] }));
 
@@ -199,7 +208,8 @@ function LPPack19Factory(root) {
 
     S.push(story({ id: 'rubberbandplanes', group: G2, title: 'The Rubber Band Planes',
       intro: n => `${childN(n)} built light wooden planes with propellers powered by twisted rubber bands, then let them go in the school hall.`,
-      anchor: C('bandtwists', 'Twists', 10, 10, 'counted', "didn't count", 'twists', 'twist'),
+      anchor: count({ id: 'bandtwists', name: 'Distance', noun: 'distance', start: 4, step: 2, fmt: v => v + ' m', who: 'reached {} metres', neg: "didn't reach {} metres", less: 'flew less far than', more: 'flew further than',
+        by: d => `flew ${d} metres further than` }),
       lists: [
         list('rbdecorated', 'Decorated with', 'decoration', 'decorated wings with {}', "didn't decorate wings with {}", N('stripes|stars|lightning bolts|feathers|flames|polka dots|zigzags|smiley faces|checks|shark teeth')),
         list('rbhit', 'Flew into', 'thing flown into', 'bumped into {}', "didn't bump into {}", A('curtain|piano|basketball hoop|climbing frame|head teacher|noticeboard|stack of chairs|clock|pot plant|stage light')),
@@ -219,7 +229,8 @@ function LPPack19Factory(root) {
     S.push(story({ id: 'flyingmachines', group: G2, title: 'The Early Flying Machines', personName: 'Machine', entity: 'machine', entities: 'machines', copula: 'is', ownNames: true,
       names: ['Aerohopper', 'Batwing', 'Contraption', 'Daredevil Duck', 'Flapdoodle', 'Grasshopper', 'Hopeful', 'Leapfrogger', 'Nearly There', 'Whirlabout'],
       intro: n => `It is long ago, and ${WORDS[n]} home-made flying machines wait at the edge of a field. Not one of them has got very far off the ground yet.`,
-      anchor: H('machinewings', 'Wings', 2, 'wings', 'wing', 'the machine with {} wings'),
+      anchor: count({ id: 'machinewings', name: 'Distance', noun: 'distance', start: 5, step: 5, fmt: v => v + ' m', who: 'flies {} metres', neg: "doesn't fly {} metres", less: 'flies less far than', more: 'flies further than',
+        by: d => `flies ${d} metres further than`, subj: 'the machine that flies {} metres' }),
       lists: [
         T('machine', 'emmade', 'Made from', 'material', 'is made from {}', "isn't made from {}", N('bamboo|canvas|old bedsheets|bicycle parts|wicker|silk|broom handles|umbrellas|brown paper|fishing rods')),
         T('machine', 'emtakes', 'Takes off from', 'starting place', 'takes off from {}', "doesn't take off from {}", A('barn roof|grassy slope|wooden ramp|farm cart|sand dune|jetty|garden wall|village green|springboard|railway truck')),
@@ -231,7 +242,8 @@ function LPPack19Factory(root) {
       anchor: C('clothpanels', 'Panels', 10, 10, 'joined', "didn't join", 'panels', 'panel'),
       lists: [
         list('bsshape', 'Balloon shape', 'balloon shape', 'made {} balloon', "didn't make {} balloon", ['Bear', 'Cupcake', 'Star', 'Tortoise', 'Teacup', 'Bee', 'House', 'Pineapple', 'Frog', 'Castle'].map(x => `${x} = a ${x.toLowerCase()}-shaped`)),
-        list('bsthread', 'Thread', 'thread', 'sewed with {}', "didn't sew with {}", N('red cotton|blue cotton|gold thread|green silk|purple silk|white cotton|orange nylon|black nylon|silver thread|pink silk')),
+        list('bsthread', 'Tested seams by', 'seam test', 'tested seams by {}', 'didn\'t test seams by {}', ['Jumping', 'Blowing hard', 'Pouring water', 'Tugging', 'Swinging',
+          'Sitting inside', 'Squinting', 'Bouncing', 'Counting stitches', 'Using a hose']),
         list('bslost', 'Lost', 'lost thing', 'lost {} in a heap of cloth', "didn't lose {} in a heap of cloth", A('thimble|tape measure|button|sandwich|pair of glasses|pencil|slipper|hairbrush|pin cushion|teaspoon')),
       ] }));
 
@@ -241,7 +253,8 @@ function LPPack19Factory(root) {
       lists: [
         list('wtblew', 'Blown away', 'thing blown away', 'chased {}', "didn't chase {}", A('woolly hat|shopping bag|umbrella|lab coat|wig|newspaper|silk scarf|crisp packet|feather duster|straw boater')),
         list('wtwrote', 'Notes on', 'notepaper', 'scribbled on {}', "didn't scribble on {}", A('clipboard|shirt cuff|blackboard|envelope|napkin|graph pad|paper plate|calendar|roll of wallpaper|cardboard box')),
-        list('wtwore', 'Goggles', 'goggles', 'wore {} goggles', "didn't wear {} goggles", COLN),
+        list('wtwore', 'Hair like', 'hairdo', 'ended up with hair like {}', 'didn\'t end up with hair like {}', ['Dandelion = a dandelion', 'Broom = a broom', 'Hedgehog = a hedgehog', 'Ice cream swirl = an ice cream swirl', 'Haystack = a haystack',
+          'Mop = a mop', 'Pineapple = a pineapple', 'Bird\'s nest = a bird\'s nest', 'Cactus = a cactus', 'Startled poodle = a startled poodle']),
       ] }));
 
     S.push(story({ id: 'airfieldmechanics', group: G2, title: 'The Airfield Mechanics', personName: 'Mechanic', entity: 'mechanic', entities: 'mechanics',
@@ -327,7 +340,8 @@ function LPPack19Factory(root) {
       lists: [
         list('trnews', 'Best news', 'best news', 'brought news of {}', "didn't bring news of {}", A('new baby|lost parrot|wedding|big win|surprise visit|new job|late train|birthday party|puppy|safe arrival')),
         list('trchased', 'Chased by', 'chaser', 'outran {}', "didn't outrun {}", A('cross goose|terrier|cockerel|billy goat|runaway hoop|noisy turkey|bulldog|spaniel|cheeky pony|sheep')),
-        list('trcap', 'Cap', 'cap', 'wore {} cap', "didn't wear {} cap", COLA),
+        list('trcap', 'Short cut', 'short cut', 'cut through {}', 'didn\'t cut through {}', ['Cabbage patch = a cabbage patch', 'Church hall = a church hall', 'Stream = a stream', 'Kitchen = a kitchen', 'Duck pond = a duck pond',
+          'Laundry = a laundry', 'Orchard = an orchard', 'Tea room = a tea room', 'Cricket match = a cricket match', 'Barn dance = a barn dance']),
       ] }));
 
     S.push(story({ id: 'towncriers', group: G3, title: 'The Town Criers', personName: 'Crier', entity: 'crier', entities: 'criers',
@@ -352,8 +366,9 @@ function LPPack19Factory(root) {
     const G4 = 'Everyday inventions';
 
     S.push(story({ id: 'fasteningtest', group: G4, title: 'The Great Fastening Test',
-      intro: n => `${childN(n)} raced to do up as many coats as they could in one minute, to find out which kind of fastening is the quickest.`,
-      anchor: C('coatsfastened', 'Coats', 3, 1, 'fastened', "didn't fasten", 'coats', 'coat'),
+      intro: n => `${childN(n)} raced to do up two coats each as fast as they could, to find out which kind of fastening is the quickest.`,
+      anchor: count({ id: 'coatsfastened', name: 'Time taken', noun: 'time taken', start: 20, step: 5, fmt: v => v + ' seconds', who: 'took {} seconds', neg: "didn't take {} seconds", less: 'was quicker than', more: 'was slower than',
+        by: d => `took ${d} seconds longer than` }),
       lists: [
         list('ftfastening', 'Fastening', 'fastening', 'tested {}', "didn't test {}", N('zips|buttons|toggles|buckles|poppers|hooks|bows|sticky strips|drawstrings|laces')),
         list('ftcoat', 'Coats were', 'kind of coat', 'picked {} coats', "didn't pick {} coats", N('furry|yellow|waterproof|tartan|padded|denim|knitted|spotty|velvet|silver')),
@@ -399,11 +414,13 @@ function LPPack19Factory(root) {
     S.push(story({ id: 'vacuumcleaners', group: G4, title: 'The Old Vacuum Cleaners', personName: 'Vacuum cleaner', entity: 'vacuum cleaner', entities: 'vacuum cleaners', copula: 'is', ownNames: true,
       names: ['Bellows', 'Crumbeater', 'Dustin Downe', 'Fluffy Morris', 'Gobbler', 'Nozzle', 'Rumbler', 'Slurpington', 'Tornado Tim', 'Whoosh'],
       intro: n => `${Cap(WORDS[n])} elderly vacuum cleaners live at a museum of household gadgets, and all of them still work, more or less.`,
-      anchor: H('vacuumbrushes', 'Brushes', 2, 'brushes', 'brush', 'the vacuum cleaner with {} brushes'),
+      anchor: count({ id: 'vacuumbrushes', name: 'Age', noun: 'age', start: 40, step: 10, fmt: v => v + ' years', who: 'is {} years old', neg: "isn't {} years old", less: 'is younger than', more: 'is older than',
+        by: d => `is ${d} years older than`, subj: 'the cleaner that is {} years old' }),
       lists: [
         T('vacuum cleaner', 'vcswallowed', 'Once swallowed', 'thing swallowed', 'once swallowed {}', "never swallowed {}", A('sock|toy soldier|teaspoon|bunch of keys|hair ribbon|jigsaw piece|marble|button|feather boa|postage stamp')),
         T('vacuum cleaner', 'vcroars', 'Sounds like', 'noise', 'sounds like {}', "doesn't sound like {}", A('lion|steam train|motorbike|howling wolf|snoring uncle|tuba|swarm of bees|helicopter|thunderstorm|grumpy bear')),
-        T('vacuum cleaner', 'vccoloured', 'Bag is', 'bag', 'fills {} bag', "doesn't fill {} bag", COLA),
+        list('vccoloured', 'Was used as', 'odd job', 'worked as {}', 'didn\'t work as {}', ['Leaf blower = a leaf blower', 'Goat dryer = a goat dryer', 'Balloon pump = a balloon pump', 'Doorstop = a doorstop', 'Footstool = a footstool',
+          'Hair dryer = a hair dryer', 'Scarecrow = a scarecrow', 'Snow machine = a snow machine', 'Coat stand = a coat stand', 'Plant pot = a plant pot'], 'the cleaner that worked as {}'),
       ] }));
 
     S.push(story({ id: 'gadgetshops', group: G4, title: 'The Gadget Shops', personName: 'Shop', entity: 'shop', entities: 'shops', copula: 'is', ownNames: true,
@@ -431,7 +448,8 @@ function LPPack19Factory(root) {
       lists: [
         list('btglasses', 'Glasses', 'glasses', 'chose {} glasses', "didn't choose {} glasses", N('green|blue|pink|yellow|brown|purple|round|square|tiny|enormous')),
         list('btmade', 'Bulb shape', 'bulb shape', 'admired {} bulb', "didn't admire {} bulb", ['Candle', 'Pear', 'Star', 'Globe', 'Flame', 'Spiral', 'Mushroom', 'Heart', 'Teardrop', 'Tube'].map(x => `${x} = a ${x.toLowerCase()}-shaped`)),
-        list('bthummed', 'Hummed', 'tune', 'hummed {}', "didn't hum {}", A('lullaby|waltz|march|sea shanty|polka|nursery rhyme|pop song|jig|folk tune|tango')),
+        list('bthummed', 'Whispered', 'whisper', 'whispered {} to every bulb', 'didn\'t whisper {} to every bulb', ['Wakey wakey = "wakey wakey"', 'Good morning = "good morning"', 'Aha = "aha"', 'Next please = "next please"', 'Shine on = "shine on"',
+          'Hello sunshine = "hello sunshine"', 'Off you go = "off you go"', 'Ooh lovely = "ooh lovely"', 'Too bright = "too bright"', 'Night night = "night night"']),
       ] }));
 
     S.push(story({ id: 'zipworkers', group: G4, title: 'The Zip Factory Workers', personName: 'Worker', entity: 'worker', entities: 'workers',
@@ -439,7 +457,8 @@ function LPPack19Factory(root) {
       anchor: C('zipsmade', 'Zips', 10, 10, 'finished', "didn't finish", 'zips', 'zip'),
       lists: [
         list('zwfor', 'Zips for', 'thing with a zip', 'made zips for {}', "didn't make zips for {}", N('anoraks|tents|pencil cases|boots|suitcases|sleeping bags|cushions|wetsuits|handbags|onesies')),
-        list('zwcolour', 'Colour', 'colour', 'loaded {} tape', "didn't load {} tape", COLN),
+        list('zwcolour', 'Stuck in a zip', 'thing caught in a zip', 'got {} stuck in a zip', 'didn\'t get {} stuck in a zip', ['Tie = a tie', 'Jumper = a jumper', 'Tea towel = a tea towel', 'Sock = a sock', 'Scarf = a scarf',
+          'Shoelace = a shoelace', 'Sandwich bag = a sandwich bag', 'Shirt tail = a shirt tail', 'Newspaper = a newspaper', 'Feather = a feather']),
         list('zwtested', 'Tested on', 'testing thing', 'tested samples on {}', "didn't test samples on {}", A('teddy|tea cosy|lunch bag|shop dummy|apron|snoozing boss|woolly hat|rain cape|doll|curtain')),
       ] }));
 
@@ -452,7 +471,8 @@ function LPPack19Factory(root) {
       lists: [
         list('pcpops', 'Pops out', 'thing that pops out', 'chose {} to pop out', "didn't choose {} to pop out", A('frog|penguin|sausage|pirate|dinosaur|astronaut|teacup|mouse|robot|pineapple')),
         list('pcsound', 'Sound', 'sound', 'recorded {}', "didn't record {}", A('quack|burp|trumpet blast|giggle|moo|doorbell|sneeze|snore|roar|yodel')),
-        list('pcpainted', 'Painted', 'colour', 'used {} paint', "didn't use {} paint", N('red|blue|lime green|yellow|pink|purple|orange|white|gold|silver')),
+        list('pcpainted', 'Pops out at', 'time to pop out', 'set alarms for {}', 'didn\'t set alarms for {}', ['Breakfast', 'Teatime', 'Bath time', 'Bedtime', 'Midnight',
+          'Lunchtime', 'Sunrise', 'Playtime', 'Home time', 'Story time']),
       ] }));
 
     S.push(story({ id: 'watermillvisit', group: G5, title: 'The Watermill Visit',
@@ -504,10 +524,12 @@ function LPPack19Factory(root) {
     S.push(story({ id: 'harbourcranes', group: G5, title: 'The Harbour Cranes', personName: 'Crane', entity: 'crane', entities: 'cranes', copula: 'is', ownNames: true,
       names: ['Beaky', 'Cloudpoker', 'Daddy Longlegs', 'Gangle', 'High Harriet', 'Lofty', 'Nodding Ned', 'Stretch', 'Tiptoes', 'Upsadaisy'],
       intro: n => `${Cap(WORDS[n])} tall cranes work side by side in a busy harbour, loading and unloading the ships from morning until night.`,
-      anchor: H('cranehooks', 'Hooks', 2, 'hooks', 'hook', 'the crane with {} hooks'),
+      anchor: count({ id: 'cranehooks', name: 'Height', noun: 'height', start: 30, step: 10, fmt: v => v + ' m', who: 'stands {} metres tall', neg: "doesn't stand {} metres tall", less: 'is shorter than', more: 'is taller than',
+        by: d => `is ${d} metres taller than`, subj: 'the crane that stands {} metres tall' }),
       lists: [
         T('crane', 'hclifts', 'Lifts', 'cargo', 'lifts {}', "doesn't lift {}", N('bananas|timber|new cars|pianos|sacks of sugar|tractors|crates of tea|bricks|steel pipes|wool bales')),
-        T('crane', 'hcpainted', 'Painted', 'colour', 'is painted {}', "isn't painted {}", N('yellow|red|sky blue|orange|white|green|silver|black|purple|cream')),
+        list('hcpainted', 'Picked up', 'thing picked up by mistake', 'picked up {} by mistake', 'didn\'t pick up {} by mistake', ['Ice cream van = an ice cream van', 'Captain\'s hat = a captain\'s hat', 'Football goal = a football goal', 'Seagull = a seagull', 'Bus stop = a bus stop',
+          'Picnic table = a picnic table', 'Bouncy castle = a bouncy castle', 'Portable loo = a portable loo', 'Statue = a statue', 'Washing line = a washing line'], 'the crane that picked up {} by mistake'),
         T('crane', 'hcswings', 'Creaks like', 'creak', 'creaks like {}', "doesn't creak like {}", A('old gate|rocking chair|wooden stair|ship at sea|rusty hinge|bed spring|leather boot|violin|garden swing|floorboard')),
       ] }));
 
@@ -525,7 +547,8 @@ function LPPack19Factory(root) {
       anchor: C('liftguests', 'Guests', 10, 10, 'greeted', "didn't greet", 'guests', 'guest'),
       lists: [
         list('lacalled', 'Stopped at', 'floor', 'stopped at {}', "didn't stop at {}", A('tea room|roof garden|ballroom|swimming pool|library|restaurant|cinema|games room|bowling alley|gift shop')),
-        list('lawore', 'Gloves', 'gloves', 'wore {} gloves', "didn't wear {} gloves", N('white|scarlet|navy|silk|lace|grey|yellow|woolly|fingerless|velvet')),
+        list('lawore', 'Announced like', 'way of announcing', 'announced floors like {}', 'didn\'t announce floors like {}', ['Opera singer = an opera singer', 'Football fan = a football fan', 'Ghost = a ghost', 'Sleepy owl = a sleepy owl', 'Pirate = a pirate',
+          'Robot = a robot', 'Newsreader = a newsreader', 'King = a king', 'Cowboy = a cowboy', 'Circus ringmaster = a circus ringmaster']),
         list('lacarried', 'Looked after', 'thing looked after', 'looked after {}', "didn't look after {}", A('poodle|huge suitcase|wedding cake|parrot|potted palm|toddler|golf bag|bunch of roses|violin|tall hat')),
       ] }));
 
@@ -534,7 +557,8 @@ function LPPack19Factory(root) {
       anchor: C('greasedcogs', 'Cogs', 10, 10, 'greased', "didn't grease", 'cogs', 'cog'),
       lists: [
         list('fereside', 'Ride', 'ride', 'mended {}', "didn't mend {}", A('carousel|big wheel|helter-skelter|teacup ride|swing boat|dodgem|waltzer|miniature train|bouncy slide|hall of mirrors')),
-        list('feswapped', 'Bulbs', 'bulbs', 'chose {} bulbs', "didn't choose {} bulbs", COLN),
+        list('feswapped', 'Tested rides on', 'test passenger', 'tested rides on {}', 'didn\'t test rides on {}', ['Sack of potatoes = a sack of potatoes', 'Teddy = a teddy', 'Brave aunt = a brave aunt', 'Scarecrow = a scarecrow', 'Shop dummy = a shop dummy',
+          'Pumpkin = a pumpkin', 'Rag doll = a rag doll', 'Garden gnome = a garden gnome', 'Pile of cushions = a pile of cushions', 'Suit of armour = a suit of armour']),
         list('fesnack', 'Ate', 'fairground snack', 'ate {}', "didn't eat {}", A('toffee apple|Candyfloss = candyfloss|hot dog|Popcorn = popcorn|doughnut|Chips = chips|ice lolly|burger|Fudge = fudge|waffle')),
       ] }));
 

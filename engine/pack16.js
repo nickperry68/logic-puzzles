@@ -199,7 +199,7 @@ function LPPack16Factory(root) {
       lists: [
         list('ttspotted', 'Spotted', 'sight', 'spotted {}', "didn't spot {}", ['Marmot = a marmot', 'Chamois = a chamois', 'Eagle = an eagle', 'Waterfall = a waterfall', 'Lizard = a lizard',
           'Butterfly = a butterfly', 'Crocuses = crocuses', 'Deer = a deer', 'Snowfield = a snowfield', 'Hawk = a hawk']),
-        list('ttjacket', 'Yelled', 'yell', 'yelled {} from a ridge', 'didn\'t yell {} from a ridge', ['Hello = "hello"', 'Sandwiches = "sandwiches"', 'Good morning = "good morning"', 'Is it lunchtime = "is it lunchtime"', 'I made it = "i made it"',
+        list('ttjacket', 'Yelled', 'yell', 'yelled {} from a ridge', 'didn\'t yell {} from a ridge', ['Hello = "hello"', 'Sandwiches = "sandwiches"', 'Good morning = "good morning"', 'Is it lunchtime = "is it lunchtime"', 'I made it = "I made it"',
           'Where are we = "where are we"', 'Boo = "boo"', 'Echo = "echo"', 'Wait for me = "wait for me"', 'Hooray = "hooray"']),
         list('ttdrink', 'Hot drink', 'hot drink', 'sipped {}', "didn't sip {}", ['Cocoa = cocoa', 'Mint tea = mint tea', 'Apple juice = warm apple juice', 'Hot milk = hot milk', 'Lemon tea = lemon tea',
           'Blackcurrant = hot blackcurrant', 'Fruit tea = fruit tea', 'Honey and lemon = honey and lemon', 'Malted milk = malted milk', 'Ginger tea = ginger tea']),

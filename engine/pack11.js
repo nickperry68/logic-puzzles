@@ -361,7 +361,7 @@ function LPPack11Factory(root) {
       anchor: count({ id: 'circles', name: 'Circles', noun: 'number of circles', start: 2, step: 1, fmt: v => v + ' circles', who: 'drew {} glowing circles', neg: "didn't draw {} glowing circles",
         less: 'drew fewer circles than', more: 'drew more circles than', by: d => `drew ${WORDS[d]} more circle${s_(d)} than` }),
       lists: [
-        list('glsea', 'Wrote', 'message in the sand', 'wrote {} in glowing sand', 'didn\'t write {} in glowing sand', ['Hello = "hello"', 'Follow me = "follow me"', 'Good night = "good night"', 'I was here = "i was here"', 'Wow = "wow"',
+        list('glsea', 'Wrote', 'message in the sand', 'wrote {} in glowing sand', 'didn\'t write {} in glowing sand', ['Hello = "hello"', 'Follow me = "follow me"', 'Good night = "good night"', 'I was here = "I was here"', 'Wow = "wow"',
           'Turn left = "turn left"', 'Top secret = "top secret"', 'Best night ever = "best night ever"', 'Hello Moon = "hello Moon"', 'Boo = "boo"']),
         list('glbrought', 'Brought', 'thing they brought', 'brought {}', "didn't bring {}", ['Torch = a torch', 'Bucket = a bucket', 'Blanket = a blanket', 'Camera = a camera', 'Jumper = a jumper',
           'Flask = a flask', 'Notebook = a notebook', 'Towel = a towel', 'Spade = a spade', 'Teddy = a teddy']),
@@ -672,7 +672,7 @@ function LPPack11Factory(root) {
       anchor: count({ id: 'passengers', name: 'Passengers', noun: 'number of passengers', start: 10, step: 5, fmt: v => v + ' passengers', who: 'carries {} passengers a day', neg: "doesn't carry {} passengers a day",
         less: 'carries fewer passengers than', more: 'carries more passengers than', by: d => `carries ${d} more passengers than`, subj: 'the tuk-tuk that carries {} passengers a day' }),
       lists: [
-        list('tkpaint', 'Sticker says', 'sticker', 'says {} on the back', 'doesn\'t say {} on the back', ['No rush = "no rush"', 'Tell me a joke = "tell me a joke"', 'Honk if hungry = "honk if hungry"', 'I love Mum = "i love Mum"', 'Mind the goat = "mind the goat"',
+        list('tkpaint', 'Sticker says', 'sticker', 'says {} on the back', 'doesn\'t say {} on the back', ['No rush = "no rush"', 'Tell me a joke = "tell me a joke"', 'Honk if hungry = "honk if hungry"', 'I love Mum = "I love Mum"', 'Mind the goat = "mind the goat"',
           'Wheee = "wheee"', 'Born to beep = "born to beep"', 'Slow but happy = "slow but happy"', 'One more fits = "one more fits"', 'Follow me = "follow me"'], 'the tuk-tuk that says {} on the back'),
         list('tkdeco', 'Decorated with', 'decorations', 'shows off {}', "doesn't show off {}", ['Tassels = tassels', 'Stickers = stickers', 'Ribbons = ribbons', 'Bells = bells', 'Fairy lights = fairy lights',
           'Mirrors = mirrors', 'Pom-poms = pom-poms', 'Flags = flags', 'Feathers = feathers', 'Cushions = cushions'], 'the tuk-tuk with {}'),
