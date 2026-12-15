@@ -652,7 +652,7 @@ function LPThemesFactory(root) {
       { id: 'drink', name: 'Drink', noun: 'drink',
         who: i => `poured ${i.say || lc(i.name)}`, neg: i => `didn't pour ${i.say || lc(i.name)}`,
         subj: i => `the member who poured ${i.say || lc(i.name)}`,
-        items: list(['Tea', 'Coffee', 'Red wine', 'White wine', 'Sherry', 'Cider', 'Elderflower cordial', 'Ginger beer', 'Hot chocolate', 'Lemonade']) },
+        items: list(['Tea', 'Coffee', 'Apple juice', 'Cranberry juice', 'Iced tea', 'Mint tea', 'Elderflower cordial', 'Ginger beer', 'Hot chocolate', 'Lemonade']) },
     ],
   };
 
@@ -1023,7 +1023,7 @@ function LPThemesFactory(root) {
       { id: 'drink', name: 'Drink', noun: 'drink',
         who: i => `drank ${i.say || lc(i.name)}`, neg: i => `didn't drink ${i.say || lc(i.name)}`,
         subj: i => `the captain who drank ${i.say || lc(i.name)}`,
-        items: list(['Bitter', 'Lager', 'Cider', 'Red wine', 'White wine', 'Gin and tonic', 'Shandy', 'Lemonade', 'Orange juice', 'Tonic water']) },
+        items: list(['Cola', 'Ginger beer', 'Apple juice', 'Lime and soda', 'Blackcurrant', 'Elderflower fizz', 'Cranberry juice', 'Lemonade', 'Orange juice', 'Tonic water']) },
     ],
   };
 
