@@ -3,6 +3,8 @@
  * The people are children (cabin crew, pages and squires, pupils, cadets, trainee heroes). No clue may ever depend on knowing a fact.
  * An item is 'Grid name = how it reads in a clue' (left out: the grid name in lower case).
  * Wording: in one story the ordering and every list start with a different verb, and no list sentence has "the", "it" or "them" before the item.
+ * Improved 15 Dec 2026 (claude/childrens-stories-checkup.md): weak lists replaced, a few orderings changed. List ids, titles and codes are unchanged,
+ * so an old case number opens the same answer pattern in new words.
  */
 // a named function, like the engine and themes, so index.html can hand the same code to its background worker
 function LPPack4Factory(root) {
@@ -64,8 +66,8 @@ function LPPack4Factory(root) {
       anchor: count({ id: 'parrotwords', name: 'Words', noun: 'number of words', start: 4, step: 1, fmt: v => v + ' words', who: 'taught {} words to their parrot', neg: "didn't teach {} words to their parrot",
         less: 'taught fewer words to their parrot than', more: 'taught more words to their parrot than', by: d => `taught ${WORDS[d]} more word${s_(d)} to their parrot than` }),
       lists: [
-        list('parrotcolour', 'Parrot', 'colour of parrot', 'had {} parrot', "didn't have {} parrot", ['Scarlet = a scarlet', 'Green = a green', 'Blue and gold = a blue and gold', 'White = a white', 'Yellow = a yellow', 'Purple = a purple',
-          'Grey = a grey', 'Pink = a pink', 'Turquoise = a turquoise', 'Orange = an orange'], 'the child with {} parrot'),
+        list('parrotcolour', 'Said sorry for', 'parrot\'s bad habit', 'said sorry for {}', 'didn\'t say sorry for {}', ['Burping = parrot burps', 'Eating maps = eaten maps', 'Snoring = parrot snores', 'Rude songs', 'Stolen socks',
+          'Nibbled ears', 'Loud squawks', 'Pulled beards', 'Pecked hats', 'Spilt soup']),
         list('parrottrick', 'Trick', 'trick', 'showed {} trick', "didn't show {} trick", ['Whistling = a whistling', 'Dancing = a dancing', 'Counting = a counting', 'Upside-down = an upside-down', 'Somersault = a somersault',
           'Bowing = a bowing', 'Singing = a singing', 'Hat-stealing = a hat-stealing', 'Bell-ringing = a bell-ringing', 'Waving = a waving']),
         list('parrottreat', 'Treat', 'treat', 'gave their parrot {}', "didn't give their parrot {}", ['Cracker = a cracker', 'Grape = a grape', 'Sunflower seed = a sunflower seed', 'Mango = a slice of mango', "Ship's biscuit = a ship's biscuit",
@@ -236,8 +238,8 @@ function LPPack4Factory(root) {
       anchor: count({ id: 'loops', name: 'Loops', noun: 'number of loops', start: 2, step: 1, fmt: v => v + ' loops', who: 'flew {} loops', neg: "didn't fly {} loops",
         less: 'flew fewer loops than', more: 'flew more loops than', by: d => `flew ${WORDS[d]} more loop${s_(d)} than` }),
       lists: [
-        list('dragon', 'Dragon', 'colour of dragon', 'rode {} dragon', "didn't ride {} dragon", ['Red = a red', 'Green = a green', 'Bronze = a bronze', 'Blue = a blue', 'Golden = a golden', 'Purple = a purple', 'Silver = a silver',
-          'Copper = a copper', 'Black = a black', 'White = a white']),
+        list('dragon', 'Dragon breathed', 'dragon\'s breath', 'rode dragons that breathed {}', 'didn\'t ride dragons that breathed {}', ['Bubbles', 'Warm custard', 'Smoke rings', 'Glitter', 'Snowflakes',
+          'Confetti', 'Steam', 'Popcorn', 'Rainbows', 'Feathers']),
         list('gripped', 'Held on to', 'thing they held on to', 'gripped {}', "didn't grip {}", ['Reins = the reins', 'Saddle = the saddle', 'Rope = a rope', "Dragon's ears = the dragon's ears", "Dragon's horns = the dragon's horns",
           'Scarf = a scarf', "Dragon's neck = the dragon's neck", 'Leather strap = a leather strap', 'Harness = the harness', "Dragon's tail = the dragon's tail"]),
         list('landedin', 'Landed in', 'place they landed', 'landed in {}', "didn't land in {}", ['Haystack = a haystack', 'Duck pond = the duck pond', 'Turnip field = the turnip field', 'Courtyard = the courtyard', 'Orchard = the orchard',
@@ -448,8 +450,8 @@ function LPPack4Factory(root) {
       intro: n => `${Cap(WORDS[n])} children at space cadet school raced their home-made buggies across the Moon.`,
       anchor: placed({ id: 'buggyplace', name: 'Finished', verb: 'finished', base: 'finish' }),
       lists: [
-        list('buggy', 'Buggy', 'colour of buggy', 'drove {} buggy', "didn't drive {} buggy", ['Silver = a silver', 'Orange = an orange', 'Lime = a lime', 'Purple = a purple', 'Red = a red', 'Yellow = a yellow', 'Sky blue = a sky-blue', 'Pink = a pink',
-          'Stripy = a stripy', 'Spotty = a spotty']),
+        list('buggy', 'Horn goes', 'horn noise', 'tooted {}', 'didn\'t toot {}', ['Moo = "moo"', 'Honk = "honk"', 'Ting = "ting"', 'Parp = "parp"', 'Quack = "quack"',
+          'Boing = "boing"', 'Yoo-hoo = "yoo-hoo"', 'Ahem = "ahem"', 'Ribbit = "ribbit"', 'Cock-a-doodle = "cock-a-doodle"']),
         list('wheelsfrom', 'Wheels from', 'thing the wheels came from', 'borrowed wheels from {}', "didn't borrow wheels from {}", ['Pram = a pram', 'Wheelbarrow = a wheelbarrow', 'Roller skates = a pair of roller skates',
           'Shopping trolley = a shopping trolley', 'Scooter = a scooter', 'Skateboard = a skateboard', 'Go-kart = a go-kart', 'Lawnmower = a lawnmower', 'Tea trolley = a tea trolley', 'Toy lorry = a toy lorry']),
         list('bumpedinto', 'Bumped into', 'thing they bumped into', 'bumped into {}', "didn't bump into {}", ['Flag = a flag', 'Crater rim = a crater rim', 'Moon rock = a moon rock', 'Satellite dish = a satellite dish', 'Parked rocket = a parked rocket',
@@ -635,8 +637,8 @@ function LPPack4Factory(root) {
       lists: [
         list('maskshape', 'Mask', 'kind of mask', 'made {} mask', "didn't make {} mask", ['Owl = an owl', 'Cat = a cat', 'Star = a star', 'Lightning = a lightning', 'Fox = a fox', 'Butterfly = a butterfly', 'Wolf = a wolf', 'Moon = a moon',
           'Bat = a bat', 'Dragon = a dragon']),
-        list('maskcolour', 'Colour', 'colour', 'painted their mask {}', "didn't paint their mask {}", ['Silver = silver', 'Red = red', 'Turquoise = turquoise', 'Black = black', 'Gold = gold', 'Purple = purple', 'Emerald = emerald',
-          'Orange = orange', 'Midnight blue = midnight blue', 'Pink = pink']),
+        list('maskcolour', 'Mask caused', 'trouble with the mask', 'blamed masks for {}', 'didn\'t blame masks for {}', ['Sneezes', 'Giggles', 'Hiccups', 'Itchy ears', 'Squeaky voices',
+          'Bumped knees', 'Steamy glasses', 'Messy hair', 'Wobbly walking', 'Robot voices']),
         list('maskfastened', 'Fastened with', 'fastening', 'fastened their mask with {}', "didn't fasten their mask with {}", ['Elastic = elastic', 'Ribbon = ribbon', 'Headband = a headband', 'Sticky tape = sticky tape', 'Shoelace = a shoelace',
           'String = string', 'Wool = wool', 'Hair clips = hair clips', 'Scarf = a scarf', 'Rubber band = a rubber band']),
       ] }));

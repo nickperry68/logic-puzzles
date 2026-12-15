@@ -3,6 +3,8 @@
  * it adds itself to LPThemes with addPack. Outlines: project doc claude/children-pack-3-outlines.md. No clue may ever depend on knowing a fact: the subject is the setting, the puzzle is logic.
  * An item is 'Grid name = how it reads in a clue' (left out: the grid name in lower case).
  * A story with `names` only takes people from that list (the Victorian stories use period names; all are in LPThemes.NAMES).
+ * Improved 15 Dec 2026 (claude/childrens-stories-checkup.md): weak lists replaced, a few orderings changed. List ids, titles and codes are unchanged,
+ * so an old case number opens the same answer pattern in new words.
  */
 // a named function, like the engine and themes, so index.html can hand the same code to its background worker
 function LPPack3Factory(root) {
@@ -348,7 +350,8 @@ function LPPack3Factory(root) {
       lists: [
         list('passenger', 'Passenger', 'passenger', 'sent down {}', "didn't send down {}", ['Toy soldier = a toy soldier', 'Plastic bear = a plastic bear', 'Clothes peg = a clothes peg', 'Cork = a cork', 'Conker = a conker',
           'Toy astronaut = a toy astronaut', 'Dinosaur = a plastic dinosaur', 'Finger puppet = a finger puppet', 'Pom-pom = a pom-pom', 'Acorn = an acorn']),
-        list('chutestring', 'String', 'string', 'used {} string', "didn't use {} string", ['Red', 'Green', 'Blue', 'Orange', 'Yellow', 'Purple', 'White', 'Black', 'Pink', 'Brown'], 'the child with the {} string'),
+        list('chutestring', 'Parachutist', 'name', 'named it {}', 'didn\'t name it {}', ['Captain Plop = Captain Plop', 'Floaty = Floaty', 'Major Drop = Major Drop', 'Sky Potato = Sky Potato', 'Sir Drift = Sir Drift',
+          'Dizzy = Dizzy', 'Lady Flutter = Lady Flutter', 'Wobbles = Wobbles', 'Professor Splat = Professor Splat', 'Breezy = Breezy']),
         list('landed', 'Landed', 'landing place', 'landed it {}', "didn't land it {}", ['Mat = on the mat', 'Hoop = in the hoop', 'Chair = on a chair', 'Bucket = in the bucket', 'Bench = on the bench', 'Sandpit = in the sandpit',
           'Piano = on the piano', 'Book box = in the book box', 'Windowsill = on the windowsill', 'Bin = in the bin']),
       ] }));
@@ -635,7 +638,8 @@ function LPPack3Factory(root) {
       anchor: count({ id: 'climbed', name: 'Height', noun: 'height', start: 300, step: 100, fmt: v => v + ' m', who: 'climbed to {} metres', neg: "didn't climb to {} metres",
         less: 'climbed less high than', more: 'climbed higher than', by: d => `climbed ${d} metres higher than` }),
       lists: [
-        list('jacket', 'Jacket', 'jacket', 'wore a {} jacket', "didn't wear a {} jacket", ['Red', 'Yellow', 'Blue', 'Green', 'Purple', 'Pink', 'Black', 'Grey', 'Navy', 'Turquoise'], 'the child in the {} jacket'),
+        list('jacket', 'Wind took', 'thing the wind took', 'lost {} to a gust of wind', 'didn\'t lose {} to a gust of wind', ['Map = a map', 'Woolly hat = a woolly hat', 'Crisp packet = a crisp packet', 'Glove = a glove', 'Hanky = a hanky',
+          'Scarf = a scarf', 'Notebook = a notebook', 'Sandwich bag = a sandwich bag', 'Umbrella = an umbrella', 'Hair ribbon = a hair ribbon']),
         list('climbspot', 'Spotted', 'thing they spotted', 'spotted {}', "didn't spot {}", ['Buzzard = a buzzard', 'Mountain hare = a mountain hare', 'Waterfall = a waterfall', 'Wild goat = a wild goat', 'Raven = a raven', 'Red deer = a red deer',
           'Eagle = an eagle', 'Lizard = a lizard', 'Wild pony = a wild pony', 'Cairn = a cairn']),
         list('climbsnack', 'Snack', 'snack', 'ate {} on the way up', "didn't eat {} on the way up", ['Flapjack = a flapjack', 'Mint cake = mint cake', 'Apple = an apple', 'Cheese sandwich = a cheese sandwich', 'Banana = a banana', 'Trail mix = trail mix',

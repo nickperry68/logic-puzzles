@@ -3,6 +3,8 @@
  * Each story: children doing one thing, one ordering, three lists of about ten (a 4-list grid uses two of the three, a 5-list grid all three).
  * An item is 'Grid name = how it reads in a clue' (left out: the grid name in lower case).
  * Use: LPPack2.build(names) returns the stories; the caller gives each its text and pickNames, as themes.js does for its own.
+ * Improved 15 Dec 2026 (claude/childrens-stories-checkup.md): weak lists replaced, a few orderings changed. List ids, titles and codes are unchanged,
+ * so an old case number opens the same answer pattern in new words.
  */
 // a named function, like the engine and themes, so index.html can hand the same code to its background worker
 function LPPack2Factory(root) {
@@ -99,7 +101,8 @@ function LPPack2Factory(root) {
       anchor: count({ id: 'shots', name: 'Shots', noun: 'number of shots', start: 30, step: 2, who: 'took {} shots', neg: "didn't take {} shots",
         less: 'took fewer shots than', more: 'took more shots than', by: d => `took ${d} more shots than` }),
       lists: [
-        list('golfball', 'Ball', 'ball', 'played with the {} ball', "didn't play with the {} ball", ['Orange', 'Pink', 'Blue', 'White', 'Yellow', 'Green', 'Red', 'Purple', 'Black', 'Silver'], 'the player with the {} ball'),
+        list('golfball', 'Hit balls into', 'place the ball landed', 'hit balls into {}', 'didn\'t hit balls into {}', ['Duck pond = a duck pond', 'Café = a café', 'Flower bed = a flower bed', 'Litter bin = a litter bin', 'Handbag = a handbag',
+          'Coat hood = a coat hood', 'Paddling pool = a paddling pool', 'Picnic = a picnic', 'Bus shelter = a bus shelter', 'Hedge = a hedge']),
         list('golfhole', 'Got stuck at', 'trickiest hole', 'got stuck at {}', "didn't get stuck at {}", ['Windmill = the windmill', 'Loop = the loop', 'Pirate ship = the pirate ship', 'Volcano = the volcano', 'Bridge = the bridge',
           'Tunnel = the tunnel', 'Castle = the castle', 'Whale = the whale', 'Lighthouse = the lighthouse', 'Waterfall = the waterfall']),
         list('golftreat', 'Afterwards', 'treat afterwards', 'had {} afterwards', "didn't have {} afterwards", ['Candyfloss = candyfloss', 'Doughnuts = doughnuts', 'Milkshake = a milkshake', 'Chips = chips', 'Ice cream = an ice cream',
@@ -229,7 +232,8 @@ function LPPack2Factory(root) {
       lists: [
         list('aimedfor', 'Aimed for', 'place they aimed for', 'aimed for {}', "didn't aim for {}", ['Top left = the top left', 'Top right = the top right', 'Bottom left = the bottom left', 'Bottom right = the bottom right', 'Middle = the middle',
           'Under the bar = just under the bar', 'Side netting = the side netting', "Keeper's legs = the keeper's legs", 'Roof of the net = the roof of the net']),
-        list('boots', 'Boots', 'boots', 'wore {} boots', "didn't wear {} boots", ['Orange', 'Silver', 'Black', 'Lime green', 'Red', 'Blue', 'White', 'Gold', 'Pink', 'Yellow'], 'the player in {} boots'),
+        list('boots', 'Put off by', 'goalkeeper\'s trick', 'was put off by {}', 'wasn\'t put off by {}', ['Loud yawn = a loud yawn', 'Big wave = a big wave', 'Silly dance = a silly dance', 'Whistle = a whistle', 'Burp = a burp',
+          'Moo = a moo', 'Wink = a wink', 'Funny face = a funny face', 'Bad joke = a bad joke', 'Pretend sneeze = a pretend sneeze']),
         list('celebration', 'Celebration', 'celebration', 'celebrated with {}', "didn't celebrate with {}", ['Knee slide = a knee slide', 'Cartwheel = a cartwheel', 'Aeroplane arms = aeroplane arms', 'Robot dance = a robot dance', 'High fives = high fives',
           'Forward roll = a forward roll', 'Dab = a dab', 'Lap of the pitch = a lap of the pitch', 'Bow = a bow', 'Star jump = a star jump']),
       ] }));
@@ -322,7 +326,8 @@ function LPPack2Factory(root) {
           'Toad = a toad', 'Owl = an owl', 'Rabbit = a rabbit', 'Badger = a badger']),
         list('forestfind', 'Collected', 'thing they collected', 'collected {}', "didn't collect {}", ['Pine cone = a pine cone', 'Acorn = an acorn', 'Feather = a feather', 'Fern = a fern leaf', 'Conker = a conker', 'Stick = a forked stick',
           'Moss = some moss', 'Red leaf = a red leaf', 'Pebble = a pebble', 'Beech nut = a beech nut']),
-        list('wellies', 'Wellies', 'wellies', 'wore {} wellies', "didn't wear {} wellies", ['Red', 'Spotty', 'Green', 'Yellow', 'Blue', 'Stripy', 'Pink', 'Black', 'Flowery', 'Purple'], 'the child in {} wellies'),
+        list('wellies', 'Fairies got', 'thing built for fairies', 'built {} for fairies', 'didn\'t build {} for fairies', ['Twig door = a twig door', 'Leaf hammock = a leaf hammock', 'Bark slide = a bark slide', 'Acorn bath = an acorn bath', 'Moss sofa = a moss sofa',
+          'Stick ladder = a stick ladder', 'Petal umbrella = a petal umbrella', 'Nutshell boat = a nutshell boat', 'Feather bed = a feather bed', 'Mud oven = a mud oven']),
       ] }));
 
     S.push(story({ id: 'farmvisit', group: G3, title: 'The Farm Visit',
@@ -458,8 +463,8 @@ function LPPack2Factory(root) {
           'On foot = on foot', 'Tram = by tram', 'Skateboard = by skateboard', 'Taxi = by taxi']),
         list('setoffwith', 'Set off with', 'person they set off with', 'set off with {}', "didn't set off with {}", ['Neighbour = a neighbour', 'Cousin = a cousin', 'Grandad = Grandad', 'Childminder = the childminder',
           'Big sister = a big sister', 'Big brother = a big brother', 'Best friend = their best friend', 'Grandma = Grandma', 'Aunt = an aunt', 'Uncle = an uncle']),
-        list('schoolbag', 'Bag', 'bag', 'carried {}', "didn't carry {}", ['Red rucksack = a red rucksack', 'Book bag = a book bag', 'Satchel = a satchel', 'Drawstring bag = a drawstring bag', 'Blue rucksack = a blue rucksack',
-          'Sports bag = a sports bag', 'Tote bag = a tote bag', 'Wheelie bag = a wheelie bag', 'Shoulder bag = a shoulder bag', 'Spotty rucksack = a spotty rucksack']),
+        list('schoolbag', 'Stopped to see', 'thing on the way', 'stopped to look at {}', 'didn\'t stop to look at {}', ['Digger = a digger', 'Sleepy cat = a sleepy cat', 'Deep puddle = a deep puddle', 'Giant snail = a giant snail', 'Fire engine = a fire engine',
+          'Rainbow = a rainbow', 'Squirrel = a squirrel', 'Lost glove = a lost glove', 'Spider\'s web = a spider\'s web', 'Robin = a robin']),
       ] }));
 
     S.push(story({ id: 'satmorning', group: G4, title: 'Saturday Morning',
@@ -559,7 +564,8 @@ function LPPack2Factory(root) {
       lists: [
         list('gymbest', 'Best at', 'best move', 'was best at {}', "wasn't best at {}", ['Cartwheels = cartwheels', 'Forward rolls = forward rolls', 'Handstands = handstands', 'Beam = the beam', 'Vault = the vault', 'Bridges = bridges',
           'Splits = the splits', 'Headstands = headstands', 'Roundoffs = roundoffs', 'Backward rolls = backward rolls'], 'the gymnast who was best at {}'),
-        list('gymkit', 'Kit', 'kit', 'wore {} kit', "didn't wear {} kit", ['Purple', 'Turquoise', 'Navy', 'Silver', 'Red', 'Green', 'Pink', 'Orange', 'White', 'Yellow'], 'the gymnast in {} kit'),
+        list('gymkit', 'Landed like', 'landing', 'landed like {}', 'didn\'t land like {}', ['Feather = a feather', 'Kangaroo = a kangaroo', 'Sack of flour = a sack of flour', 'Cat = a cat', 'Elephant = an elephant',
+          'Wet fish = a wet fish', 'Frog = a frog', 'Superhero = a superhero', 'Dropped pie = a dropped pie', 'Ballerina = a ballerina']),
         list('warmup', 'Warm-up', 'warm-up', 'warmed up with {}', "didn't warm up with {}", ['Star jumps = star jumps', 'Skipping = skipping', 'Stretches = stretches', 'Running on spot = running on the spot', 'Hopping = hopping',
           'Bunny hops = bunny hops', 'Arm circles = arm circles', 'Lunges = lunges', 'Jogging = jogging', 'Toe touches = toe touches']),
       ] }));
@@ -598,7 +604,8 @@ function LPPack2Factory(root) {
       lists: [
         list('judobest', 'Best at', 'best move', 'was best at {}', "wasn't best at {}", ['Forward rolls = forward rolls', 'Breakfalls = breakfalls', 'Hold-downs = hold-downs', 'Foot sweeps = foot sweeps', 'Hip throws = hip throws',
           'Shoulder throws = shoulder throws', 'Backward rolls = backward rolls', 'Escapes = escapes', 'Footwork = footwork', 'Balance = balance'], 'the child who was best at {}'),
-        list('kitbag', 'Kit bag', 'kit bag', 'had a {} kit bag', "didn't have a {} kit bag", ['Red', 'Camouflage', 'Stripy', 'Navy', 'Purple', 'Silver', 'Pink', 'Spotty', 'Grey', 'Gold'], 'the child with the {} kit bag'),
+        list('kitbag', 'Bowed to', 'thing bowed to by mistake', 'bowed politely to {}', 'didn\'t bow politely to {}', ['Coat stand = a coat stand', 'Caretaker = a caretaker', 'Mirror = a mirror', 'Vending machine = a vending machine', 'Mop = a mop',
+          'Radiator = a radiator', 'Cardboard box = a cardboard box', 'Broom = a broom', 'Lost sock = a lost sock', 'Pot plant = a pot plant']),
         list('afterclass', 'After class', 'snack after class', 'had {} after class', "didn't have {} after class", ['Banana = a banana', 'Cereal bar = a cereal bar', 'Crackers = crackers', 'Satsuma = a satsuma', 'Apple = an apple',
           'Raisins = raisins', 'Flapjack = a flapjack', 'Rice cakes = rice cakes', 'Grapes = grapes', 'Cheese sandwich = a cheese sandwich']),
       ] }));
