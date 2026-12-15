@@ -3,9 +3,8 @@
  * Same shape as engine/pack19.js. Outlines: project doc claude/children-pack-20-outlines.md.
  * In each group five stories have children in them (usual names) and five are about the place: invented stations, walruses, caverns and
  * ships with their own names, or grown-ups at work. Nothing real is measured or put in order; no clue may ever depend on knowing a fact.
- * Settings (news checked 15 Dec 2026): Svalbard is in the news over Russia and Norway, so the Arctic is an unnamed research village in the far
- * north. Chile has had fuel protests, so the Atacama isn't named; the only desert named is the Namib. Greenland left out, as it has been
- * political. Arctic stories are about science and visitors: no Sami or Inuit life, no dog sledges, no polar bears.
+ * Settings: real places by name (Svalbard, the Atacama, the Namib, the Sahara, Arizona, Utah). v53 put the names back in: Nick, 15 Dec 2026,
+ * doesn't want places left out because of something in the news. Arctic stories are about science and visitors.
  * Real animals stay where they live: penguins only in the south; walruses, foxes, reindeer and puffins only in the north. Visitors keep their
  * distance from wildlife. Nothing frightening: nobody is lost, trapped or in the dark without a light; no animal rides.
  * Not repeated: pack 3 (Polar Explorers Day), pack 5 (northern lights lodge), pack 6 (penguin colony, glaciers, Antarctic ship crew, salt
@@ -165,7 +164,7 @@ function LPPack20Factory(root) {
     const G2 = 'The Arctic';
 
     S.push(story({ id: 'midnightsun', group: G2, title: 'The Midnight Sun',
-      intro: n => `${childN(n)} stayed in a research village in the far north in summer, where the sun shines all night and nobody wants to go to bed.`,
+      intro: n => `${childN(n)} stayed on Svalbard, far up in the Arctic, in summer, where the sun shines all night and nobody wants to go to bed.`,
       anchor: C('midnightyawns', 'Yawns', 2, 1, 'gave', "didn't give", 'yawns', 'yawn'),
       lists: [
         list('msplayed', 'At midnight', 'midnight activity', 'tried {} at midnight', "didn't try {} at midnight", N('football|kite flying|fishing|sunbathing|hopscotch|bike riding|painting|birdwatching|gardening|skipping')),
@@ -174,7 +173,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'tundrawalk', group: G2, title: 'The Tundra Walk',
-      intro: n => `${childN(n)} went walking on the Arctic tundra in summer with a guide, where the tallest plants only come up to your ankles.`,
+      intro: n => `${childN(n)} went walking on the Svalbard tundra in summer with a guide, where the tallest plants only come up to your ankles.`,
       anchor: C('tundrareindeer', 'Reindeer', 2, 1, 'spotted', "didn't spot", 'reindeer', 'reindeer'),
       lists: [
         list('twfound', 'Found', 'find', 'found {}', "didn't find {}", A('antler|feather|footprint|tuft of wool|tiny willow|mushroom|smooth pebble|old bottle|clump of moss|fox trail')),
@@ -192,7 +191,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'fossilbeach', group: G2, title: 'The Arctic Fossil Beach',
-      intro: n => `${childN(n)} hunted for fossils on a stony Arctic shore, finding leaves that fell when the far north was warm and covered in forest.`,
+      intro: n => `${childN(n)} hunted for fossils on a stony beach on Svalbard, finding leaves that fell when the far north was warm and covered in forest.`,
       anchor: C('arcticfossils', 'Fossils', 2, 1, 'found', "didn't find", 'fossils', 'fossil'),
       lists: [
         list('fbbest', 'Best fossil', 'best fossil', 'treasured {}', "didn't treasure {}", A('round leaf|fern|pine cone|twig|snail shell|seed pod|sea urchin|stem|acorn cup|strip of bark')),
@@ -211,7 +210,7 @@ function LPPack20Factory(root) {
 
     S.push(story({ id: 'fjordhuts', group: G2, title: 'The Arctic Cabins', personName: 'Cabin', entity: 'cabin', entities: 'cabins', copula: 'is', ownNames: true,
       names: ['Bearberry', 'Cloudberry', 'Driftwood', 'Fox Tail', 'Guillemot', 'Lamplight', 'Northern Star', 'Old Faithful', 'Stovepipe', 'Windowpane'],
-      intro: n => `${Cap(WORDS[n])} little wooden cabins stand along an icy Arctic shore, always unlocked for anyone who needs a warm place to rest.`,
+      intro: n => `${Cap(WORDS[n])} little wooden cabins stand along an icy shore on Svalbard, always unlocked for anyone who needs a warm place to rest.`,
       anchor: H('cabinbunks', 'Bunks', 2, 'bunks', 'bunk', 'the cabin with {} bunks'),
       lists: [
         T('cabin', 'acstocked', 'Cupboard full of', 'food', 'stores {}', "doesn't store {}", N('biscuits|tinned soup|pancake mix|dried fruit|oats|cocoa powder|sardines|rice|crackers|honey')),
@@ -230,7 +229,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'weatherballoons', group: G2, title: 'The Weather Balloon Launchers', personName: 'Forecaster', entity: 'forecaster', entities: 'forecasters',
-      intro: n => `${Cap(WORDS[n])} forecasters in the Arctic sent big white balloons up into the sky to find out what the weather was going to do.`,
+      intro: n => `${Cap(WORDS[n])} forecasters on Svalbard sent big white balloons up into the sky to find out what the weather was going to do.`,
       anchor: C('skyballoons', 'Balloons', 3, 1, 'launched', "didn't launch", 'balloons', 'balloon'),
       lists: [
         list('wbpredicted', 'Predicted', 'forecast', 'predicted {}', "didn't predict {}", N('thick fog|clear skies|light snow|strong winds|freezing rain|sunshine|hailstones|low cloud|Hard frost = a hard frost|Thaw = a thaw')),
@@ -248,7 +247,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'arcticgardeners', group: G2, title: 'The Arctic Gardeners', personName: 'Gardener', entity: 'gardener', entities: 'gardeners',
-      intro: n => `${Cap(WORDS[n])} gardeners grew fresh vegetables in a warm, bright dome in a snowy Arctic village.`,
+      intro: n => `${Cap(WORDS[n])} gardeners grew fresh vegetables in a warm, bright dome in a snowy town on Svalbard.`,
       anchor: C('domelettuces', 'Lettuces', 10, 10, 'picked', "didn't pick", 'lettuces', 'lettuce'),
       lists: [
         list('agtalked', 'Talked to', 'plant', 'talked to {}', "didn't talk to {}", N('tomatoes|pea plants|courgettes|herbs|carrots|strawberries|beans|radishes|chillies|cucumbers')),
@@ -260,7 +259,7 @@ function LPPack20Factory(root) {
     const G3 = 'Deserts';
 
     S.push(story({ id: 'desertstars', group: G3, title: 'The Desert Stargazers',
-      intro: n => `${childN(n)} lay on their backs in a high, dry desert, where the night sky is so clear that there seem to be more stars than dark.`,
+      intro: n => `${childN(n)} lay on their backs in the Atacama Desert in Chile, where the night sky is so clear that there seem to be more stars than dark.`,
       anchor: C('shootingstars', 'Shooting stars', 2, 1, 'saw', "didn't see", 'shooting stars', 'shooting star'),
       lists: [
         list('dslay', 'Lay on', 'resting place', 'lay on {}', "didn't lie on {}", A('picnic rug|sun lounger|car roof|yoga mat|deckchair|flat rock|air bed|pile of cushions|hammock|sleeping bag')),
@@ -269,7 +268,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'cactusgarden', group: G3, title: 'The Cactus Garden',
-      intro: n => `${childN(n)} explored a garden full of prickly desert plants, keeping their elbows well tucked in.`,
+      intro: n => `${childN(n)} explored a garden full of prickly plants in the Arizona desert, keeping their elbows well tucked in.`,
       anchor: C('cactusflowers', 'Cactus flowers', 2, 1, 'smelled', "didn't smell", 'flowers', 'flower'),
       lists: [
         list('cgnamed', 'Cactus looked like', 'cactus shape', 'thought of {}', "didn't think of {}", A('hedgehog|candlestick|old man|green balloon|pincushion|pipe organ|rabbit|waving hand|pineapple|lighthouse')),
@@ -287,7 +286,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'desertbloom', group: G3, title: 'The Desert in Flower',
-      intro: n => `${childN(n)} visited a desert just after rain, when seeds that have been asleep for years burst into flower all at once.`,
+      intro: n => `${childN(n)} visited the Atacama Desert just after rain, when seeds that have been asleep for years burst into flower all at once.`,
       anchor: C('bloompaintings', 'Paintings', 2, 1, 'painted', "didn't paint", 'pictures', 'picture'),
       lists: [
         list('dbfavourite', 'Favourite flower', 'favourite flower', 'liked {} flowers best', "didn't like {} flowers best", N('purple|yellow|white|scarlet|orange|pink|blue|cream|lilac|stripy')),
@@ -296,7 +295,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'desertnight', group: G3, title: 'The Desert After Dark',
-      intro: n => `${childN(n)} went on a torchlit walk with a ranger in the cool of the evening, when the desert animals wake up and come out.`,
+      intro: n => `${childN(n)} went on a torchlit walk in the Sahara with a guide in the cool of the evening, when the desert animals wake up and come out.`,
       anchor: C('desertburrows', 'Burrows', 2, 1, 'noticed', "didn't notice", 'burrows', 'burrow'),
       lists: [
         list('dnglimpsed', 'Glimpsed', 'animal', 'glimpsed {}', "didn't glimpse {}", A('fennec fox|hedgehog|gecko|jumping mouse|eagle owl|porcupine|moth|long-eared hare|sand cat|badger')),
@@ -306,7 +305,7 @@ function LPPack20Factory(root) {
 
     S.push(story({ id: 'rockarches', group: G3, title: 'The Desert Rock Towers', personName: 'Rock', entity: 'rock', entities: 'rocks', copula: 'is', ownNames: true,
       names: ['Anvil Rock', 'Broken Tooth', 'Camel Hump', 'Giant Thumb', 'Keyhole Rock', 'Leaning Larry', 'Mushroom Rock', 'Needle Rock', 'Ragged Crown', 'Sleeping Dog'],
-      intro: n => `${Cap(WORDS[n])} strange rocks tower over a wide red desert, carved into shape by the wind and the sand.`,
+      intro: n => `${Cap(WORDS[n])} strange rocks tower over the red desert of Utah, carved into shape by the wind and the sand.`,
       anchor: H('rockstripes', 'Stripes', 3, 'stripes', 'stripe', 'the rock with {} stripes'),
       lists: [
         T('rock', 'ratnests', 'Home to', 'bird', 'shelters {}', "doesn't shelter {}", A('falcon|pair of ravens|barn owl|swift|kestrel|vulture|white dove|buzzard|eagle|Wren family = a family of wrens')),
@@ -316,7 +315,7 @@ function LPPack20Factory(root) {
 
     S.push(story({ id: 'giantcactuses', group: G3, title: 'The Giant Cactuses', personName: 'Cactus', entity: 'cactus', entities: 'cactuses', copula: 'is', ownNames: true,
       names: ['Big Bristle', 'Captain Spike', 'Elbows', 'Grandpa Green', 'Lanky Lou', 'Mister Prickles', 'Old Needles', 'Scratchy', 'Tickles', 'Warty Walter'],
-      intro: n => `${Cap(WORDS[n])} giant cactuses have stood in the same desert for longer than anyone can remember, holding up their prickly arms.`,
+      intro: n => `${Cap(WORDS[n])} giant cactuses have stood in the same corner of Arizona for longer than anyone can remember, holding up their prickly arms.`,
       anchor: H('cactusarms', 'Arms', 2, 'arms', 'arm', 'the cactus with {} arms'),
       lists: [
         T('cactus', 'cshouses', 'Home to', 'animal', 'houses {}', "doesn't house {}", A('tiny owl|woodpecker|wren|bat|lizard|hawk|finch|Bee family = a family of bees|moth|desert mouse')),
@@ -325,7 +324,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'telescopeteam', group: G3, title: 'The Desert Telescope Team', personName: 'Astronomer', entity: 'astronomer', entities: 'astronomers',
-      intro: n => `${Cap(WORDS[n])} astronomers worked through the night at a giant telescope on a desert mountain, and slept all day with the curtains shut.`,
+      intro: n => `${Cap(WORDS[n])} astronomers worked through the night at a giant telescope on a mountain in the Atacama Desert, and slept all day with the curtains shut.`,
       anchor: C('galaxies', 'Galaxies', 10, 10, 'photographed', "didn't photograph", 'galaxies', 'galaxy'),
       lists: [
         list('ttstayed', 'Stayed awake with', 'way to stay awake', 'stayed awake with {}', "didn't stay awake with {}", N('strong coffee|loud music|crossword puzzles|star jumps|cold showers|card games|knitting|singing|peppermints|table tennis')),
@@ -343,7 +342,7 @@ function LPPack20Factory(root) {
       ] }));
 
     S.push(story({ id: 'fogcatchers', group: G3, title: 'The Fog Catchers', personName: 'Fog catcher', entity: 'fog catcher', entities: 'fog catchers',
-      intro: n => `${Cap(WORDS[n])} fog catchers hung up tall nets on a dry desert mountain, where drops of mist trickle down to make fresh drinking water.`,
+      intro: n => `${Cap(WORDS[n])} fog catchers hung up tall nets on a dry mountain in the Atacama Desert, where drops of mist trickle down to make fresh drinking water.`,
       anchor: C('fogbuckets', 'Buckets', 10, 10, 'collected', "didn't collect", 'buckets', 'bucket'),
       lists: [
         list('fcwatered', 'Watered', 'plants', 'watered {}', "didn't water {}", N('beans|tomato plants|sunflowers|lemon trees|pumpkins|herbs|melons|roses|olive trees|maize')),
