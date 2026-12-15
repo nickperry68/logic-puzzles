@@ -1,6 +1,6 @@
 /* Children's pack 9 (begun 13 Dec 2026): North Africa and the Middle East - Morocco and Tunisia, Egypt, Turkey,
  * Jordan and Arabia, on the move.
- * Same shape as engine/pack8.js. NOT YET LOADED BY THE SITE. Outlines (signed off): project doc claude/children-pack-9-outlines.md.
+ * Same shape as engine/pack8.js.  Outlines (signed off): project doc claude/children-pack-9-outlines.md.
  * In each group five stories have children in them (visitors, with the usual names) and five are about the place: invented oases,
  * courtyard houses and so on, or grown-ups at work. Nothing real is measured or put in order; no clue may ever depend on knowing a fact.
  * Nothing political: settings are Morocco, Tunisia, Egypt, Turkey, Jordan, Oman and the UAE only. No Berber, Bedouin or Tuareg life.
@@ -10,6 +10,8 @@
  * An item is 'Grid name = how it reads in a clue' (left out: the grid name in lower case).
  * Wording: in one story the ordering and every list start with a different verb; no list sentence has "the", "it" or "them" before
  * the item; in an ordering sentence the number comes straight after a one-word verb. No n-tilde, no accents.
+ * Improved 15 Dec 2026 (claude/childrens-stories-checkup.md): weak lists replaced, a few orderings changed. List ids, titles and codes are unchanged,
+ * so an old case number opens the same answer pattern in new words.
  */
 // a named function, like the engine and themes, so index.html can hand the same code to its background worker
 function LPPack9Factory(root) {
@@ -62,8 +64,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'dunes', name: 'Dunes', noun: 'number of dunes', start: 2, step: 1, fmt: v => v + ' dunes', who: 'climbed {} dunes', neg: "didn't climb {} dunes",
         less: 'climbed fewer dunes than', more: 'climbed more dunes than', by: d => `climbed ${WORDS[d]} more dune${s_(d)} than` }),
       lists: [
-        list('dctent', 'Tent', 'tent', 'slept in {} tent', "didn't sleep in {} tent", ['Red = a red', 'Striped = a striped', 'White = a white', 'Patterned = a patterned', 'Blue = a blue',
-          'Orange = an orange', 'Purple = a purple', 'Green = a green', 'Yellow = a yellow', 'Spotty = a spotty'], 'the child in {} tent'),
+        list('dctent', 'Shook from a boot', 'surprise in a boot', 'shook {} out of a boot', 'didn\'t shake {} out of a boot', ['Date stone = a date stone', 'Teaspoon = a teaspoon', 'Sock = a sock', 'Pile of sand = a pile of sand', 'Toffee = a toffee',
+          'Pebble = a pebble', 'Lost key = a lost key', 'Mint leaf = a mint leaf', 'Button = a button', 'Lizard = a lizard']),
         list('dcsaw', 'Saw at night', 'night sight', 'saw {}', "didn't see {}", ['Shooting star = a shooting star', 'Moon = the moon', 'Fennec fox = a fennec fox', 'Beetle = a beetle', 'Owl = an owl',
           'Bat = a bat', 'Jerboa = a jumping jerboa', 'Planet = a bright planet', 'Gecko = a gecko', 'Satellite = a satellite']),
         list('dcsupper', 'Supper', 'supper', 'ate {} for supper', "didn't eat {} for supper", ['Couscous = couscous', 'Flatbread = flatbread', 'Soup = soup', 'Stew = stew', 'Chicken = chicken',
@@ -88,12 +90,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'runs', name: 'Runs', noun: 'number of runs', start: 2, step: 1, fmt: v => v + ' runs', who: 'made {} runs', neg: "didn't make {} runs",
         less: 'made fewer runs than', more: 'made more runs than', by: d => `made ${WORDS[d]} more run${s_(d)} than` }),
       lists: [
-        list('sbboard', 'Board', 'board', 'rode {} board', "didn't ride {} board", ['Red = a red', 'Yellow = a yellow', 'Blue = a blue', 'Wooden = a wooden', 'Green = a green',
-          'Orange = an orange', 'Pink = a pink', 'Striped = a striped', 'Black = a black', 'Painted = a painted'], 'the child on {} board'),
-        list('sbwore', 'Wore', 'thing they wore', 'wore {}', "didn't wear {}", ['Cap = a cap', 'Headscarf = a headscarf', 'Sunglasses = sunglasses', 'Sun hat = a sun hat', 'Bandana = a bandana',
-          'Goggles = goggles', 'Hoodie = a hoodie', 'T-shirt = a T-shirt', 'Shorts = shorts', 'Long sleeves = long sleeves']),
-        list('sbdrank', 'Drank', 'drink', 'drank {}', "didn't drink {}", ['Water = water', 'Lemonade = lemonade', 'Mint tea = mint tea', 'Orange juice = orange juice', 'Apple juice = apple juice',
-          'Milk = milk', 'Grape juice = grape juice', 'Smoothie = a smoothie', 'Pomegranate = pomegranate juice', 'Hot chocolate = hot chocolate']),
+        list('sbboard', 'Shook sand from', 'place with sand in', 'shook sand out of {}', 'didn\'t shake sand out of {}', ['Ear = an ear', 'Sandwich = a sandwich', 'Pocket = a pocket', 'Sock = a sock', 'Rucksack = a rucksack',
+          'Purse = a purse', 'Sleeve = a sleeve', 'Lunch box = a lunch box', 'Comic = a comic', 'Trainer = a trainer']),
+        list('sbwore', 'Bumped into', 'soft crash', 'bumped into {}', 'didn\'t bump into {}', ['Sleepy camel = a sleepy camel', 'Palm tree = a palm tree', 'Big brother = a big brother', 'Tent = a tent', 'Teacher = a teacher',
+          'Bush = a bush', 'Picnic rug = a picnic rug', 'Goat = a goat', 'Water jar = a water jar', 'Signpost = a signpost']),
+        list('sbdrank', 'Slid like', 'way of sliding', 'slid down like {}', 'didn\'t slide down like {}', ['Penguin = a penguin', 'Dropped tray = a dropped tray', 'Sack of rice = a sack of rice', 'Racing snail = a racing snail', 'Runaway wheel = a runaway wheel',
+          'Log = a log', 'Startled cat = a startled cat', 'Falling pancake = a falling pancake', 'Racing car = a racing car', 'Slippery fish = a slippery fish']),
       ] }));
 
     S.push(story({ id: 'islandbeach', group: G1, title: 'The Island Beach',
@@ -101,8 +103,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'sandcastles', name: 'Sandcastles', noun: 'number of sandcastles', start: 2, step: 1, fmt: v => v + ' sandcastles', who: 'built {} sandcastles', neg: "didn't build {} sandcastles",
         less: 'built fewer sandcastles than', more: 'built more sandcastles than', by: d => `built ${WORDS[d]} more sandcastle${s_(d)} than` }),
       lists: [
-        list('ibbucket', 'Bucket', 'bucket', 'filled {} bucket', "didn't fill {} bucket", ['Red = a red', 'Blue = a blue', 'Green = a green', 'Spotty = a spotty', 'Yellow = a yellow',
-          'Turquoise = a turquoise', 'Purple = a purple', 'Pink = a pink', 'Striped = a striped', 'White = a white'], 'the child with {} bucket'),
+        list('ibbucket', 'Castle guard', 'castle guard', 'guarded castles with {}', 'didn\'t guard castles with {}', ['Plastic dragon = a plastic dragon', 'Deep moat = a deep moat', 'Big brother = a big brother', 'Toy knight = a toy knight', 'Paper flag = a paper flag',
+          'Little scarecrow = a little scarecrow', 'Loud roar = a loud roar', 'Wall of sand = a wall of sand', 'Rubber duck = a rubber duck', 'Sign = a sign']),
         list('ibfound', 'Found', 'thing they found', 'found {}', "didn't find {}", ['Shell = a shell', 'Crab = a crab', 'Sea glass = sea glass', 'Feather = a feather', 'Starfish = a starfish',
           'Pebble = a pebble', 'Seaweed = seaweed', 'Driftwood = driftwood', 'Cuttlefish bone = a cuttlefish bone', 'Fishing float = a fishing float']),
         list('iblolly', 'Ice lolly', 'ice lolly', 'licked {} ice lolly', "didn't lick {} ice lolly", ['Orange = an orange', 'Lemon = a lemon', 'Strawberry = a strawberry', 'Melon = a melon', 'Cherry = a cherry',
@@ -131,8 +133,8 @@ function LPPack9Factory(root) {
       lists: [
         list('chyard', 'Courtyard', 'what is in its courtyard', 'hides {} in its courtyard', "doesn't hide {} in its courtyard", ['Fountain = a fountain', 'Orange tree = an orange tree', 'Pool = a pool', 'Tortoise = a tortoise', 'Lemon tree = a lemon tree',
           'Birdcage = a birdcage', 'Palm tree = a palm tree', 'Bench = a stone bench', 'Tiled table = a tiled table', 'Banana plant = a banana plant'], 'the house with {} in its courtyard'),
-        list('chtiles', 'Tiles', 'colour of tiles', 'is decorated with {} tiles', "isn't decorated with {} tiles", ['Blue = blue', 'Green = green', 'Yellow = yellow', 'Black and white = black and white', 'Red = red',
-          'Turquoise = turquoise', 'Orange = orange', 'Purple = purple', 'Cream = cream', 'Gold = gold'], 'the house with {} tiles'),
+        list('chtiles', 'Door knocker', 'door knocker', 'wears {} as a door knocker', 'doesn\'t wear {} as a door knocker', ['Brass hand = a brass hand', 'Silver fish = a silver fish', 'Lion = a lion', 'Moon = a moon', 'Big ring = a big ring',
+          'Owl = an owl', 'Elephant = an elephant', 'Star = a star', 'Frog = a frog', 'Dolphin = a dolphin'], 'the house with {} as a door knocker'),
         list('chroof', 'Roof terrace', 'what is on its roof terrace', 'keeps {} on its roof terrace', "doesn't keep {} on its roof terrace", ['Hammocks = hammocks', 'Plants = pots of plants', 'Telescope = a telescope', 'Cushions = cushions', 'Sun loungers = sun loungers',
           'Fairy lights = fairy lights', 'Rug = a rug', 'Swing seat = a swing seat', 'Herb garden = a herb garden', 'Table tennis = a table tennis table'], 'the house with {} on its roof terrace'),
       ] }));
@@ -170,8 +172,8 @@ function LPPack9Factory(root) {
       lists: [
         list('bobread', 'Bread', 'bread', 'shaped {} loaves', "didn't shape {} loaves", ['Round = round', 'Flat = flat', 'Seeded = seeded', 'Olive = olive', 'Sesame = sesame',
           'Wholemeal = wholemeal', 'Aniseed = aniseed', 'Barley = barley', 'Plaited = plaited', 'Tiny = tiny'], 'the baker who shaped {} loaves'),
-        list('botray', 'Tray', 'tray', 'carried {} tray', "didn't carry {} tray", ['Wooden = a wooden', 'Metal = a metal', 'Woven = a woven', 'Painted = a painted', 'Long = a long',
-          'Big = a big', 'Old = an old', 'Blue = a blue', 'Copper = a copper', 'Battered = a battered'], 'the baker with {} tray'),
+        list('botray', 'Stamped with', 'stamp on the bread', 'stamped bread with {}', 'didn\'t stamp bread with {}', ['Star = a star', 'Fish = a fish', 'Key = a key', 'Leaf = a leaf', 'Heart = a heart',
+          'Moon = a moon', 'Bee = a bee', 'Crown = a crown', 'Bird = a bird', 'Flower = a flower']),
         list('bosent', 'Sent home by', 'how the bread went home', 'sent bread home by {}', "didn't send bread home by {}", ['Bike = bike', 'Cart = cart', 'Hand = hand', 'Scooter = scooter', 'Donkey = donkey',
           'Bus = bus', 'Trolley = trolley', 'Wheelbarrow = wheelbarrow', 'Van = van', 'Taxi = taxi']),
       ] }));
@@ -186,10 +188,10 @@ function LPPack9Factory(root) {
       lists: [
         list('pyliked', 'Liked best', 'favourite sight', 'liked {} best', "didn't like {} best", ['Big pyramid = the biggest pyramid', 'Sphinx = the Sphinx', 'Boat museum = the boat museum', 'Light show = the light show', 'Little pyramids = the little pyramids',
           'View = the view from the hill', 'Tunnel = the tunnel inside', 'Museum = the new museum', 'Statue = a giant statue', 'Desert = the desert all around']),
-        list('pybought', 'Bought', 'thing they bought', 'bought {}', "didn't buy {}", ['Scarab keyring = a scarab keyring', 'Postcard = a postcard', 'Bookmark = a bookmark', 'Cotton scarf = a cotton scarf', 'Papyrus = a papyrus picture',
-          'Fridge magnet = a fridge magnet', 'Pencil = a pencil', 'Cartouche = a name cartouche', 'Notebook = a notebook', 'Snow globe = a snow globe']),
-        list('pyhat', 'Hat', 'hat', 'wore {}', "didn't wear {}", ['Sun hat = a sun hat', 'Cap = a cap', 'Headscarf = a headscarf', 'Bucket hat = a bucket hat', 'Visor = a visor',
-          'Bandana = a bandana', 'Panama = a panama', 'Floppy hat = a floppy hat', 'Cowboy hat = a cowboy hat', 'Headband = a headband']),
+        list('pybought', 'Told the Sphinx', 'words to the Sphinx', 'whispered {} to the Sphinx', 'didn\'t whisper {} to the Sphinx', ['Hello puss = "hello puss"', 'Nice paws = "nice paws"', 'Are you cold = "are you cold"', 'Wake up = "wake up"', 'You\'re huge = "you\'re huge"',
+          'Boo = "boo"', 'Who made you = "who made you"', 'Do you purr = "do you purr"', 'Good kitty = "good kitty"', 'Where\'s your nose = "where\'s your nose"']),
+        list('pyhat', 'Camel nibbled', 'thing a camel nibbled', 'had {} nibbled by a camel', 'didn\'t have {} nibbled by a camel', ['Map = a map', 'Sleeve = a sleeve', 'Ticket = a ticket', 'Straw hat = a straw hat', 'Shoelace = a shoelace',
+          'Sandwich = a sandwich', 'Guidebook = a guidebook', 'Scarf = a scarf', 'Rucksack = a rucksack', 'Plait = a plait']),
       ] }));
 
     S.push(story({ id: 'glassboat', group: G2, title: 'The Glass-bottomed Boat',
@@ -197,12 +199,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'fish', name: 'Fish', noun: 'number of fish', start: 4, step: 2, fmt: v => v + ' fish', who: 'spotted {} fish', neg: "didn't spot {} fish",
         less: 'spotted fewer fish than', more: 'spotted more fish than', by: d => `spotted ${d} more fish than` }),
       lists: [
-        list('gbseat', 'Seat', 'seat', 'sat {}', "didn't sit {}", ['Front = at the front', 'Back = at the back', 'Glass = by the glass floor', 'Upstairs = upstairs', 'Middle = in the middle',
-          'Side = by the side', 'Shade = in the shade', 'Captain = next to the captain', 'Steps = on the steps', 'Sun = in the sun']),
+        list('gbseat', 'Pressed', 'thing pressed on the glass', 'pressed {} against the glass', 'didn\'t press {} against the glass', ['Nose = a nose', 'Cheek = a cheek', 'Ear = an ear', 'Toy crab = a toy crab', 'Drawing = a drawing',
+          'Chin = a chin', 'Forehead = a forehead', 'Teddy = a teddy', 'Comic = a comic', 'Camera = a camera']),
         list('gbsaw', 'Also saw', 'other sea creature', 'saw {}', "didn't see {}", ['Turtle = a turtle', 'Ray = a ray', 'Dolphin = a dolphin', 'Starfish = a starfish', 'Octopus = an octopus',
           'Eel = an eel', 'Clownfish = a clownfish', 'Sea urchin = a sea urchin', 'Jellyfish = a jellyfish', 'Seahorse = a seahorse']),
-        list('gbsnack', 'Snack', 'snack', 'munched {}', "didn't munch {}", ['Sandwich = a sandwich', 'Crisps = crisps', 'Banana = a banana', 'Biscuit = a biscuit', 'Apple = an apple',
-          'Cheese roll = a cheese roll', 'Watermelon = watermelon', 'Cereal bar = a cereal bar', 'Grapes = grapes', 'Doughnut = a doughnut']),
+        list('gbsnack', 'Fish looked', 'how the fish looked', 'thought fish looked {}', 'didn\'t think fish looked {}', ['Surprised', 'Cross', 'Hungry', 'Bored', 'Sleepy',
+          'Shy', 'Proud', 'Worried', 'Cheeky', 'Busy']),
       ] }));
 
     S.push(story({ id: 'feluccasail', group: G2, title: 'The Felucca Sail',
@@ -210,12 +212,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'herons', name: 'Herons', noun: 'number of herons', start: 2, step: 1, fmt: v => v + ' herons', who: 'counted {} herons', neg: "didn't count {} herons",
         less: 'counted fewer herons than', more: 'counted more herons than', by: d => `counted ${WORDS[d]} more heron${s_(d)} than` }),
       lists: [
-        list('fscushion', 'Cushion', 'cushion', 'lounged on {} cushion', "didn't lounge on {} cushion", ['Red = a red', 'Blue = a blue', 'Striped = a striped', 'Gold = a gold', 'Green = a green',
-          'Orange = an orange', 'Purple = a purple', 'Pink = a pink', 'Patterned = a patterned', 'White = a white'], 'the child on {} cushion'),
+        list('fscushion', 'Trailed', 'thing trailed in the water', 'trailed {} in the water', 'didn\'t trail {} in the water', ['Finger = a finger', 'Toe = a toe', 'Hat ribbon = a hat ribbon', 'Toy boat = a toy boat', 'Scarf = a scarf',
+          'Reed = a reed', 'Sleeve = a sleeve', 'Shoelace = a shoelace', 'Piece of string = a piece of string', 'Paper fish = a paper fish']),
         list('fsspotted', 'Spotted', 'thing they spotted', 'spotted {}', "didn't spot {}", ['Water buffalo = a water buffalo', 'Fisherman = a fisherman', 'Palm trees = palm trees', 'Donkey = a donkey', 'Kingfisher = a kingfisher',
           'Swimmers = swimmers', 'Ferry = a ferry', 'Sugar cane = a sugar cane field', 'Market = a market', 'Goat = a goat']),
-        list('fsdrink', 'Drink', 'drink', 'sipped {}', "didn't sip {}", ['Lemonade = lemonade', 'Mango juice = mango juice', 'Water = water', 'Hibiscus = hibiscus tea', 'Orange juice = orange juice',
-          'Guava juice = guava juice', 'Mint tea = mint tea', 'Milk = milk', 'Lime juice = lime juice', 'Cane juice = sugar cane juice']),
+        list('fsdrink', 'Snoozed under', 'thing to snooze under', 'snoozed under {}', 'didn\'t snooze under {}', ['Straw hat = a straw hat', 'Newspaper = a newspaper', 'Map = a map', 'Umbrella = an umbrella', 'Blanket = a blanket',
+          'Towel = a towel', 'Comic = a comic', 'Spare sail = a spare sail', 'Tablecloth = a tablecloth', 'Coat = a coat']),
       ] }));
 
     S.push(story({ id: 'whitedesert', group: G2, title: 'The White Desert',
@@ -238,8 +240,8 @@ function LPPack9Factory(root) {
       lists: [
         list('ffdip', 'Dip', 'dip', 'dipped falafel in {}', "didn't dip falafel in {}", ['Hummus = hummus', 'Tahini = tahini', 'Yoghurt = yoghurt', 'Tomato = tomato sauce', 'Garlic = garlic sauce',
           'Chilli = chilli sauce', 'Mint = mint sauce', 'Pepper dip = pepper dip', 'Beetroot = beetroot dip', 'Aubergine = aubergine dip']),
-        list('ffapron', 'Apron', 'apron', 'wore {} apron', "didn't wear {} apron", ['Red = a red', 'Green = a green', 'Striped = a striped', 'Yellow = a yellow', 'Blue = a blue',
-          'Orange = an orange', 'Purple = a purple', 'Pink = a pink', 'Checked = a checked', 'White = a white'], 'the child in {} apron'),
+        list('ffapron', 'Rolled under', 'place a falafel rolled', 'rolled falafels under {}', 'didn\'t roll falafels under {}', ['Table = a table', 'Oven = an oven', 'Fridge = a fridge', 'Chair = a chair', 'Cook\'s foot = a cook\'s foot',
+          'Cupboard = a cupboard', 'Rug = a rug', 'Bin = a bin', 'Trolley = a trolley', 'Door = a door']),
         list('fftookhome', 'Took home', 'thing they took home', 'took home {}', "didn't take home {}", ['Recipe card = a recipe card', 'Scoop = a scoop', 'Tea towel = a tea towel', 'Badge = a badge', "Chef's hat = a chef's hat",
           'Spice jar = a spice jar', 'Wooden spoon = a wooden spoon', 'Postcard = a postcard', 'Fridge magnet = a fridge magnet', 'Lunch box = a lunch box']),
       ] }));
@@ -279,8 +281,8 @@ function LPPack9Factory(root) {
       lists: [
         list('pppainted', 'Painted', 'picture', 'painted {}', "didn't paint {}", ['Boat = a boat', 'Cat = a cat', 'Lotus = a lotus flower', 'Bird = a bird', 'Sun = a sun',
           'Palm tree = a palm tree', 'River = a river', 'Camel = a camel', 'Name = a name', 'Pyramid = a pyramid']),
-        list('pppaint', 'Paint', 'colour of paint', 'used {} paint', "didn't use {} paint", ['Gold = gold', 'Blue = blue', 'Red = red', 'Green = green', 'Black = black',
-          'White = white', 'Orange = orange', 'Turquoise = turquoise', 'Brown = brown', 'Yellow = yellow'], 'the maker who used {} paint'),
+        list('pppaint', 'Signed with', 'secret mark', 'signed each one with {}', 'didn\'t sign each one with {}', ['Thumbprint = a thumbprint', 'Tiny beetle = a tiny beetle', 'Star = a star', 'Squiggle = a squiggle', 'Paw print = a paw print',
+          'Smiley face = a smiley face', 'Leaf = a leaf', 'Feather = a feather', 'Fish = a fish', 'Spiral = a spiral']),
         list('ppsold', 'Sold to', 'buyer', 'sold sheets to {}', "didn't sell sheets to {}", ['Museum = a museum', 'Hotel = a hotel', 'School = a school', 'Shop = a shop', 'Gallery = a gallery',
           'Library = a library', 'Cruise boat = a cruise boat', 'Collector = a collector', 'Teacher = a teacher', 'Bookshop = a bookshop']),
       ] }));
@@ -292,8 +294,8 @@ function LPPack9Factory(root) {
       lists: [
         list('bcserved', 'Served with', 'what they served with the beans', 'served beans with {}', "didn't serve beans with {}", ['Bread = bread', 'Eggs = eggs', 'Salad = salad', 'Pickles = pickles', 'Onions = onions',
           'Tomatoes = tomatoes', 'Cheese = cheese', 'Chilli = chilli', 'Lemon = lemon', 'Olive oil = olive oil']),
-        list('bccart', 'Cart', 'cart', 'pushed {} cart', "didn't push {} cart", ['Blue = a blue', 'Green = a green', 'Red = a red', 'Yellow = a yellow', 'Orange = an orange',
-          'Silver = a silver', 'Striped = a striped', 'Wooden = a wooden', 'Painted = a painted', 'Old = an old'], 'the cook with {} cart'),
+        list('bccart', 'Woke people with', 'wake-up noise', 'woke people with {}', 'didn\'t wake people with {}', ['Pan lid = a pan lid', 'Whistle = a whistle', 'Trumpet = a trumpet', 'Loud song = a loud song', 'Drum = a drum',
+          'Cowbell = a cowbell', 'Rooster crow = a rooster crow', 'Big yawn = a big yawn', 'Bicycle horn = a bicycle horn', 'Megaphone = a megaphone']),
         list('bcfed', 'Customers', 'customers', 'fed {}', "didn't feed {}", ['Builders = builders', 'Students = students', 'Taxi drivers = taxi drivers', 'Families = families', 'Office workers = office workers',
           'Teachers = teachers', 'Nurses = nurses', 'Shopkeepers = shopkeepers', 'Footballers = footballers', 'Police officers = police officers']),
       ] }));
@@ -305,8 +307,8 @@ function LPPack9Factory(root) {
       lists: [
         list('jsjuice', 'Juice', 'juice', 'squeezed {} juice', "didn't squeeze {} juice", ['Sugar cane = sugar cane', 'Mango = mango', 'Guava = guava', 'Orange = orange', 'Strawberry = strawberry',
           'Pomegranate = pomegranate', 'Lemon = lemon', 'Carrot = carrot', 'Watermelon = watermelon', 'Grapefruit = grapefruit'], 'the seller who squeezed {} juice'),
-        list('jsstall', 'Stall', 'stall', 'ran {} stall', "didn't run {} stall", ['Green = a green', 'Blue = a blue', 'Striped = a striped', 'Yellow = a yellow', 'Red = a red',
-          'Purple = a purple', 'Pink = a pink', 'White = a white', 'Painted = a painted', 'Tiled = a tiled'], 'the seller with {} stall'),
+        list('jsstall', 'Guarded with', 'fruit guard', 'guarded fruit with {}', 'didn\'t guard fruit with {}', ['Sleepy dog = a sleepy dog', 'Parrot = a parrot', 'Scarecrow = a scarecrow', 'Hard stare = a hard stare', 'Loud sneeze = a loud sneeze',
+          'Big net = a big net', 'Fierce goose = a fierce goose', 'Water pistol = a water pistol', 'Feather duster = a feather duster', 'Grumpy grandma = a grumpy grandma']),
         list('jsalso', 'Also sold', 'other things they sold', 'also sold {}', "didn't also sell {}", ['Bread rolls = bread rolls', 'Nuts = nuts', 'Biscuits = biscuits', 'Sweets = sweets', 'Crisps = crisps',
           'Ice lollies = ice lollies', 'Cakes = cakes', 'Popcorn = popcorn', 'Sandwiches = sandwiches', 'Water = bottled water']),
       ] }));
@@ -321,8 +323,8 @@ function LPPack9Factory(root) {
       lists: [
         list('ssflavour', 'Favourite flavour', 'favourite flavour', 'liked {} flavour best', "didn't like {} flavour best", ['Rose = rose', 'Lemon = lemon', 'Pistachio = pistachio', 'Mint = mint', 'Orange = orange',
           'Pomegranate = pomegranate', 'Coconut = coconut', 'Hazelnut = hazelnut', 'Strawberry = strawberry', 'Honey = honey'], 'the child who liked {} flavour best'),
-        list('ssbox', 'Box', 'box', 'chose {} box', "didn't choose {} box", ['Red = a red', 'Gold = a gold', 'Blue = a blue', 'Tin = a tin', 'Green = a green',
-          'Silver = a silver', 'Wooden = a wooden', 'Striped = a striped', 'Purple = a purple', 'Pink = a pink'], 'the child with {} box'),
+        list('ssbox', 'Sugar on', 'sugary place', 'got icing sugar on {}', 'didn\'t get icing sugar on {}', ['Nose = a nose', 'Eyebrow = an eyebrow', 'Cat = a cat', 'Shopkeeper = a shopkeeper', 'Sleeve = a sleeve',
+          'Window = a window', 'Shoe = a shoe', 'Hat = a hat', 'Phone = a phone', 'Ear = an ear']),
         list('sstookhome', 'Took home', 'thing they took home', 'took home {}', "didn't take home {}", ['Postcard = a postcard', 'Little spoon = a little spoon', 'Recipe = a recipe', 'Paper bag = a paper bag', 'Fridge magnet = a fridge magnet',
           'Tea glass = a tea glass', 'Keyring = a keyring', 'Bookmark = a bookmark', 'Sticker = a sticker', 'Badge = a badge']),
       ] }));
@@ -332,12 +334,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'pools', name: 'Pools', noun: 'number of pools', start: 3, step: 1, fmt: v => v + ' pools', who: 'tried {} pools', neg: "didn't try {} pools",
         less: 'tried fewer pools than', more: 'tried more pools than', by: d => `tried ${WORDS[d]} more pool${s_(d)} than` }),
       lists: [
-        list('wtswimsuit', 'Swimsuit', 'swimsuit', 'wore {} swimsuit', "didn't wear {} swimsuit", ['Blue = a blue', 'Spotty = a spotty', 'Striped = a striped', 'Green = a green', 'Red = a red',
-          'Yellow = a yellow', 'Pink = a pink', 'Purple = a purple', 'Black = a black', 'Flowery = a flowery'], 'the child in {} swimsuit'),
+        list('wtswimsuit', 'Grabbed', 'thing grabbed', 'grabbed {} after a slip', 'didn\'t grab {} after a slip', ['Rail = a rail', 'Sister = a sister', 'Towel = a towel', 'Rope = a rope', 'Rucksack = a rucksack',
+          'Tour guide = a tour guide', 'Grandad = a grandad', 'Rubber ring = a rubber ring', 'Friend = a friend', 'Handbag = a handbag']),
         list('wtsaw', 'Saw', 'thing they saw', 'saw {}', "didn't see {}", ['Butterfly = a butterfly', 'Paraglider = a paraglider', 'Lizard = a lizard', 'Rainbow = a rainbow', 'Swallow = a swallow',
           'Old ruins = old ruins', 'Cat = a cat', 'Balloon = a hot-air balloon', 'Dragonfly = a dragonfly', 'Tortoise = a tortoise']),
-        list('wtsnack', 'Snack', 'snack', 'munched {}', "didn't munch {}", ['Sesame ring = a sesame ring', 'Apple = an apple', 'Pastry = a pastry', 'Grapes = grapes', 'Peach = a peach',
-          'Pretzel = a pretzel', 'Cucumber = cucumber', 'Biscuit = a biscuit', 'Fig = a fig', 'Melon = melon']),
+        list('wtsnack', 'Looked like', 'what the terraces looked like', 'said terraces looked like {}', 'didn\'t say terraces looked like {}', ['Wedding cakes', 'Clouds', 'Giant stairs', 'Spilt milk', 'Melting candles',
+          'Bubble baths', 'Snowy hills', 'Stacks of plates', 'Whipped cream', 'Polar bears']),
       ] }));
 
     S.push(story({ id: 'cavehotel', group: G3, title: 'The Cave Hotel',
@@ -345,8 +347,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'hiddenrooms', name: 'Hidden rooms', noun: 'number of hidden rooms', start: 2, step: 1, fmt: v => v + ' rooms', who: 'found {} hidden rooms', neg: "didn't find {} hidden rooms",
         less: 'found fewer hidden rooms than', more: 'found more hidden rooms than', by: d => `found ${WORDS[d]} more hidden room${s_(d)} than` }),
       lists: [
-        list('chroom', 'Room', 'room', 'slept in {} room', "didn't sleep in {} room", ['Round = a round', 'Tall = a tall', 'Tiny = a tiny', 'Arched = an arched', 'Pink = a pink',
-          'Cosy = a cosy', 'Painted = a painted', 'Domed = a domed', 'Big = a big', 'Long = a long'], 'the child in {} room'),
+        list('chroom', 'Echoes of', 'echo', 'heard echoes of {}', 'didn\'t hear echoes of {}', ['Yawn = a yawn', 'Snore = a snore', 'Joke = a joke', 'Giggle = a giggle', 'Song = a song',
+          'Sneeze = a sneeze', 'Burp = a burp', 'Footstep = a footstep', 'Secret = a secret', 'Bedtime story = a bedtime story']),
         list('chbed', 'Bed', 'bed', 'snuggled up {}', "didn't snuggle up {}", ['Bunk = in a bunk bed', 'Cushion bed = on a cushion bed', 'Hammock = in a hammock', 'Big bed = in a big bed', 'Sofa bed = on a sofa bed',
           'Camp bed = on a camp bed', 'Mattress = on a floor mattress', 'Nest = in a nest of blankets', 'Four-poster = in a four-poster bed', 'Window seat = on a window seat']),
         list('chbreakfast', 'Breakfast', 'breakfast', 'ate {} for breakfast', "didn't eat {} for breakfast", ['Eggs = eggs', 'Olives = olives', 'Cheese = cheese', 'Honey and bread = honey and bread', 'Tomatoes = tomatoes',
@@ -425,10 +427,10 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'cups', name: 'Cups', noun: 'number of cups', start: 10, step: 5, fmt: v => v + ' cups', who: 'brewed {} cups', neg: "didn't brew {} cups",
         less: 'brewed fewer cups than', more: 'brewed more cups than', by: d => `brewed ${d} more cups than` }),
       lists: [
-        list('cmpot', 'Pot', 'pot', 'used {} pot', "didn't use {} pot", ['Copper = a copper', 'Brass = a brass', 'Silver = a silver', 'Painted = a painted', 'Heavy = a heavy',
-          'Tall = a tall', 'Old = an old', 'Shiny = a shiny', 'Dented = a dented', 'Long-handled = a long-handled'], 'the maker with {} pot'),
-        list('cmcups', 'Cup colour', 'colour of cups', 'poured coffee into {} cups', "didn't pour coffee into {} cups", ['Blue = blue', 'Red = red', 'White = white', 'Gold = gold', 'Green = green',
-          'Patterned = patterned', 'Pink = pink', 'Striped = striped', 'Black = black', 'Purple = purple'], 'the maker with {} cups'),
+        list('cmpot', 'Saw in a cup', 'picture in the cup', 'saw {} in an empty cup', 'didn\'t see {} in an empty cup', ['Boat = a boat', 'Camel = a camel', 'Long journey = a long journey', 'Dancing goat = a dancing goat', 'Big moustache = a big moustache',
+          'Letter = a letter', 'Flying carpet = a flying carpet', 'Sleeping cat = a sleeping cat', 'Treasure chest = a treasure chest', 'Wedding = a wedding']),
+        list('cmcups', 'Amused with', 'entertainment', 'amused customers with {}', 'didn\'t amuse customers with {}', ['Tall story = a tall story', 'Card trick = a card trick', 'Flute = a flute', 'Singing parrot = a singing parrot', 'Puppet = a puppet',
+          'Old song = an old song', 'Riddle = a riddle', 'Magic coin = a magic coin', 'Board game = a board game', 'Juggling act = a juggling act']),
         list('cmserved', 'Served with', 'what came with the coffee', 'served coffee with {}', "didn't serve coffee with {}", ['Sweet = a sweet', 'Water = a glass of water', 'Biscuit = a biscuit', 'Cherry = a cherry', 'Sugar = a sugar cube',
           'Chocolate = a chocolate', 'Date = a date', 'Almond = an almond', 'Fig = a fig', 'Cinnamon = a cinnamon stick']),
       ] }));
@@ -440,8 +442,8 @@ function LPPack9Factory(root) {
       lists: [
         list('ittrick', 'Trick', 'favourite trick', 'fooled customers with {}', "didn't fool customers with {}", ['Flip = the flipping cone', 'Vanishing = the vanishing scoop', 'Long stick = the long stick', 'Bell = the ringing bell', 'Upside down = the upside-down cone',
           'Swap = the empty cone swap', 'Spin = the spinning scoop', 'Stretch = the sticky stretch', 'Hat = the hat trick', 'Wink = the double wink']),
-        list('itwaistcoat', 'Waistcoat', 'waistcoat', 'wore {} waistcoat', "didn't wear {} waistcoat", ['Red = a red', 'Blue = a blue', 'Green = a green', 'Gold = a gold', 'Black = a black',
-          'Purple = a purple', 'Embroidered = an embroidered', 'Striped = a striped', 'Silver = a silver', 'White = a white'], 'the seller in {} waistcoat'),
+        list('itwaistcoat', 'Dabbed on', 'ice cream landing place', 'dabbed ice cream on {}', 'didn\'t dab ice cream on {}', ['Nose = a nose', 'Elbow = an elbow', 'Moustache = a moustache', 'Chin = a chin', 'Pair of glasses = a pair of glasses',
+          'Handbag = a handbag', 'Big brother = a big brother', 'Newspaper = a newspaper', 'Ear = an ear', 'Umbrella = an umbrella']),
         list('itflavour', 'Flavour', 'flavour', 'scooped {} ice cream', "didn't scoop {} ice cream", ['Pistachio = pistachio', 'Cherry = cherry', 'Chocolate = chocolate', 'Vanilla = vanilla', 'Strawberry = strawberry',
           'Lemon = lemon', 'Mulberry = mulberry', 'Rose = rose', 'Hazelnut = hazelnut', 'Apricot = apricot'], 'the seller who scooped {} ice cream'),
       ] }));
@@ -454,8 +456,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'pages', name: 'Pages', noun: 'number of pages', start: 4, step: 2, fmt: v => v + ' pages', who: 'read {} pages', neg: "didn't read {} pages",
         less: 'read fewer pages than', more: 'read more pages than', by: d => `read ${d} more pages than` }),
       lists: [
-        list('fsswimsuit', 'Swimsuit', 'swimsuit', 'wore {} swimsuit', "didn't wear {} swimsuit", ['Red = a red', 'Blue = a blue', 'Striped = a striped', 'Spotty = a spotty', 'Green = a green',
-          'Yellow = a yellow', 'Purple = a purple', 'Pink = a pink', 'Black = a black', 'Flowery = a flowery'], 'the child in {} swimsuit'),
+        list('fsswimsuit', 'Balanced', 'thing balanced', 'balanced {} while floating', 'didn\'t balance {} while floating', ['Rubber duck = a rubber duck', 'Cup of tea = a cup of tea', 'Beach ball = a beach ball', 'Flip-flop = a flip-flop', 'Sun hat = a sun hat',
+          'Toy boat = a toy boat', 'Pebble = a pebble', 'Newspaper = a newspaper', 'Water bottle = a water bottle', 'Teddy = a teddy']),
         list('fsmud', 'Mud on', 'where they put mud', 'smeared mud on {}', "didn't smear mud on {}", ['Face = their face', 'Arms = their arms', 'Legs = their legs', 'Back = their back', 'Feet = their feet',
           'Knees = their knees', 'Hands = their hands', 'Shoulders = their shoulders', 'Tummy = their tummy', 'Nose = their nose']),
         list('fssnack', 'Snack', 'snack', 'snacked on {}', "didn't snack on {}", ['Pastry = a pastry', 'Apple = an apple', 'Dates = dates', 'Sandwich = a sandwich', 'Watermelon = watermelon',
@@ -471,8 +473,8 @@ function LPPack9Factory(root) {
           'Viewpoint = the high viewpoint', 'Columns = the stone columns', 'Water channels = the old water channels', 'Rock arch = the rock arch', 'Lizards = the lizards']),
         list('rcgot', 'Got around', 'how they got around', 'got around {}', "didn't get around {}", ['Horse cart = by horse cart', 'Foot = on foot', 'Donkey = on a donkey', 'Little bus = by little bus', 'Camel = on a camel',
           'Buggy = by buggy', 'Piggyback = by piggyback', 'Running = at a run', 'Mule = on a mule', 'Skipping = skipping along']),
-        list('rcbought', 'Bought', 'thing they bought', 'bought {}', "didn't buy {}", ['Sand bottle = a sand bottle', 'Scarf = a scarf', 'Postcard = a postcard', 'Stone = a pretty stone', 'Bracelet = a bracelet',
-          'Keyring = a keyring', 'Notebook = a notebook', 'Fridge magnet = a fridge magnet', 'Hat = a hat', 'Bookmark = a bookmark']),
+        list('rcbought', 'Shouted', 'shout in the canyon', 'shouted {} in the canyon', 'didn\'t shout {} in the canyon', ['Hello = "hello"', 'Boo = "boo"', 'Pancakes = "pancakes"', 'Who\'s there = "who\'s there"', 'Sausages = "sausages"',
+          'Good night = "good night"', 'Anybody home = "anybody home"', 'Yoo-hoo = "yoo-hoo"', 'Open sesame = "open sesame"', 'Wake up = "wake up"']),
       ] }));
 
     S.push(story({ id: 'jeepsafari', group: G4, title: 'The Desert Jeep Safari',
@@ -480,12 +482,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'jeepdunes', name: 'Dunes', noun: 'number of dunes', start: 2, step: 1, fmt: v => v + ' dunes', who: 'crossed {} dunes', neg: "didn't cross {} dunes",
         less: 'crossed fewer dunes than', more: 'crossed more dunes than', by: d => `crossed ${WORDS[d]} more dune${s_(d)} than` }),
       lists: [
-        list('jsjeep', 'Jeep', 'jeep', 'rode in {} jeep', "didn't ride in {} jeep", ['White = a white', 'Red = a red', 'Blue = a blue', 'Green = a green', 'Orange = an orange',
-          'Yellow = a yellow', 'Black = a black', 'Dusty = a dusty', 'Old = an old', 'Open-top = an open-top'], 'the child in {} jeep'),
+        list('jsjeep', 'Freed jeeps with', 'way to free a jeep', 'freed stuck jeeps with {}', 'didn\'t free stuck jeeps with {}', ['Spade = a spade', 'Rope = a rope', 'Big push = a big push', 'Loud song = a loud song', 'Passing donkey = a passing donkey',
+          'Plank = a plank', 'Old rug = an old rug', 'Strong uncle = a strong uncle', 'Kind word = a kind word', 'Tractor = a tractor']),
         list('jsspotted', 'Spotted', 'thing they spotted', 'spotted {}', "didn't spot {}", ['Rock arch = a rock arch', 'Camel = a camel', 'Lizard = a lizard', 'Sunset = a sunset', 'Eagle = an eagle',
           'Fox = a fox', 'Carvings = old rock carvings', 'Shooting star = a shooting star', 'Beetle = a beetle', 'Goat = a goat']),
-        list('jssupper', 'Supper', 'supper', 'ate {} for supper', "didn't eat {} for supper", ['Chicken = chicken', 'Rice = rice', 'Flatbread = flatbread', 'Salad = salad', 'Lentil soup = lentil soup',
-          'Hummus = hummus', 'Vegetables = grilled vegetables', 'Yoghurt = yoghurt', 'Potatoes = potatoes', 'Stew = stew']),
+        list('jssupper', 'Shadow shape', 'shadow by the campfire', 'made shadows of {}', 'didn\'t make shadows of {}', ['Rabbit = a rabbit', 'Crocodile = a crocodile', 'Swan = a swan', 'Wolf = a wolf', 'Elephant = an elephant',
+          'Snail = a snail', 'Flying bird = a flying bird', 'Barking dog = a barking dog', 'Butterfly = a butterfly', 'Giraffe = a giraffe']),
       ] }));
 
     S.push(story({ id: 'datefarm', group: G4, title: 'The Date Farm',
@@ -493,12 +495,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'datekinds', name: 'Kinds of dates', noun: 'number of kinds of dates', start: 3, step: 1, fmt: v => v + ' kinds', who: 'tasted {} kinds of dates', neg: "didn't taste {} kinds of dates",
         less: 'tasted fewer kinds of dates than', more: 'tasted more kinds of dates than', by: d => `tasted ${WORDS[d]} more kind${s_(d)} of dates than` }),
       lists: [
-        list('dfbasket', 'Basket', 'basket', 'carried {} basket', "didn't carry {} basket", ['Woven = a woven', 'Red = a red', 'Green = a green', 'Big = a big', 'Tiny = a tiny',
-          'Blue = a blue', 'Striped = a striped', 'Yellow = a yellow', 'Round = a round', 'Painted = a painted'], 'the child with {} basket'),
+        list('dfbasket', 'Spat stones into', 'date stone target', 'spat date stones into {}', 'didn\'t spit date stones into {}', ['Bucket = a bucket', 'Flower pot = a flower pot', 'Pond = a pond', 'Wheelbarrow = a wheelbarrow', 'Welly = a welly',
+          'Straw hat = a straw hat', 'Bin = a bin', 'Puddle = a puddle', 'Teapot = a teapot', 'Rabbit hole = a rabbit hole']),
         list('dfhelped', 'Helped with', 'job', 'helped with {}', "didn't help with {}", ['Sorting = sorting', 'Packing = packing', 'Sweeping = sweeping', 'Watering = watering', 'Weighing = weighing',
           'Labelling = labelling', 'Stacking = stacking boxes', 'Washing = washing', 'Goats = feeding the goats', 'Counting = counting']),
-        list('dfdrank', 'Drank', 'drink', 'drank {}', "didn't drink {}", ['Water = water', 'Milk = milk', 'Lemon juice = lemon juice', 'Mint tea = mint tea', 'Orange juice = orange juice',
-          'Yoghurt drink = a yoghurt drink', 'Apple juice = apple juice', 'Mango juice = mango juice', 'Pineapple juice = pineapple juice', 'Hot chocolate = hot chocolate']),
+        list('dfdrank', 'Goats ate', 'thing a goat ate', 'caught goats eating {}', 'didn\'t catch goats eating {}', ['Map = a map', 'Notebook = a notebook', 'Basket = a basket', 'Sock = a sock', 'Broom = a broom',
+          'Newspaper = a newspaper', 'Lunch bag = a lunch bag', 'Rope = a rope', 'Scarf = a scarf', 'Shopping list = a shopping list']),
       ] }));
 
     S.push(story({ id: 'snowpark', group: G4, title: 'The Indoor Snow Park',
@@ -506,8 +508,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'snowballs', name: 'Snowballs', noun: 'number of snowballs', start: 3, step: 1, fmt: v => v + ' snowballs', who: 'made {} snowballs', neg: "didn't make {} snowballs",
         less: 'made fewer snowballs than', more: 'made more snowballs than', by: d => `made ${WORDS[d]} more snowball${s_(d)} than` }),
       lists: [
-        list('spcoat', 'Coat', 'coat', 'zipped up {} coat', "didn't zip up {} coat", ['Red = a red', 'Blue = a blue', 'Pink = a pink', 'Green = a green', 'Yellow = a yellow',
-          'Orange = an orange', 'Purple = a purple', 'Black = a black', 'Silver = a silver', 'Spotty = a spotty'], 'the child in {} coat'),
+        list('spcoat', 'Dropped in snow', 'thing dropped', 'dropped {} in the snow', 'didn\'t drop {} in the snow', ['Mitten = a mitten', 'Ticket = a ticket', 'Scarf = a scarf', 'Toffee = a toffee', 'Phone = a phone',
+          'Bobble hat = a bobble hat', 'Coin = a coin', 'Hanky = a hanky', 'Badge = a badge', 'Button = a button']),
         list('sprode', 'Rode', 'ride', 'rode {}', "didn't ride {}", ['Sledge = a sledge', 'Rubber ring = a rubber ring', 'Toboggan = a toboggan', 'Little lift = the little lift', 'Beginner slope = the beginner slope',
           'Zip line = the zip line', 'Bobsleigh = a bobsleigh', 'Snowboard = a snowboard', 'Penguin slide = the penguin slide', 'Ice slide = the ice slide']),
         list('spwarm', 'Warmed up with', 'warm treat', 'warmed up with {}', "didn't warm up with {}", ['Hot chocolate = hot chocolate', 'Soup = soup', 'Waffle = a waffle', 'Hot dog = a hot dog', 'Pancake = a pancake',
@@ -589,12 +591,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'bosships', name: 'Ships', noun: 'number of ships', start: 3, step: 1, fmt: v => v + ' ships', who: 'counted {} ships', neg: "didn't count {} ships",
         less: 'counted fewer ships than', more: 'counted more ships than', by: d => `counted ${WORDS[d]} more ship${s_(d)} than` }),
       lists: [
-        list('cfseat', 'Seat', 'seat', 'sat {}', "didn't sit {}", ['Top deck = on the top deck', 'Inside = inside', 'Front = at the front', 'Back = at the back', 'Window = by a window',
-          'Rail = by the rail', 'Bench = on a bench', 'Steps = on the steps', 'Sunny side = on the sunny side', 'Shady side = on the shady side']),
+        list('cfseat', 'Waved goodbye to', 'one they waved to', 'waved goodbye to {}', 'didn\'t wave goodbye to {}', ['Policeman = a policeman', 'Fisherman = a fisherman', 'Tea seller = a tea seller', 'Grandma = a grandma', 'Dog = a dog',
+          'Ticket seller = a ticket seller', 'Wedding party = a wedding party', 'Street cat = a street cat', 'Bus driver = a bus driver', 'Baker = a baker']),
         list('cfsaw', 'Saw', 'thing they saw', 'saw {}', "didn't see {}", ['Gull = a gull', 'Palace = a palace', 'Fishing boat = a fishing boat', 'Bridge = a bridge', 'Dolphin = a dolphin',
           'Tower = a tall tower', 'Jellyfish = a jellyfish', 'Lighthouse = a lighthouse', 'Rowing team = a rowing team', 'Kite = a kite']),
-        list('cfsnack', 'Snack', 'snack', 'nibbled {}', "didn't nibble {}", ['Sesame ring = a sesame ring', 'Pastry = a pastry', 'Biscuit = a biscuit', 'Corn cob = a corn cob', 'Chestnuts = roasted chestnuts',
-          'Toastie = a cheese toastie', 'Orange = an orange', 'Waffle = a waffle', 'Pretzel = a pretzel', 'Cherries = cherries']),
+        list('cfsnack', 'Practised', 'Turkish word', 'practised {} in Turkish', 'didn\'t practise {} in Turkish', ['Hello = "hello"', 'Thank you = "thank you"', 'Goodbye = "goodbye"', 'Please = "please"', 'One two three = "one two three"',
+          'Cheese = "cheese"', 'Good morning = "good morning"', 'Cat = "cat"', 'Ice cream = "ice cream"', 'How are you = "how are you"']),
       ] }));
 
     S.push(story({ id: 'cameltrek', group: G5, title: 'The Camel Trek',
@@ -604,10 +606,10 @@ function LPPack9Factory(root) {
       lists: [
         list('ctcamel', 'Camel', 'camel', 'rode a camel called {}', "didn't ride a camel called {}", ['Biscuit = Biscuit', 'Toffee = Toffee', 'Sandy = Sandy', 'Humphrey = Humphrey', 'Daisy = Daisy',
           'Pepper = Pepper', 'Noodle = Noodle', 'Pudding = Pudding', 'Clover = Clover', 'Marble = Marble'], 'the child on the camel called {}'),
-        list('ctscarf', 'Scarf', 'scarf', 'wrapped up in {} scarf', "didn't wrap up in {} scarf", ['Red = a red', 'Blue = a blue', 'White = a white', 'Striped = a striped', 'Green = a green',
-          'Yellow = a yellow', 'Orange = an orange', 'Purple = a purple', 'Pink = a pink', 'Checked = a checked'], 'the child in {} scarf'),
-        list('ctbottle', 'Water bottle', 'water bottle', 'sipped from {} bottle', "didn't sip from {} bottle", ['Metal = a metal', 'Plastic = a plastic', 'Glass = a glass', 'Spotty = a spotty', 'Silver = a silver',
-          'Tall = a tall', 'Tiny = a tiny', 'Dented = a dented', 'Sticker = a sticker-covered', 'Leather = a leather'], 'the child with {} bottle'),
+        list('ctscarf', 'Put up with', 'camel habit', 'put up with {}', 'didn\'t put up with {}', ['Burping', 'Spitting', 'Grumbling', 'Humming', 'Snoring',
+          'Map eating', 'Sitting down', 'Bad breath', 'Swaying', 'Sudden stops']),
+        list('ctbottle', 'Riding felt like', 'what riding felt like', 'said riding felt like {}', 'didn\'t say riding felt like {}', ['Small boat = a small boat', 'Rocking chair = a rocking chair', 'Earthquake = an earthquake', 'Slow swing = a slow swing', 'Bouncy castle = a bouncy castle',
+          'Wobbly table = a wobbly table', 'Rowing machine = a rowing machine', 'Old bus = an old bus', 'Seesaw = a seesaw', 'Lumpy sofa = a lumpy sofa']),
       ] }));
 
     S.push(story({ id: 'driverlessmetro', group: G5, title: 'The Driverless Metro',
@@ -615,23 +617,22 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'stations', name: 'Stations', noun: 'number of stations', start: 4, step: 1, fmt: v => v + ' stations', who: 'counted {} stations', neg: "didn't count {} stations",
         less: 'counted fewer stations than', more: 'counted more stations than', by: d => `counted ${WORDS[d]} more station${s_(d)} than` }),
       lists: [
-        list('dmseat', 'Where they rode', 'where they rode', 'rode {}', "didn't ride {}", ['Front = right at the front', 'Door = by the door', 'Window = by the window', 'Standing = standing up', 'Middle = in the middle carriage',
-          'Back = at the back', "Lap = on a grown-up's lap", 'Corner = in a corner seat', 'Pole = holding a pole', 'Folding seat = on a folding seat']),
+        list('dmseat', 'Pretended to be', 'pretend job', 'pretended to be {}', 'didn\'t pretend to be {}', ['Racing driver = a racing driver', 'Astronaut = an astronaut', 'Bus driver = a bus driver', 'Train robber = a train robber', 'Pilot = a pilot',
+          'Ship\'s captain = a ship\'s captain', 'Robot = a robot', 'Queen = a queen', 'Explorer = an explorer', 'Ticket inspector = a ticket inspector']),
         list('dmspotted', 'Spotted', 'thing they spotted', 'spotted {}', "didn't spot {}", ['Tall tower = a tall tower', 'Beach = a beach', 'Shopping centre = a shopping centre', 'Marina = a marina', 'Desert = the desert',
           'Palm trees = palm trees', 'Building site = a building site', 'Big wheel = a big wheel', 'Crane = a crane', 'Fountain = a fountain']),
-        list('dmsnack', 'Snack', 'snack', 'munched {}', "didn't munch {}", ['Muffin = a muffin', 'Apple = an apple', 'Crisps = crisps', 'Banana = a banana', 'Cereal bar = a cereal bar',
-          'Croissant = a croissant', 'Dates = dates', 'Biscuit = a biscuit', 'Grapes = grapes', 'Sandwich = a sandwich']),
+        list('dmsnack', 'Offered', 'present for nobody', 'offered {} to the missing driver', 'didn\'t offer {} to the missing driver', ['Wave = a wave', 'Salute = a salute', 'Sticker = a sticker', 'Biscuit = a biscuit', 'Name badge = a name badge',
+          'Thank-you card = a thank-you card', 'Sandwich = a sandwich', 'Cushion = a cushion', 'Comic = a comic', 'High five = a high five']),
       ] }));
 
     S.push(story({ id: 'sandyacht', group: G5, title: 'The Sand Yacht Race',
       intro: n => `${Cap(WORDS[n])} children raced sand yachts, little three-wheeled carts with sails, along a wide windy beach in Morocco.`,
-      anchor: count({ id: 'yachtlaps', name: 'Laps', noun: 'number of laps', start: 2, step: 1, fmt: v => v + ' laps', who: 'sailed {} laps', neg: "didn't sail {} laps",
-        less: 'sailed fewer laps than', more: 'sailed more laps than', by: d => `sailed ${WORDS[d]} more lap${s_(d)} than` }),
+      anchor: placed({ id: 'yachtlaps', name: 'Finished', verb: 'finished', base: 'finish' }),
       lists: [
-        list('sysail', 'Sail', 'sail', 'raced under {} sail', "didn't race under {} sail", ['Red = a red', 'Yellow = a yellow', 'Blue = a blue', 'Striped = a striped', 'Green = a green',
-          'Orange = an orange', 'Purple = a purple', 'Pink = a pink', 'Black = a black', 'Rainbow = a rainbow'], 'the child under {} sail'),
-        list('syhelmet', 'Helmet', 'helmet', 'wore {} helmet', "didn't wear {} helmet", ['White = a white', 'Spotty = a spotty', 'Silver = a silver', 'Stickered = a stickered', 'Starry = a starry',
-          'Shiny = a shiny', 'Flowery = a flowery', 'Gold = a gold', 'Chequered = a chequered', 'Lime = a lime'], 'the child in {} helmet'),
+        list('sysail', 'Swerved round', 'thing in the way', 'swerved round {}', 'didn\'t swerve round {}', ['Cone = a cone', 'Crab = a crab', 'Judge\'s chair = a judge\'s chair', 'Sandcastle = a sandcastle', 'Seagull = a seagull',
+          'Picnic = a picnic', 'Deckchair = a deckchair', 'Camel = a camel', 'Donkey = a donkey', 'Beach ball = a beach ball']),
+        list('syhelmet', 'Sand yacht', 'sand yacht', 'raced in {}', 'didn\'t race in {}', ['Dry Dock = Dry Dock', 'Sandy Bottom = Sandy Bottom', 'Dust Devil = Dust Devil', 'Gritty Kitty = Gritty Kitty', 'Wheely Fast = Wheely Fast',
+          'Land Lubber = Land Lubber', 'Wind Bag = Wind Bag', 'Rolling Pin = Rolling Pin', 'Dune Roller = Dune Roller', 'Beach Rocket = Beach Rocket']),
         list('syprize', 'Prize', 'prize', 'won {}', "didn't win {}", ['Medal = a medal', 'Cap = a cap', 'Badge = a badge', 'Ribbon = a ribbon', 'Trophy = a trophy',
           'Certificate = a certificate', 'Kite = a kite', 'T-shirt = a T-shirt', 'Water bottle = a water bottle', 'Sticker = a sticker']),
       ] }));
@@ -655,10 +656,10 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'balloonpassengers', name: 'Passengers', noun: 'number of passengers', start: 4, step: 2, fmt: v => v + ' passengers', who: 'carries {} passengers', neg: "doesn't carry {} passengers",
         less: 'carries fewer passengers than', more: 'carries more passengers than', by: d => `carries ${d} more passengers than`, subj: 'the balloon that carries {} passengers' }),
       lists: [
-        list('blcolours', 'Colours', 'colours', 'flies in {} colours', "doesn't fly in {} colours", ['Rainbow = rainbow', 'Red and white = red and white', 'Blue and yellow = blue and yellow', 'Striped = striped', 'Green and gold = green and gold',
-          'Pink and purple = pink and purple', 'Orange and black = orange and black', 'Silver = silver', 'Spotty = spotty', 'Patchwork = patchwork'], 'the balloon in {} colours'),
-        list('blbasket', 'Basket', 'basket', 'hangs {} basket', "doesn't hang {} basket", ['Big = a big', 'Small = a small', 'Square = a square', 'Round = a round', 'Deep = a deep',
-          'Wide = a wide', 'Tall = a tall', 'Painted = a painted', 'Long = a long', 'Old = an old'], 'the balloon with {} basket'),
+        list('blcolours', 'Shaped like', 'shape', 'is shaped like {}', 'isn\'t shaped like {}', ['Teapot = a teapot', 'Bee = a bee', 'Snail = a snail', 'Light bulb = a light bulb', 'Penguin = a penguin',
+          'Strawberry = a strawberry', 'Owl = an owl', 'Rocket = a rocket', 'Elephant = an elephant', 'Cupcake = a cupcake'], 'the balloon shaped like {}'),
+        list('blbasket', 'Shadow startles', 'who the shadow startles', 'startles {} with its shadow', 'doesn\'t startle {} with its shadow', ['Goats', 'Chickens', 'Sheepdogs', 'Farmers', 'Geese',
+          'Sunbathers', 'Donkeys', 'Cyclists', 'Cats', 'Rabbits'], 'the balloon that startles {} with its shadow'),
         list('bllands', 'Lands near', 'where it lands', 'lands near {}', "doesn't land near {}", ['Vineyard = a vineyard', 'Village = a village', 'Road = a road', 'Field = a field', 'Orchard = an orchard',
           'Valley = a valley', 'Farm = a farm', 'Stream = a stream', 'Campsite = a campsite', 'Cafe = a cafe'], 'the balloon that lands near {}'),
       ] }));
@@ -671,8 +672,8 @@ function LPPack9Factory(root) {
       lists: [
         list('ncdeck', 'On deck', 'what is on its deck', 'boasts {} on its deck', "doesn't boast {} on its deck", ['Pool = a pool', 'Garden = a garden', 'Cafe = a cafe', 'Telescope = a telescope', 'Hot tub = a hot tub',
           'Hammocks = hammocks', 'Library = a library', 'Games corner = a games corner', 'Piano = a piano', 'Sun loungers = sun loungers'], 'the boat with {} on its deck'),
-        list('ncpainted', 'Painted', 'colour', 'is painted {}', "isn't painted {}", ['White = white', 'Blue = blue', 'Cream = cream', 'Gold = gold', 'Green = green',
-          'Turquoise = turquoise', 'Red and white = red and white', 'Yellow = yellow', 'Silver = silver', 'Pale pink = pale pink'], 'the boat painted {}'),
+        list('ncpainted', 'Evening show', 'evening show', 'hosts {} every evening', 'doesn\'t host {} every evening', ['Puppet show = a puppet show', 'Quiz = a quiz', 'Sing-song = a sing-song', 'Magic show = a magic show', 'Talent contest = a talent contest',
+          'Film = a film', 'Dance = a dance', 'Treasure hunt = a treasure hunt', 'Pyjama party = a pyjama party', 'Bingo game = a bingo game'], 'the boat that hosts {} every evening'),
         list('ncsails', 'Sails to', 'where it sails', 'sails to {}', "doesn't sail to {}", ['Ruin = an ancient ruin', 'Market = a market', 'Island = an island', 'Village = a village', 'Fruit farm = a fruit farm',
           'Dam = a big dam', 'Pottery = a pottery village', 'Museum = a museum', 'Harbour = a harbour', 'Birds = a bird sanctuary'], 'the boat that sails to {}'),
       ] }));
@@ -682,12 +683,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'crossings', name: 'Crossings', noun: 'number of crossings', start: 10, step: 5, fmt: v => v + ' crossings', who: 'made {} crossings', neg: "didn't make {} crossings",
         less: 'made fewer crossings than', more: 'made more crossings than', by: d => `made ${d} more crossings than` }),
       lists: [
-        list('asabra', 'Abra', 'abra', 'steered {} abra', "didn't steer {} abra", ['Wooden = a wooden', 'Painted = a painted', 'Blue roof = a blue-roofed', 'Green roof = a green-roofed', 'Old = an old',
-          'Shiny = a shiny', 'Striped = a striped', 'Red roof = a red-roofed', 'Narrow = a narrow', 'Busy = a busy'], 'the skipper with {} abra'),
+        list('asabra', 'Warned by', 'splash warning', 'warned passengers by {}', 'didn\'t warn passengers by {}', ['Whistling', 'Ringing a bell', 'Singing', 'Shouting', 'Waving',
+          'Honking', 'Drumming', 'Winking', 'Clapping', 'Stamping']),
         list('ascarried', 'Carried', 'passengers', 'carried {}', "didn't carry {}", ['Shoppers = shoppers', 'Workers = workers', 'Visitors = visitors', 'Cat = a cat', 'Schoolchildren = schoolchildren',
           'Trader = a market trader', 'Bride = a bride', 'Spices = sacks of spices', 'Bicycle = a bicycle', 'Musician = a musician']),
-        list('aslunch', 'Lunch', 'lunch', 'ate {} for lunch', "didn't eat {} for lunch", ['Rice = rice', 'Wrap = a wrap', 'Salad = a salad', 'Fruit = fruit', 'Fish = fish',
-          'Curry = curry', 'Soup = soup', 'Sandwich = a sandwich', 'Samosas = samosas', 'Dates = dates']),
+        list('aslunch', 'Cat bed', 'cat bed', 'built cat beds from {}', 'didn\'t build cat beds from {}', ['Coil of rope = a coil of rope', 'Old hat = an old hat', 'Bucket = a bucket', 'Crate = a crate', 'Jumper = a jumper',
+          'Life jacket = a life jacket', 'Basket = a basket', 'Newspaper = a newspaper', 'Cushion = a cushion', 'Welly = a welly']),
       ] }));
 
     S.push(story({ id: 'taxidrivers', group: G5, title: 'The Taxi Drivers', personName: 'Driver', entity: 'driver', entities: 'drivers',
@@ -695,8 +696,8 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'fares', name: 'Fares', noun: 'number of fares', start: 6, step: 2, fmt: v => v + ' fares', who: 'took {} fares', neg: "didn't take {} fares",
         less: 'took fewer fares than', more: 'took more fares than', by: d => `took ${d} more fares than` }),
       lists: [
-        list('tdcar', 'Taxi', 'taxi', 'polished {} taxi', "didn't polish {} taxi", ['Old = an old', 'New = a new', 'Shiny = a shiny', 'Dented = a dented', 'Spotless = a spotless',
-          'Dusty = a dusty', 'Electric = an electric', 'Big = a big', 'Little = a little', 'Noisy = a noisy'], 'the driver with {} taxi'),
+        list('tdcar', 'On the dashboard', 'thing on the dashboard', 'kept {} on the dashboard', 'didn\'t keep {} on the dashboard', ['Nodding camel = a nodding camel', 'Holiday photo = a holiday photo', 'Cactus = a cactus', 'Plastic dinosaur = a plastic dinosaur', 'Lucky shoe = a lucky shoe',
+          'Rubber duck = a rubber duck', 'Tiny trophy = a tiny trophy', 'Toy robot = a toy robot', 'Snow globe = a snow globe', 'Wobbly snowman = a wobbly snowman']),
         list('tdradio', 'Radio', 'radio', 'listened to {}', "didn't listen to {}", ['Music = music', 'News = the news', 'Football = football', 'Quiz show = a quiz show', 'Audiobook = an audiobook',
           'Weather = the weather', 'Comedy = comedy', 'Jazz = jazz', 'Folk songs = folk songs', 'Phone-in = a phone-in']),
         list('tdpassengers', 'Passenger', 'special passenger', 'drove {} across town', "didn't drive {} across town", ['Family = a family', 'Chef = a chef', 'Student = a student', 'Tourist = a tourist', 'Doctor = a doctor',
@@ -708,12 +709,12 @@ function LPPack9Factory(root) {
       anchor: count({ id: 'teaglasses', name: 'Glasses', noun: 'number of glasses', start: 20, step: 10, fmt: v => v + ' glasses', who: 'served {} glasses', neg: "didn't serve {} glasses",
         less: 'served fewer glasses than', more: 'served more glasses than', by: d => `served ${d} more glasses than` }),
       lists: [
-        list('fttray', 'Tray', 'tray', 'carried {} tray', "didn't carry {} tray", ['Silver = a silver', 'Brass = a brass', 'Round = a round', 'Square = a square', 'Copper = a copper',
-          'Painted = a painted', 'Big = a big', 'Small = a small', 'Shiny = a shiny', 'Old = an old'], 'the seller with {} tray'),
+        list('fttray', 'Balanced trays on', 'balancing place', 'balanced trays on {}', 'didn\'t balance trays on {}', ['Head = a head', 'One finger = one finger', 'Elbow = an elbow', 'Knee = a knee', 'Shoulder = a shoulder',
+          'Thumb = a thumb', 'Foot = a foot', 'Chin = a chin', 'Wrist = a wrist', 'Nose = a nose']),
         list('ftalso', 'Also sold', 'other thing they sold', 'also sold {}', "didn't also sell {}", ['Juice = juice', 'Sesame rings = sesame rings', 'Biscuits = biscuits', 'Sweets = sweets', 'Water = water',
           'Pastries = pastries', 'Crisps = crisps', 'Sandwiches = sandwiches', 'Cheese = cheese', 'Fruit = fruit']),
-        list('ftferry', 'Ferry', 'ferry', 'worked on {}', "didn't work on {}", ['Morning = the morning boat', 'Evening = the evening boat', 'Island = the island boat', 'Slow = the slow boat', 'Fast = the fast boat',
-          'Night = the night boat', 'School = the school boat', 'Market = the market boat', 'Weekend = the weekend boat', 'Red = the red boat']),
+        list('ftferry', 'Poured for', 'customer', 'poured tea for {}', 'didn\'t pour tea for {}', ['Ship\'s captain = a ship\'s captain', 'Sleepy student = a sleepy student', 'Fisherman = a fisherman', 'Judge = a judge', 'Wrestler = a wrestler',
+          'Opera singer = an opera singer', 'Poet = a poet', 'Referee = a referee', 'Bride = a bride', 'Grandma = a grandma']),
       ] }));
 
     return S;
