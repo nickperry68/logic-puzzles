@@ -6,8 +6,9 @@
   const BANKS = { hard: window.LPBank };
   const bankOf = (level, size) => (BANKS[level] || {})[size] || [];
   const LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
-  // how big the puzzle is at each level: groups x things in each
-  const SIZE = { easy: [3, 4], medium: [4, 4], hard: [4, 5] };
+  // small, medium and large: groups x things in each. Any size goes with any level (Nick, 16 Dec 2026)
+  const SIZE = { small: [3, 4], medium: [4, 4], large: [4, 5] };
+  const sizeOf = P => Object.keys(SIZE).find(s => SIZE[s][0] === P.k && SIZE[s][1] === P.n) || 'small';
   // THE ONE SWITCH for the paid version: true = every story opens. When false, only each book's two free stories do.
   const UNLOCKED = true;
   const $ = s => document.querySelector(s);
@@ -16,7 +17,8 @@
     set(k, v) { try { localStorage.setItem('cs.' + k, JSON.stringify(v)); } catch (e) { } },
   };
   const settings = Object.assign({ autoCross: true, level: 'easy', text: 'normal', look: 'paper', showWrong: false }, store.get('settings') || {});
-  if (!SIZE[settings.level]) settings.level = 'easy';
+  if (!LEVEL[settings.level]) settings.level = 'easy';
+  if (!SIZE[settings.size]) settings.size = { easy: 'small', medium: 'medium', hard: 'large' }[settings.level]; // before 16 Dec the level set the size
   const saveSettings = () => store.set('settings', settings);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -242,7 +244,7 @@
     newGame(id);
   }
   function newGame(id) {
-    const level = settings.level, [k, n] = SIZE[level], blank = { theme: id, level, marks: [], done: [], hints: 0 };
+    const level = settings.level, [k, n] = SIZE[settings.size], blank = { theme: id, level, marks: [], done: [], hints: 0 };
     const d = level === 'hard' && dealSkeleton(k + 'x' + n, level);
     if (d) return start(dealNames(E.reskin(TH.byId(id), d.sk, { id: d.id, difficulty: level, seed: Math.floor(Math.random() * E.CASE_SEED.bank) }), id), blank);
     withLoading(Gen.get(id, level, k, n), P => {
@@ -256,13 +258,15 @@
     const o = STORY.get(saved.theme), b = o.book;
     G = { P, theme: saved.theme, level: saved.level, swap: saved.swap || null, marks: new Map(saved.marks || []), undo: [],
       done: new Set(saved.done || []), hints: saved.hints || 0, wrong: new Set(), solved: false, auto: new Map(saved.auto || []) };
-    if (settings.level !== G.level) { settings.level = G.level; saveSettings(); }
+    const size = sizeOf(P);
+    if (settings.level !== G.level || settings.size !== size) { settings.level = G.level; settings.size = size; saveSettings(); }
     $('#phdr').style.backgroundImage = `url(${b.hdr})`; $('#phdr').style.backgroundPosition = `50% ${b.hp}%`;
     lastStory = saved.theme; $('#pbk').onclick = () => go('library-' + b.n);
     $('#ptitle').textContent = o.title; $('#pgroup').textContent = o.g.t; $('#pintro').textContent = P.intro;
     $('#pscene').src = o.g.img; $('#pscene').style.objectPosition = o.g.pos + '% 50%';
     document.title = o.title + ' · Logic Puzzles';
-    document.querySelectorAll('#level button').forEach(x => x.classList.toggle('on', x.dataset.l === G.level));
+    document.querySelectorAll('#level button').forEach(x => { x.classList.toggle('on', x.dataset.l === G.level); x.setAttribute('aria-pressed', x.dataset.l === G.level); });
+    document.querySelectorAll('#size button').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
     store.set('gameP', P); // the whole puzzle, so carrying on never has to remake it
     if (settings.showWrong) G.wrong = findWrong();
     renderGrid(); renderClues(); renderMarks(); save(); window.scrollTo(0, 0);
@@ -272,6 +276,7 @@
   }
   const again = () => { G.solved = true; save(); newGame(G.theme); };
   document.querySelectorAll('#level button').forEach(b => b.onclick = () => { if (!G || b.dataset.l === G.level) return; settings.level = b.dataset.l; saveSettings(); again(); });
+  document.querySelectorAll('#size button').forEach(b => b.onclick = () => { if (!G || b.dataset.s === settings.size) return; settings.size = b.dataset.s; saveSettings(); again(); });
   $('#newBtn').onclick = () => G && again();
   const step = d => {
     const open = LIST.filter(canOpen), i = open.findIndex(o => o.id === G.theme); go('play-' + open[(i + d + open.length) % open.length].id);
