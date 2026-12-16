@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic Puzzles</title>
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#fffdf7"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if(location.protocol.startsWith("http")){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("pictures")).catch(()=>{}))}</script>
+
+<style>
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2);font-display:swap}@font-face{font-family:Andika;font-weight:700;src:url(fonts/andika-latin-700-normal.woff2);font-display:swap}@font-face{font-family:Andika;font-style:italic;src:url(fonts/andika-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:Cabin;src:url(fonts/cabin-latin-400-normal.woff2)}@font-face{font-family:Cabin;font-weight:600;src:url(fonts/cabin-latin-600-normal.woff2)}@font-face{font-family:Cabin;font-weight:700;src:url(fonts/cabin-latin-700-normal.woff2)}
+:root{--paper:#f6f1e6;--card:#fffdf7;--ink:#2b2b2b;--ink2:#6a6257;--faint:#a0978a;--rule:#b9ae9b;--line0:#d9cfbd;--teal:#2f6f6a;--onteal:#fff;--xmark:#6b6a66;--red:#c23b2e;
+--marker:#ffe27a;--line:#f8edcf;--factbg:#d9e8f0;--wrongbg:#f8d9d3;--whybg:#eaf2f0;--paper2:#eee6d6;--crossbg:#fbf3dc;--blue:#2f6f6a;--fs:1;--sans:Andika,"Trebuchet MS",sans-serif;--serif:var(--sans)}
+html[data-look=night]{--paper:#1b1f22;--card:#262b2f;--ink:#f0eadd;--ink2:#b9b2a4;--faint:#857f74;--rule:#555b5e;--line0:#40474b;--teal:#7fc4bb;--onteal:#14201f;--xmark:#a9a69d;--red:#ff8b7b;--marker:#6a5a1c;--line:#343a3c;--factbg:#24475a;--wrongbg:#5d2a24;--whybg:#22302f;--paper2:#2d3337;--blue:#7fc4bb}
+html[data-look=contrast]{--paper:#fff;--card:#fff;--ink:#000;--ink2:#222;--faint:#555;--rule:#000;--line0:#000;--teal:#003f3a;--xmark:#000;--red:#b00000;--marker:#ffe100;--line:#fff3a8;--factbg:#b8d8ff;--wrongbg:#ffc9c9;--whybg:#eef;--paper2:#f0f0f0;--blue:#003f3a}
+html[data-text=large]{--fs:1.15}html[data-text=larger]{--fs:1.3}
+*{box-sizing:border-box}html{scroll-padding-top:52px}body{margin:0;background:var(--paper);color:var(--ink);font:calc(16px*var(--fs))/1.45 var(--sans);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line0);background:var(--card);border-radius:10px;padding:8px 13px;min-height:42px}
+button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:700}.hidden{display:none!important}h1,h2,h3,h4,p{margin:0}img{max-width:100%}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2px;padding:6px max(16px,calc(50vw - 600px));background:var(--card);border-bottom:1px solid var(--line0)}
+nav button{border:0;background:none;padding:8px 12px}nav button.on{background:var(--paper2)}nav .logo{font-weight:700;font-size:20px;margin-right:auto;padding-left:0}
+main{max-width:1232px;margin:auto;padding:16px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;min-height:calc(100vh - 100px)}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1;margin-bottom:28px}.hero>img{width:100%;border-radius:18px;aspect-ratio:1.42;object-fit:cover}
+.big{display:flex;gap:12px;flex-wrap:wrap}.big button{font-size:20px;padding:14px 26px;border-radius:14px}#carry{margin-top:14px}
+#strip{display:flex;align-items:flex-end;gap:3px;margin-top:46px;border:0;background:none;padding:0;width:100%}#strip i{flex:0 1 20px;height:76px;border-radius:2px;background-size:cover;background-position:bottom;border-bottom:7px solid}#strip b{font-weight:400;color:var(--ink2);margin-left:10px;align-self:center;white-space:nowrap}
+/* library */
+.case{--h:clamp(330px,min(calc((100vw - 150px)/1.75),calc(100vh - 150px)),600px);width:max-content;max-width:100%;margin:8px auto 0;background:#5d4229;border-radius:6px;box-shadow:inset 0 0 0 6px #7a5b3c;padding:18px 18px 0}
+.shelf{display:flex;align-items:flex-end;gap:3px;height:calc(var(--h) + 36px);border-bottom:16px solid #7a5b3c;padding:0 6px}.shelf div{display:contents}
+/* each book on the shelf is the spine strip of its own jacket. --u is 1% of the jacket's width, on the shelf and on the jacket, so the two always match */
+.spine{--u:calc(var(--h)*var(--r)/100);height:var(--h);width:calc(var(--u)*6);flex:none;position:relative;border:0;border-radius:1px 1px 0 0;padding:0;min-height:0;background-size:100% 100%;box-shadow:inset -2px 0 0 rgba(0,0,0,.14),inset 1px 0 0 rgba(255,255,255,.2);transition:transform .15s}.spine:hover{transform:translateY(-8px)}.spine.sel{transform:translateY(-16px)}
+.lab2{position:absolute;left:calc(var(--u)*.75);top:12%;writing-mode:vertical-rl;transform:rotate(180deg);font:700 calc(var(--u)*1.29*var(--ls,1))/1 var(--book);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:#2b2b2b}.dark .lab2{color:#f6efdd}
+.foot{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*3)}
+/* the open book: its whole jacket laid flat, then its chapters */
+:root{--book:"Gill Sans","Gill Sans MT",Cabin,sans-serif}
+#open{padding-top:26px}.jk{max-width:1000px;margin:auto;border-radius:3px;overflow:hidden;box-shadow:3px 5px 14px rgba(0,0,0,.28)}.jin{--u:1cqw;container-type:inline-size;position:relative;font-family:var(--book);color:#2b2b2b}.jin>img{display:block;width:100%}
+.jspine{position:absolute;top:0;bottom:0;left:47%;width:6%;border:dashed rgba(0,0,0,.18);border-width:0 1px}
+.front{position:absolute;left:53%;right:0;top:6%;text-align:center}.front small{display:block;font-size:1.45cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.front h2{font-size:3.95cqw;line-height:1.05;margin-top:.79cqw}
+.back{position:absolute;left:6%;width:35%;top:12%;font-size:2.11cqw;line-height:1.5;font-weight:600;text-shadow:0 0 6px rgba(246,239,221,.95),0 0 2px rgba(246,239,221,.95)}.back b{display:block;margin-top:1.32cqw;font-size:1.58cqw;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.jin.dark{color:#f6efdd}.jin.dark .back{text-shadow:0 0 6px rgba(30,40,40,.9),0 0 2px rgba(30,40,40,.9)}.jin.dark small,.jin.dark .back b{color:#f6efdd!important}.front.light h2,.front.light small{color:#f6efdd!important;text-shadow:0 0 5px rgba(20,22,20,.95),0 0 12px rgba(20,22,20,.9),0 0 22px rgba(20,22,20,.7)}
+.blurb{display:none}.bnav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:26px 0 10px}.tiles .last{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}.grp{background:var(--card);border:1px solid var(--line0);border-radius:14px;overflow:hidden}.grp img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.grp h3{font-size:17px;margin:12px 14px 8px;display:flex;gap:8px;align-items:center}.grp h3 i{width:15px;height:15px;border-radius:3px;flex:none}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 14px}
+.tiles button{font-size:calc(14.5px*var(--fs));line-height:1.25;text-align:left;padding:7px 9px;border-width:1px;background:var(--paper);min-height:44px}.tiles .done::after{content:" ✓";color:var(--teal);font-weight:700}.tiles .lock{color:var(--faint);cursor:default}.tiles .lock::before{content:"🔒 ";font-size:12px}
+/* puzzle: the layout never moves, only the pictures and words */
+body[data-page=puzzle] nav{display:none}.phdr{height:84px;background-size:cover;border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 14px}.phdr button{border:0;font-weight:700;box-shadow:0 1px 5px #0003}
+.pbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}.pbar h2{font-size:25px;line-height:1.1;margin-right:auto}.pbar small{display:block;font-size:14.5px;font-weight:400;color:var(--ink2)}
+.seg{display:inline-flex;border:1.5px solid var(--line0);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;background:var(--card)}.seg button.on{background:var(--teal);color:var(--onteal)}
+#pintro{color:var(--ink2);margin-bottom:12px;max-width:95ch}
+.pmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:18px;align-items:start}.gw,.clues{background:var(--card);border:1px solid var(--line0);border-radius:14px;padding:14px}
+.gw{--paper:var(--card)}.gscroll{overflow-x:auto}.gin{position:relative;width:max-content;margin:auto}#pcorner{position:absolute;border-radius:50%;object-fit:cover}
+.clues{--fs2:1}.tools{display:flex;gap:6px;margin-bottom:10px}.tools button{flex:1;padding:8px 4px}.tools #moreBtn{flex:0 0 46px}#pscene{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;margin-top:12px;display:block}
+#clues{list-style:none;margin:0;padding:0}#clues li{display:flex;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line0);cursor:pointer;border-radius:6px}#clues li b{min-width:20px;color:var(--ink2)}#clues li.done{color:var(--faint);text-decoration:line-through}#clues li.hint{background:var(--marker)}
+#grid{display:grid;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.catname{font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border:2px solid var(--ink);border-bottom:0}.catname.v{writing-mode:vertical-rl;transform:rotate(180deg);border:2px solid var(--ink);border-left:0;position:sticky;left:0;z-index:2;background:var(--card)}
+.lab{font-size:calc(13px*var(--fs));display:flex;align-items:center;overflow:hidden;white-space:nowrap;padding:0 6px;line-height:1.1}.lab.col{writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;border-left:1px solid var(--rule)}.lab.row{justify-content:flex-end;border-bottom:1px solid var(--rule);position:sticky;left:20px;z-index:2;background:var(--card)}
+@media(min-width:860px){.lab{font-size:calc(14.5px*var(--fs))}}
+.lab.col.g0{border-right:2px solid var(--ink)}.lab.col.g1{border-left:2px solid var(--ink)}.lab.row.g0{border-top:2px solid var(--ink)}.lab.row.g1{border-bottom:2px solid var(--ink)}.lab.w2{white-space:normal;line-height:1.02;font-size:calc(12px*var(--fs))}.lab.row.w2{text-align:right}
+.lab.hl,.lab.row.hl{background:var(--marker);font-weight:700}.lab.line,.lab.row.line{background:var(--line)}
+.cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card);display:grid;place-items:center;cursor:pointer}.cell.bl{border-left:2px solid var(--ink)}.cell.bt{border-top:2px solid var(--ink)}.cell.br{border-right:2px solid var(--ink)}.cell.bb{border-bottom:2px solid var(--ink)}
+.cell svg{width:80%;height:80%;display:block}.cell.no{color:var(--xmark)}.cell.no svg{width:58%;height:58%}.cell.yes{color:var(--teal)}.cell.fact{background:var(--factbg)}.cell.line{background:var(--line)}.cell.here{box-shadow:inset 0 0 0 2px var(--teal)}.cell.wrong{color:var(--red);background:var(--wrongbg)}.cell.target{background:var(--marker)}
+/* pop-ups and hints */
+#pop{position:fixed;inset:0;z-index:30;background:#1c1a1766;display:grid;place-items:center;padding:16px}.card{background:var(--card);border-radius:18px;padding:22px;width:100%;max-width:560px;max-height:88vh;overflow:auto;position:relative}.card h3{font-size:25px;margin-bottom:12px}.card h4{font-size:15px;margin:14px 0 6px}.x{position:absolute;right:12px;top:12px;width:42px;padding:0}
+.card.mid{text-align:center}.card .pic{width:100%;border-radius:12px;margin-bottom:12px}.card .side{float:right;width:38%;border-radius:12px;margin:34px 0 8px 14px}.card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;clear:both}.card .row button{flex:1 1 auto}.item{display:block;width:100%;text-align:left;margin-top:8px}.set{display:flex;gap:10px;align-items:center;padding:10px 0}.set input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}legend{color:var(--ink2);padding:0 0 4px}fieldset input{font:inherit;font-size:16px;min-width:0;padding:9px 10px;border:1.5px solid var(--line0);border-radius:9px;background:var(--paper);color:var(--ink)}fieldset input:disabled{opacity:.6}.bad{color:var(--red);font-weight:700}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}#sheet .card{pointer-events:auto;border:1.5px solid var(--line0);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0003;max-height:58vh;padding:16px 20px}#sheet h4{font-size:20px;margin:0 0 4px}#sheet p{margin:6px 0}#sheet ul{margin:6px 0;padding-left:20px}.stuck{float:right;width:84px;height:84px;object-fit:cover;border-radius:50%;margin:0 0 6px 12px}.lvl{font-size:14px;color:var(--ink2)}.chip{background:var(--marker);border-radius:6px;padding:1px 8px;font-weight:700;margin-right:4px}.why{background:var(--whybg);border-radius:8px;padding:8px 12px}.primary{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:700}
+@media(min-width:860px){#sheet{justify-content:flex-end;right:max(16px,calc(50vw - 600px));left:auto;width:420px;bottom:16px}#sheet .card{border:1.5px solid var(--line0);border-radius:18px;max-height:70vh}}
+#toast{position:fixed;top:64px;left:50%;transform:translate(-50%,-140px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;transition:transform .25s;z-index:40;font-weight:700;text-align:center}#toast.show{transform:translate(-50%,0)}
+#loading{position:fixed;inset:0;z-index:25;background:color-mix(in srgb,var(--paper) 82%,transparent);display:grid;place-items:center}#loading img{width:220px;border-radius:18px}
+/* how to play */
+#learn{max-width:780px;margin:auto}#learn section{background:var(--card);border:1px solid var(--line0);border-radius:14px;padding:18px 20px;margin:0 0 16px}#learn h3{font-size:25px}#learn h4{font-size:18px;margin:18px 0 4px}#learn p,#learn li{margin:7px 0}.lsub{color:var(--ink2)}.lnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.lnav a{color:var(--ink);background:var(--card);border:1.5px solid var(--line0);border-radius:10px;padding:8px 14px;text-decoration:none}.lhead{display:flex;gap:20px;align-items:center;margin-bottom:16px}.lhead img{width:150px;border-radius:14px}.lhead h2{font-size:36px}
+  .lrule { margin: 8px 0; padding: 10px 12px; border: 1.5px solid var(--ink); background: var(--marker); border-radius: 8px; }
+  .mg { display: grid; width: max-content; max-width: 100%; overflow-x: auto; }
+  .mg .cn { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .mg .cn.v { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .mg .l { font-size: 11px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; padding: 0 4px; color: var(--ink); }
+  .mg .l.col { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 0; justify-content: flex-start; }
+  .mg .l.row { justify-content: flex-end; }
+  .mg .l.col.up { writing-mode: horizontal-tb; transform: none; justify-content: center; align-items: flex-end; padding: 0; }
+  .mg .c { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--card); display: grid; place-items: center; }
+  .mg .l.col { border-left: 1px solid var(--rule); } .mg .l.row { border-bottom: 1px solid var(--rule); }
+  .mg .l.col.g0 { border-right: 2px solid var(--ink); } .mg .l.col.g1 { border-left: 2px solid var(--ink); }
+  .mg .l.col.up { border-left: 0; border-right: 1px solid var(--rule); }
+  .mg .l.col.up.g0 { border-left: 2px solid var(--ink); border-right: 1px solid var(--rule); } .mg .l.col.up.g1 { border-left: 0; border-right: 2px solid var(--ink); }
+  .mg .l.row.g0 { border-top: 2px solid var(--ink); } .mg .l.row.g1 { border-bottom: 2px solid var(--ink); }
+  .mg .cn { border: 2px solid var(--ink); border-bottom: 0; } .mg .cn.v { border: 2px solid var(--ink); border-left: 0; }
+  .mg .c.bl { border-left: 2px solid var(--ink); } .mg .c.bt { border-top: 2px solid var(--ink); } .mg .c.br { border-right: 2px solid var(--ink); } .mg .c.bb { border-bottom: 2px solid var(--ink); }
+  .mg .c svg { width: 82%; height: 82%; display: block; } .mg .c.no { color: var(--xmark); } .mg .c.no svg { width: 60%; height: 60%; } .mg .c.new { background: var(--marker); }
+  .lplayer { margin: 10px 0 4px; }
+  .lplayer .pgw { display: flex; justify-content: center; overflow-x: auto; }
+  .lplayer .pcap { min-height: 6.2em; margin: 12px 2px 8px; font-size: calc(16.5px * var(--fs)); line-height: 1.45; }
+  .lplayer .pctl { display: flex; gap: 8px; align-items: center; }
+  .lplayer .pctl button { border: 1.5px solid var(--ink); background: none; color: var(--ink); border-radius: 10px; min-width: 44px; height: 42px; font-size: 20px; line-height: 1; }
+  .lplayer .pctl .pplay { flex: 1; font-size: 16px; font-weight: 700; background: var(--ink); color: var(--paper); }
+  .lplayer .pbar { height: 4px; background: var(--rule); border-radius: 2px; margin: 10px 0 0; overflow: hidden; }
+  .lplayer .pbar i { display: block; height: 100%; background: var(--ink); width: 0; transition: width .3s; }
+  .mg .c.hl { background: var(--factbg); }
+  .mg .c svg { animation: mgpop .28s ease-out; }
+  @keyframes mgpop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .lclue { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--ink); background: var(--paper2); border-radius: 0 8px 8px 0; font-family: var(--serif); }
+  .lclues { margin: 8px 0 4px; font-family: var(--serif); } .lclues li { margin: 2px 0; padding: 2px 8px; border-radius: 6px; transition: background .2s, opacity .2s; }
+  .lclues li.on { background: var(--marker); font-weight: 700; } .lclues li.used { opacity: .45; }
+#printArea{display:none}
+@media(max-width:859px){nav{padding:4px 8px}nav button{padding:8px 7px;font-size:15px}nav .logo{display:none}nav{justify-content:space-between}.hero{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}.hero>img{order:-1}.pmain{grid-template-columns:minmax(0,1fr)}main{padding:10px}.gw{padding:8px 4px}.pbar h2{flex:1 0 100%}#strip i{height:54px}.phdr{border-radius:10px;height:64px;padding:0 10px}.big button{flex:1;padding:14px 10px}}
+/* narrow screens: two shelves of ten, and just the front of the jacket with the blurb underneath */
+@media(max-width:820px){.case{--h:calc((100vw - 88px)/.885);--ls:1.25;padding:10px 10px 0}.shelf{display:block;height:auto;border:0;padding:0}.shelf div{display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:12px solid #7a5b3c;padding-top:16px}.jin{width:212.8%;margin-left:-112.8%}.back{display:none}.blurb{display:block;font-size:17px;margin:16px 4px 4px}.spine.sel{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{@page{size:A4;margin:0}body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea svg{display:block;width:210mm;height:296mm;break-after:page}#printArea svg:last-child{break-after:auto}}
+</style></head><body>
+<nav aria-label="Main"><button class="logo" data-go="">Logic Puzzles</button><button data-p="home" data-go="">Home</button><button data-p="library" data-go="library">Pick a story</button><button onclick="location.href='wordsearch.html'">Word search</button><button data-p="learn" data-go="how">How to play</button><button id="setBtn" aria-label="Settings">⚙</button></nav>
+<main>
+<div id="home" class="hidden"><div class="hero"><div><h1>Logic Puzzles</h1><div class="big"><button class="pri" data-go="library">Pick a story</button><button data-surprise>Surprise me</button></div><button id="carry" class="hidden"></button><button id="strip" data-go="library" aria-label="More stories"></button></div><img id="heroimg" alt=""></div></div>
+<div id="library" class="hidden"><div class="case"><div class="shelf" id="shelf"></div></div><div id="open"></div></div>
+<div id="puzzle" class="hidden">
+ <div class="phdr" id="phdr"><button id="pbk">‹ Bookshelf</button><button data-go="">Home</button></div>
+ <div class="pbar"><h2><span id="ptitle"></span><small id="pgroup"></small></h2><div class="seg" id="level"><button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div><button id="prevBtn" aria-label="Previous story">‹</button><button id="nextBtn" aria-label="Next story">›</button><button id="newBtn">New puzzle</button><button id="namesBtn">Change names</button><button id="printBtn">Print</button></div>
+ <p id="pintro"></p>
+ <div class="pmain"><div class="gw"><div class="gscroll"><div class="gin"><img id="pcorner" alt=""><div id="grid"></div></div></div></div>
+ <div class="clues"><div class="tools"><button id="undoBtn">Undo</button><button id="hintBtn">Hint</button><button id="checkBtn">Check</button><button id="moreBtn" aria-label="More">⋯</button></div><ol id="clues"></ol><img id="pscene" alt=""></div></div>
+</div>
+<div id="learn" class="hidden"><div class="lhead"><img src="art/m-read.jpg" alt=""><h2>How to play</h2></div><div class="lnav"><a href="#lc-aim">The idea</a><a href="#lc-basics">The basics</a><a href="#lc-walk">Try one</a><a href="#lc-ladder">Recap</a></div>
+  <section id="lc-aim">
+    <h3>What is a logic puzzle?</h3>
+    <p>A logic puzzle gives you a little story and a few groups of things. Maybe four children, four birthdays and four presents. Maybe five dogs, five owners and five colours of lead.</p>
+    <p>Each thing in a group goes with exactly one thing from every other group. <b>Your job is to work out what goes with what.</b></p>
+    <p>You do it with the clues and with <b>logic</b>: working out new facts from the ones you already know, one step at a time. You never have to guess.</p>
+    <h4>The rules</h4>
+    <p>Every game has rules. Chess has loads. Logic puzzles have just three:</p>
+    <div class="lrule"><b>1. One each, no sharing.</b> Everything goes with exactly one thing from each other group.</div>
+    <div class="lrule"><b>2. There's only one right answer.</b> There's exactly one way for everything to fit together, and the clues are always enough to find it.</div>
+    <div class="lrule"><b>3. Every clue is true.</b> No tricks, no fibs. Each clue means exactly what it says.</div>
+    <p>That's it. Simple rules, but every move you'll ever make comes from them.</p>
+    <h4>The grid</h4>
+    <p>You don't strictly need a grid. With a small puzzle you could work it all out in your head. But the grid keeps track for you, and the bigger the puzzle, the more it helps.</p>
+    <p>Every square asks one question: <em>do these two go together?</em> Tap once for <b>✕</b> (no), twice for <b>✓</b> (yes), three times to clear.</p>
+  </section>
+
+  <section id="lc-basics">
+    <h3>The basics</h3>
+    <p class="lsub">Press play, or step through at your own pace.</p>
+    <div class="lplayer" data-p="basics"></div>
+  </section>
+
+  <section id="lc-walk">
+    <h3>Let's try one</h3>
+    <div class="lclue">Four drivers took part in the final round of the club championship. Each finished in a different place (1st to 4th), comes from a different town and drove a different car.</div>
+    <ol class="lclues"><li>Alexander didn't drive the McLaren.</li><li>The BMW driver is from Oxford.</li><li>The four drivers were Tommy, the driver from Leeds, the driver from Whitby and the Ferrari driver.</li><li>Of Ruby and the driver from Falmouth, one finished 2nd and the other drove the Lotus.</li><li>The driver who finished 4th isn't from Whitby.</li><li>Ruby finished three places behind the McLaren driver.</li></ol>
+    <div class="lplayer" data-p="race"></div>
+  </section>
+
+  <section id="lc-ladder">
+    <h3>Recap</h3>
+    <ol>
+      <li><b>Every clue is true.</b> And there's only one right answer.</li>
+      <li><b>One each.</b> Every row in a box has one ✓. So does every column.</li>
+      <li><b>Found a ✓?</b> Cross out the rest of its row and its column. Nobody else can share it.</li>
+      <li><b>One square left?</b> If a row or column has only one empty square, that's the ✓.</li>
+      <li><b>Same person.</b> If Lily won, and the winner wore green, then Lily wore green.</li>
+      <li><b>Before and after.</b> If Lily beat Sam, Lily wasn't last and Sam didn't win.</li>
+      <li><b>Two people, two things.</b> Sometimes you know two people have the same two things between them, but not who has which. That's fine. You still know nobody else can have those two things.</li>
+      <li id="lc-either"><b>Either… or.</b> “Lily had either the cat or the dog” means one of them and not both. So Lily had nothing else from that list: cross off the rest. And anything that's ruled out for both the cat and the dog is ruled out for Lily too. If the clue names two people (“the winner was either Lily or the girl in green”), they are two different people.</li>
+      <li><b>Stuck?</b> Pick a square and ask: what if this is a ✓? Follow the clues. If that breaks a rule or a clue, it can't be a ✓. Put a ✕.</li>
+    </ol>
+  </section>
+</div>
+</main>
+<div id="sheet" class="hidden"><div class="card" id="sheetCard"></div></div><div id="pop" class="hidden"><div class="card" id="popc" role="dialog" aria-modal="true"></div></div><div id="toast" role="status"></div><div id="loading" class="hidden"><img src="art/m-wait.jpg" alt="Making the puzzle"></div><div id="printArea"></div>
+<script src="../engine/engine.js"></script>
+<script src="../engine/themes.js"></script>
+<script src="../engine/pack2.js"></script>
+<script src="../engine/pack3.js"></script>
+<script src="../engine/pack4.js"></script>
+<script src="../engine/pack5.js"></script>
+<script src="../engine/pack6.js"></script>
+<script src="../engine/pack7.js"></script>
+<script src="../engine/pack8.js"></script>
+<script src="../engine/pack9.js"></script>
+<script src="../engine/pack10.js"></script>
+<script src="../engine/pack11.js"></script>
+<script src="../engine/pack12.js"></script>
+<script src="../engine/pack13.js"></script>
+<script src="../engine/pack14.js"></script>
+<script src="../engine/pack15.js"></script>
+<script src="../engine/pack16.js"></script>
+<script src="../engine/pack17.js"></script>
+<script src="../engine/pack18.js"></script>
+<script src="../engine/pack19.js"></script>
+<script src="../engine/pack20.js"></script>
+<script src="../engine/pack21.js"></script>
+<script src="../engine/bank.js"></script>
+<script src="books.js"></script><script src="game.js"></script>
+</body></html>
