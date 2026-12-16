@@ -1,6 +1,6 @@
 {
- "name": "Logic Puzzles",
- "short_name": "Logic Puzzles",
+ "name": "Logic Puzzle Library",
+ "short_name": "Logic Puzzle Library",
  "id": "./",
  "start_url": "./index.html",
  "scope": "./",

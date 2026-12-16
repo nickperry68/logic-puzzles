@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Logic Puzzles</title>
-<link rel="icon" href="icons/icon-192.png">
+<title>Logic Puzzle Library</title>
+<link rel="icon" href="icons/favicon.png">
 <meta name="theme-color" content="#fffdf7"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>if(location.protocol.startsWith("http")){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("pictures")).catch(()=>{}))}</script>
 
@@ -110,9 +110,9 @@ fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{@page{size:A4;margin:0}body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea svg{display:block;width:210mm;height:296mm;break-after:page}#printArea svg:last-child{break-after:auto}}
 </style></head><body>
-<nav aria-label="Main"><button class="logo" data-go="">Logic Puzzles</button><button data-p="home" data-go="">Home</button><button data-p="library" data-go="library">Pick a story</button><button onclick="location.href='wordsearch.html'">Word search</button><button data-p="learn" data-go="how">How to play</button><button id="setBtn" aria-label="Settings">⚙</button></nav>
+<nav aria-label="Main"><button class="logo" data-go="">Logic Puzzle Library</button><button data-p="home" data-go="">Home</button><button data-p="library" data-go="library">Pick a story</button><button onclick="location.href='wordsearch.html'">Word search</button><button data-p="learn" data-go="how">How to play</button><button id="setBtn" aria-label="Settings">⚙</button></nav>
 <main>
-<div id="home" class="hidden"><div class="hero"><div><h1>Logic Puzzles</h1><div class="big"><button class="pri" data-go="library">Pick a story</button><button data-surprise>Surprise me</button></div><button id="carry" class="hidden"></button><button id="strip" data-go="library" aria-label="More stories"></button></div><img id="heroimg" alt=""></div></div>
+<div id="home" class="hidden"><div class="hero"><div><h1>Logic Puzzle Library</h1><div class="big"><button class="pri" data-go="library">Pick a story</button><button data-surprise>Surprise me</button></div><button id="carry" class="hidden"></button><button id="strip" data-go="library" aria-label="More stories"></button></div><img id="heroimg" alt=""></div></div>
 <div id="library" class="hidden"><div class="case"><div class="shelf" id="shelf"></div></div><div id="open"></div></div>
 <div id="puzzle" class="hidden">
  <div class="phdr" id="phdr"><button id="pbk">‹ Bookshelf</button><button data-go="">Home</button></div>

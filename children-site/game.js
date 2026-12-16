@@ -264,7 +264,7 @@
     lastStory = saved.theme; $('#pbk').onclick = () => go('library-' + b.n);
     $('#ptitle').textContent = o.title; $('#pgroup').textContent = o.g.t; $('#pintro').textContent = P.intro;
     $('#pscene').src = o.g.img; $('#pscene').style.objectPosition = o.g.pos + '% 50%';
-    document.title = o.title + ' · Logic Puzzles';
+    document.title = o.title + ' · Logic Puzzle Library';
     document.querySelectorAll('#level button').forEach(x => { x.classList.toggle('on', x.dataset.l === G.level); x.setAttribute('aria-pressed', x.dataset.l === G.level); });
     document.querySelectorAll('#size button').forEach(x => { x.classList.toggle('on', x.dataset.s === size); x.setAttribute('aria-pressed', x.dataset.s === size); });
     store.set('gameP', P); // the whole puzzle, so carrying on never has to remake it
@@ -629,7 +629,7 @@
       if (num) b += T(PM, y, num, px, { font: SERIF, fill: '#4a5566' });
       b += T(PM + 50, y, l, px);
     }
-    return pageFrame(b, `Logic Puzzles · ${STORY.get(G.theme).book.name} · ${LEVEL[level]}`);
+    return pageFrame(b, `Logic Puzzle Library · ${STORY.get(G.theme).book.name} · ${LEVEL[level]}`);
   }
   function answerPage(P, level) {
     const n = P.n, W = PW - 2 * PM;
@@ -650,7 +650,7 @@
       y += rowH;
     }
     b += `<line x1="${PM}" y1="${y}" x2="${PM + W}" y2="${y}" stroke="#a39780" stroke-width="1.5"/>`;
-    return pageFrame(b, `Logic Puzzles · ${STORY.get(G.theme).book.name} · ${LEVEL[level]} · answers`);
+    return pageFrame(b, `Logic Puzzle Library · ${STORY.get(G.theme).book.name} · ${LEVEL[level]} · answers`);
   }
   const pages = (withAnswers) => [puzzlePage(G.P, G.level)].concat(withAnswers ? [answerPage(G.P, G.level)] : []);
   function printPages(withAnswers) {
