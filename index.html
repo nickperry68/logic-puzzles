@@ -916,7 +916,7 @@
   function startReview(size, i, level) {
     level = level || 'hard';
     const theme = REV_THEMES[i % REV_THEMES.length], sk = bankOf(level, size)[i];
-    const P = E.reskin(TH.byId(theme), sk, { id: size + '#' + sk.id, flip: false, seed: i + 1, difficulty: level });
+    const P = E.reskin(TH.byId(theme), sk, { id: size + '#' + sk.id, flip: false, seed: i + 1, difficulty: level, wide: true });
     P.review = { size, i, level };
     $('#review').classList.add('hidden');
     start(P, { theme, difficulty: level, seed: P.seed, k: P.k, n: P.n, marks: [], elapsed: 0, done: [], hints: 0 });
@@ -1008,7 +1008,7 @@
     if (fromBank(difficulty, k, n)) {
       const d = dealSkeleton(k + 'x' + n, difficulty);
       if (d) {
-        const P = dealNames(E.reskin(TH.byId(themeId), d.sk, { id: d.id, difficulty, seed: Math.floor(Math.random() * E.CASE_SEED.bank) }), themeId);
+        const P = dealNames(E.reskin(TH.byId(themeId), d.sk, { id: d.id, difficulty, seed: Math.floor(Math.random() * E.CASE_SEED.bank), wide: true }), themeId);
         return start(P, { theme: themeId, difficulty, seed: P.seed, k, n, marks: [], elapsed: 0, done: [], hints: 0 });
       }
     }
@@ -1303,7 +1303,7 @@
     if (c.skel5) {
       const sk = bankOf(c.level, size).find(s => s.id.startsWith(c.skel5));
       if (!sk) return toast('That case is no longer in the files (the puzzle has been changed since)');
-      return go(E.reskin(theme, sk, { id: size + '#' + sk.id, difficulty: c.level, seed: c.seed }));
+      return go(E.reskin(theme, sk, { id: size + '#' + sk.id, difficulty: c.level, seed: c.seed, wide: true }));
     }
     if (!(E.VERSIONS || [E.GEN_VERSION]).includes(c.version)) return toast('That case was set under older rules and can\'t be reopened');
     withLoading(new Promise(res => setTimeout(() => res(E.generate(theme, { difficulty: c.level, k: c.k, n: c.n, seed: c.seed, version: c.version })), 30)), go);
@@ -1554,7 +1554,7 @@
     };
     if (fromBank(difficulty, k, n)) {
       const d = dealSkeleton(size, difficulty);
-      if (d) return go(E.reskin(theme, d.sk, { id: d.id, difficulty, seed: Math.floor(Math.random() * E.CASE_SEED.bank) }));
+      if (d) return go(E.reskin(theme, d.sk, { id: d.id, difficulty, seed: Math.floor(Math.random() * E.CASE_SEED.bank), wide: true }));
     }
     withLoading(new Promise(res => setTimeout(() => {
       let P = null;

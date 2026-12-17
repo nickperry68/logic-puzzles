@@ -268,7 +268,7 @@ if (!$('#books').innerHTML) carousel($('#books'), 0);
   function newGame(id) {
     const level = settings.level, [k, n] = SIZE[settings.size], blank = { theme: id, level, marks: [], done: [], hints: 0 };
     const d = level === 'hard' && dealSkeleton(k + 'x' + n, level);
-    if (d) return start(dealNames(E.reskin(TH.byId(id), d.sk, { id: d.id, difficulty: level, seed: Math.floor(Math.random() * E.CASE_SEED.bank) }), id), blank);
+    if (d) return start(dealNames(E.reskin(TH.byId(id), d.sk, { id: d.id, difficulty: level, seed: Math.floor(Math.random() * E.CASE_SEED.bank), wide: true }), id), blank);
     withLoading(Gen.get(id, level, k, n), P => {
       if (location.hash !== '#play-' + id) return; // they've gone somewhere else meanwhile
       if (!P) { toast('Could not make that one, try again'); return; }

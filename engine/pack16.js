@@ -647,7 +647,7 @@ function LPPack16Factory(root) {
         list('sepainted', 'Held up by', 'hold-up', 'is held up by {}', 'isn\'t held up by {}', ['Cows', 'Tea breaks', 'Fallen leaves', 'Chatty guards', 'Snowdrifts',
           'Sleepy sheep', 'Lost hats', 'Picnics', 'Wild boar', 'Thick fog'], 'the engine held up by {}'),
         list('seruns', 'Runs through', 'scenery', 'runs through {}', "doesn't run through {}", ['Beech forest = a beech forest', 'Gorge = a gorge', 'Valley = a valley', 'Meadow = a meadow', 'Pine wood = a pine wood',
-          'Village = a village', 'Tunnel = a tunnel', 'Orchard = an orchard', 'Cutting = a rocky cutting', 'Hayfield = a hayfield'], 'the engine that runs through {}'),
+          'Village = a village', 'Tunnel = a tunnel', 'Orchard = an orchard', 'Rocky cutting = a rocky cutting', 'Hayfield = a hayfield'], 'the engine that runs through {}'),
         list('sewhistles', 'Whistle', 'whistle', 'whistles like {}', "doesn't whistle like {}", ['Owl = an owl', 'Kettle = a kettle', 'Goose = a goose', 'Trumpet = a trumpet', 'Blackbird = a blackbird',
           'Duck = a duck', 'Recorder = a recorder', 'Flute = a flute', 'Cuckoo = a cuckoo', 'Squeaky door = a squeaky door'], 'the engine that whistles like {}'),
       ] }));
