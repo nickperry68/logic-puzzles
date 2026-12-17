@@ -24,7 +24,7 @@
 
   // ---------- the bookshelf: every story's place ----------
   const STORY = new Map(); // story id -> { id, title, book, g, s }
-  const LIST = [];         // in shelf order
+  const LIST = [], ALL = LIST;         // in shelf order
   for (const b of BOOKS) b.groups.forEach((g, gi) => g.s.forEach((title, si) => {
     const pack = t => b.n === 1 ? !t.pack || t.pack === 'general' : t.pack === 'Children ' + b.n || t.pack === 'Children 21';
     const t = TH.THEMES.find(t => t.title === title && pack(t));
@@ -50,17 +50,18 @@
   }
 
   // ---------- pages ----------
-  const PAGES = ['home', 'library', 'puzzle', 'learn'];
+  const PAGES = ['book', 'home', 'library', 'puzzle', 'learn'];
   function show(page) {
     for (const p of PAGES) $('#' + p).classList.toggle('hidden', p !== page);
-    document.querySelectorAll('nav [data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === page || (page === 'puzzle' && a.dataset.p === 'library')));
+    document.querySelectorAll('nav [data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === page || ((page === 'puzzle' || page === 'book') && a.dataset.p === 'library')));
     document.body.dataset.page = page; closePop(); closeSheet();
     if (page !== 'learn') Object.values(players).forEach(p => p.pause());
   }
   // the address bar says where you are, so the browser's Back button works: #library, #library-7, #play-hopscotch, #how
   const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
   function route() {
-    const h = location.hash.slice(1), m = h.match(/^play-(.+)$/), l = h.match(/^library(?:-(\d+))?$/);
+    const h = location.hash.slice(1), m = h.match(/^play-(.+)$/), l = h.match(/^library(?:-(\d+))?$/), bk = h.match(/^book-(\d+)$/);
+    if (bk && BOOKS[bk[1] - 1]) { show('book'); renderBook(+bk[1]); window.scrollTo(0, left && left.n === +bk[1] ? left.y : 0); left = null; return; }
     if (m && STORY.has(m[1])) return openStory(m[1]);
     if (l) {
       show('library'); renderShelf(); openBook(+l[1] || 0);
@@ -75,26 +76,43 @@
   window.addEventListener('hashchange', route); history.scrollRestoration = 'manual';
 
   // ---------- home ----------
-  const PAINTINGS = BOOKS.filter(b => b.n === 2 || b.n >= 7);
-  function renderHome() {
-    const i = ((store.get('painting') || 0) + 1) % PAINTINGS.length; store.set('painting', i); // a different painting each visit
-    $('#heroimg').src = PAINTINGS[i].main;
+    function renderHome() {
     const s = store.get('game'), o = s && !s.solved && STORY.get(s.theme);
     $('#carry').classList.toggle('hidden', !o);
     if (o) { $('#carry').innerHTML = `Carry on with <b>${esc(o.title)}</b>`; $('#carry').onclick = () => go('play-' + o.id); }
-    $('#strip').innerHTML = BOOKS.map(b => `<i style="border-color:${b.col};background-image:url(${b.spine})"></i>`).join('') + '<b>More stories ›</b>';
+if (!$('#books').innerHTML) carousel($('#books'), 0);
   }
-  function surprise() {
-    const fresh = LIST.filter(o => canOpen(o) && !done.has(o.id) && !(G && G.theme === o.id)), from = fresh.length ? fresh : LIST.filter(canOpen);
+  // the books, five at a time. Each opens its own page: the home page's layout in that book's colour and painting
+  function carousel(el, skip) {
+    el.innerHTML = '<button class="arr p" aria-label="Back">‹</button><div class="track">' + BOOKS.filter(b => b.n !== skip).map(b => `<button class="bk" data-n="${b.n}" style="--c:${b.col}"><i style="background-image:url(${b.main})"></i><b>${esc(b.name)}</b></button>`).join('') + '</div><button class="arr n" aria-label="More">›</button>';
+    const t = el.querySelector('.track'), [p, n] = el.querySelectorAll('.arr');
+    const ends = () => { p.disabled = t.scrollLeft < 8; n.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; };
+    const turn = d => t.scrollBy({ left: d * (t.clientWidth + 10), behavior: smooth() });
+    p.onclick = () => turn(-1); n.onclick = () => turn(1); t.onscroll = ends; ends(); requestAnimationFrame(ends);
+    t.onclick = e => { const b = e.target.closest('.bk'); if (b) go('book-' + b.dataset.n); };
+  }
+  function renderBook(n) {
+    const b = BOOKS[n - 1], el = $('#book'); document.body.style.setProperty('--bc', b.col);
+    el.innerHTML = `<div class="hero"><div><p class="kick">Book ${b.n}</p><h1>${esc(b.name)}</h1><p class="say">${esc(b.blurb)}</p><div class="big"><button class="pri" data-x="pick">Pick a story</button><button data-x="any">Surprise me</button></div></div><div class="pic" style="background-image:url(${b.main})"></div></div>${chapters(b)}<div class="row5"><h2>More stories</h2></div><div class="car"></div>`;
+    el.onclick = e => {
+      const s = e.target.closest('button[data-id]'), x = e.target.closest('[data-x]');
+      if (s && !s.classList.contains('lock')) { left = { n, y: window.scrollY, page: 'book-' }; go('play-' + s.dataset.id); }
+      if (x && x.dataset.x === 'pick') el.querySelector('.groups').scrollIntoView({ behavior: smooth() });
+      if (x && x.dataset.x === 'any') { left = { n, y: 0, page: 'book-' }; surprise(b); }
+    };
+    carousel(el.querySelector('.car'), n);
+  }
+  function surprise(book) {
+    const LIST = ALL.filter(o => !book || !book.n || o.book === book), fresh = LIST.filter(o => canOpen(o) && !done.has(o.id) && !(G && G.theme === o.id)), from = fresh.length ? fresh : LIST.filter(canOpen);
     go('play-' + from[Math.floor(Math.random() * from.length)].id);
   }
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
-  document.querySelectorAll('[data-surprise]').forEach(b => b.onclick = surprise);
+  document.querySelectorAll('[data-surprise]').forEach(b => b.onclick = () => surprise());
 
   // ---------- library ----------
   let left = null;      // the book and the place on the page they left to do a puzzle: { n, y }
   let lastStory = null; // the story they've just been to, outlined when they come back
-  const spineText = b => `<span class="lab2">${esc(b.name)}</span><span class="foot" style="background:${b.col}"></span>`;
+  const spineText = b => `<span class="lab2${b.pale ? ' pale' : ''}"${b.ls ? ` style="font-size:calc(var(--u)*3.9*var(--ls,1)*${b.ls})"` : ''}>${esc(b.name)}</span><span class="foot" style="background:${b.col}"></span>`;
   function renderShelf() {
     if ($('#shelf').innerHTML) return;
     const row = bs => '<div>' + bs.map(b => `<button class="spine${b.dark ? ' dark' : ''}" data-n="${b.n}" aria-label="Book ${b.n}, ${esc(b.name)}" style="--r:${b.ratio};background-image:url(${b.spine})">${spineText(b)}</button>`).join('') + '</div>';
@@ -110,16 +128,20 @@
   // replaceState, not a new page: Back goes to where they were before the bookshelf, not through every book they looked at
   function pickBook(n) { history.replaceState(null, '', '#library-' + n); openBook(n); $('#open').scrollIntoView({ behavior: smooth() }); }
   let openN = 0;
+  function chapters(b) {
+    const mine = LIST.filter(o => o.book === b);
+    return `<div class="groups">${b.groups.map((g, gi) => `<div class="grp"><img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos}% 50%"><h3><i style="background:${b.sh[gi] || b.col}"></i>${esc(g.t)}</h3><div class="tiles">${
+        mine.filter(o => o.g === g).map(o => `<button data-id="${o.id}" class="${done.has(o.id) ? 'done ' : ''}${canOpen(o) ? '' : 'lock '}${o.id === lastStory ? 'last' : ''}">${esc(o.title)}</button>`).join('')}</div></div>`).join('')}</div>`;
+  }
   function openBook(n) {
     const b = BOOKS.find(b => b.n === n); openN = b ? n : 0;
     document.querySelectorAll('.spine').forEach(s => s.classList.toggle('sel', +s.dataset.n === openN));
     if (!b) { $('#open').innerHTML = ''; return; }
     const mine = LIST.filter(o => o.book === b);
-    $('#open').innerHTML = `<div class="jk"><div class="jin${b.dark ? ' dark' : ''}"><img src="${b.main}" alt="" style="aspect-ratio:${b.ratio}">
+    $('#open').innerHTML = `<div class="jk" style="--sx:${b.sx || 44.5}%"><div class="jin${b.dark ? ' dark' : ''}"><img src="${b.main}" alt="" style="aspect-ratio:${b.ratio}">
       <div class="back" style="${b.back || ''}">${esc(b.blurb)}<b style="color:${b.small}">${mine.length} stories · 3 levels</b></div><div class="jspine">${spineText(b)}</div>
       <div class="front ${b.title || ''}"><small style="color:${b.small}">Book ${b.n}</small><h2>${esc(b.name)}</h2></div></div></div><p class="blurb">${esc(b.blurb)}</p>
-      <div class="groups">${b.groups.map((g, gi) => `<div class="grp"><img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos}% 50%"><h3><i style="background:${b.sh[gi] || b.col}"></i>${esc(g.t)}</h3><div class="tiles">${
-        mine.filter(o => o.g === g).map(o => `<button data-id="${o.id}" class="${done.has(o.id) ? 'done ' : ''}${canOpen(o) ? '' : 'lock '}${o.id === lastStory ? 'last' : ''}">${esc(o.title)}</button>`).join('')}</div></div>`).join('')}</div>
+      ${chapters(b)}
       <div class="bnav">${n > 1 ? `<button data-book="${n - 1}">‹ ${esc(BOOKS[n - 2].name)}</button>` : ''}<button data-book="0">Bookshelf</button>${n < BOOKS.length ? `<button data-book="${n + 1}">${esc(BOOKS[n].name)} ›</button>` : ''}</div>`;
   }
 
@@ -261,7 +283,7 @@
     const size = sizeOf(P);
     if (settings.level !== G.level || settings.size !== size) { settings.level = G.level; settings.size = size; saveSettings(); }
     $('#phdr').style.backgroundImage = `url(${b.hdr})`; $('#phdr').style.backgroundPosition = `50% ${b.hp}%`;
-    lastStory = saved.theme; $('#pbk').onclick = () => go('library-' + b.n);
+    lastStory = saved.theme; { const own = left && left.page && left.n === b.n; $('#pbk').textContent = '‹ ' + (own ? b.name : 'Bookshelf'); $('#pbk').onclick = () => go((own ? 'book-' : 'library-') + b.n); }
     $('#ptitle').textContent = o.title; $('#pgroup').textContent = o.g.t; $('#pintro').textContent = P.intro;
     $('#pscene').src = o.g.img; $('#pscene').style.objectPosition = o.g.pos + '% 50%';
     document.title = o.title + ' · Logic Puzzle Library';

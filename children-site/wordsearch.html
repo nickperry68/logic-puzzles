@@ -193,14 +193,14 @@
   #wsDice { position: static; background: none; padding: 0; overflow: visible; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; } #wdFred { width: 100%; mix-blend-mode: multiply; } #wdTray button { border-color: var(--rule); } #wdTray button.on { border: 2.5px solid var(--teal); box-shadow: none; } .wdstage { height: min(40vh, 300px); } #wdLine { font-size: clamp(22px, 4vw, 31px); } #wdNote:empty { display: none; } #wdRoll { width: auto; min-width: 130px; margin: 0; padding: 8px 16px; font-size: 16px; } #wsDice .foot { margin-top: 10px; }
   @media (max-width: 700px) { nav { padding: 4px 6px; justify-content: space-between; } nav a { padding: 8px 7px; font-size: 15px; } nav .logo { display: none; } .embs { grid-template-columns: repeat(4, 1fr); gap: 8px 2px; } .embs button { font-size: 12.5px; padding: 2px; } .embs img { width: 66px; height: 66px; } .chs { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } .dlg { padding: 14px; } #wsDice { grid-template-columns: minmax(0, 1fr); } #wdFred { display: none; } #wdTray { grid-template-columns: 1fr 1fr; } .wsacts button { min-width: 40%; flex: 1; } }
 </style>
-<style id="wsPage">@page { size: A4 portrait; margin: 0; }</style>
+<link rel="stylesheet" href="look.css" media="screen"><style id="wsPage">@page { size: A4 portrait; margin: 0; }</style>
 </head>
 <body>
 
-<nav aria-label="Main"><a class="logo" href="index.html">Logic Puzzle Library</a><a href="index.html">Home</a><a href="index.html#library">Pick a story</a><a class="on" href="wordsearch.html" aria-current="page">Word search</a><a href="index.html#how">How to play</a><a href="index.html#settings" aria-label="Settings">⚙</a></nav>
+<nav aria-label="Main"><a class="logo" href="index.html"><img src="art/logo-books.webp" alt="" width="560" height="262"><span>Logic Puzzle<br>Library</span></a><a href="index.html">Home</a><a href="index.html#library">Pick a story</a><a class="on" href="wordsearch.html" aria-current="page">Word search</a><a href="index.html#how">How to play</a><a class="gear" href="index.html#settings" aria-label="Settings">⚙</a></nav>
 <div id="ws" class="screen">
   <div class="wslayout">
-    <div class="wsside"><div class="wspanel">
+    <div class="wsside"><div class="wshead"><img id="wsHattie" src="art/ws-hattie.jpg" alt=""><h1>Word search</h1></div><div class="wspanel">
       <div class="wsbox"><textarea id="wsWords" spellcheck="true" autocapitalize="off" placeholder="Type your words here" aria-label="Your words"></textarea><button id="wsClear">Clear</button></div>
       <button id="wsIdea"><img src="art/ws-think.jpg" alt="">Stuck for an idea?</button>
       <div class="seg" id="wsLevel"><button data-l="1">Easy</button><button data-l="2">Medium</button><button data-l="3">Hard</button></div>
@@ -217,7 +217,7 @@
         <div class="seg" id="wsCase"><button data-c="upper">ABC</button><button data-c="lower">abc</button></div>
         <div class="seg" id="wsStyle"><button data-o="solid"><span>Solid</span></button><button data-o="outline"><span>Outline</span></button></div>
         <div id="wsFont"></div></div></details>
-    </div><img id="wsHattie" src="art/ws-hattie.jpg" alt=""></div>
+    </div></div>
     <div class="wsmain">
       <div id="wsMsg"></div>
       <div class="wsgridwrap"><div class="wsgrid" id="wsGrid"></div></div>

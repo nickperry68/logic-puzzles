@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Logic Puzzle Library</title>
+<meta name="description" content="Stories to read and puzzles to solve."><meta property="og:title" content="Logic Puzzle Library"><meta property="og:description" content="Stories to read and puzzles to solve."><meta property="og:type" content="website"><meta property="og:url" content="https://nickperry68.github.io/logic-puzzles/children-site/"><meta property="og:image" content="https://nickperry68.github.io/logic-puzzles/children-site/icons/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.png">
 <meta name="theme-color" content="#fffdf7"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>if(location.protocol.startsWith("http")){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage("pictures")).catch(()=>{}))}</script>
@@ -24,7 +25,7 @@ main{max-width:1232px;margin:auto;padding:16px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;min-height:calc(100vh - 100px)}
 .hero h1{font-size:clamp(40px,6vw,72px);line-height:1;margin-bottom:28px}.hero>img{width:100%;border-radius:18px;aspect-ratio:1.42;object-fit:cover}
 .big{display:flex;gap:12px;flex-wrap:wrap}.big button{font-size:20px;padding:14px 26px;border-radius:14px}#carry{margin-top:14px}
-#strip{display:flex;align-items:flex-end;gap:3px;margin-top:46px;border:0;background:none;padding:0;width:100%}#strip i{flex:0 1 20px;height:76px;border-radius:2px;background-size:cover;background-position:bottom;border-bottom:7px solid}#strip b{font-weight:400;color:var(--ink2);margin-left:10px;align-self:center;white-space:nowrap}
+
 /* library */
 .case{--h:clamp(330px,min(calc((100vw - 150px)/1.75),calc(100vh - 150px)),600px);width:max-content;max-width:100%;margin:8px auto 0;background:#5d4229;border-radius:6px;box-shadow:inset 0 0 0 6px #7a5b3c;padding:18px 18px 0}
 .shelf{display:flex;align-items:flex-end;gap:3px;height:calc(var(--h) + 36px);border-bottom:16px solid #7a5b3c;padding:0 6px}.shelf div{display:contents}
@@ -109,10 +110,12 @@ fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1
 @media(max-width:600px){#level{flex:1 0 53%}#size{flex:1 0 42%}#size button{flex:1;width:auto;min-width:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{@page{size:A4;margin:0}body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea svg{display:block;width:210mm;height:296mm;break-after:page}#printArea svg:last-child{break-after:auto}}
-</style></head><body>
-<nav aria-label="Main"><button class="logo" data-go="">Logic Puzzle Library</button><button data-p="home" data-go="">Home</button><button data-p="library" data-go="library">Pick a story</button><button onclick="location.href='wordsearch.html'">Word search</button><button data-p="learn" data-go="how">How to play</button><button id="setBtn" aria-label="Settings">⚙</button></nav>
+</style><link rel="stylesheet" href="look.css" media="screen"></head><body>
+<nav aria-label="Main"><button class="logo" data-go=""><img src="art/logo-books.webp" alt="" width="560" height="262">Logic Puzzle<br>Library</button><button data-p="home" data-go="">Home</button><button data-p="library" data-go="library">Pick a story</button><button onclick="location.href='wordsearch.html'">Word search</button><button data-p="learn" data-go="how">How to play</button><button id="setBtn" class="gear" aria-label="Settings">⚙</button></nav>
 <main>
-<div id="home" class="hidden"><div class="hero"><div><h1>Logic Puzzle Library</h1><div class="big"><button class="pri" data-go="library">Pick a story</button><button data-surprise>Surprise me</button></div><button id="carry" class="hidden"></button><button id="strip" data-go="library" aria-label="More stories"></button></div><img id="heroimg" alt=""></div></div>
+<div id="home" class="hidden"><div class="hero"><div><div class="plaque" aria-hidden="true">Logic<br>Puzzle<br>Library<img src="art/logo-books.webp" alt=""></div><h1>Logic Puzzle Library</h1><p class="say">Stories to read and puzzles to solve.</p><div class="big"><button class="pri" data-go="library">Pick a story</button><button data-surprise>Surprise me</button></div><button id="carry" class="hidden"></button></div><img class="melt" src="art/home-readers.jpg" alt=""></div>
+<div class="row5"><h2>More stories</h2></div><div class="car" id="books"></div></div>
+<div id="book" class="hidden"></div>
 <div id="library" class="hidden"><div class="case"><div class="shelf" id="shelf"></div></div><div id="open"></div></div>
 <div id="puzzle" class="hidden">
  <div class="phdr" id="phdr"><button id="pbk">‹ Bookshelf</button><button data-go="">Home</button></div>

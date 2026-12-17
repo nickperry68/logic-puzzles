@@ -458,6 +458,7 @@ window.BOOKS = [
  },
  {
   "n": 5,
+  "ls": 0.88,
   "name": "Coast to Coast",
   "sub": "North America and the Caribbean",
   "col": "#c45c48",
@@ -567,7 +568,7 @@ window.BOOKS = [
   ],
   "ratio": 1.4994,
   "small": "#894032",
-  "back": "left:6%;width:40%;top:10.5%"
+  "back": "left:6%;width:40%;top:6%"
  },
  {
   "n": 6,
@@ -1710,6 +1711,7 @@ window.BOOKS = [
  },
  {
   "n": 16,
+  "sx": 43.5,
   "name": "Amber Beach",
   "sub": "Eastern Europe and the Baltics",
   "col": "#a5570c",
@@ -1819,7 +1821,7 @@ window.BOOKS = [
   ],
   "ratio": 1.4211,
   "small": "#7a3d04",
-  "back": "left:26.5%;width:20%"
+  "back": "left:26.5%;width:16%;font-size:1.8cqw"
  },
  {
   "n": 17,
@@ -1954,6 +1956,7 @@ window.BOOKS = [
  },
  {
   "n": 18,
+  "sx": 43.8,
   "name": "Moon Picnic",
   "sub": "The world of tomorrow",
   "col": "#c3b6de",
@@ -2064,10 +2067,12 @@ window.BOOKS = [
   "ratio": 1.4211,
   "small": "#887f9b",
   "dark": true,
-  "back": "left:14.5%;width:32%"
+  "back": "left:14.5%;width:28%"
  },
  {
   "n": 19,
+  "pale": true,
+  "sx": 42.5,
   "name": "Bright Ideas",
   "sub": "Inventions and machines",
   "col": "#4b5560",
